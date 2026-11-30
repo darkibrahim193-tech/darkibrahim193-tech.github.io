@@ -10,7 +10,7 @@
   <meta name="keywords" content="DARK IBRAHIM, Md Ibrahim, Cyber Security Expert, Bug Bounty Hunter, Bangladesh, SSL-INSPECTOR, DARK-JWT-INSPECTOR, IBRAHIM SECURITY FRAMEWORK, ISF, PHISH-GUARD, Base64 Toolkit, OSINT, AppSec, Python Security Tools, OPSWAT ICIP">
   <meta name="author" content="DARK IBRAHIM (Md Ibrahim)">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#05080a">
+  <meta name="theme-color" content="#06090b">
   <link rel="canonical" href="https://darkibrahim193-tech.github.io/">
 
   <!-- Open Graph -->
@@ -30,7 +30,7 @@
   <meta name="twitter:image" content="https://darkibrahim193-tech.github.io/logo.jpg">
 
   <!-- Favicon: inline SVG shield, zero external requests -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305080a'/%3E%3Cpath d='M32 8 L52 16 V32 C52 46 44 56 32 60 C20 56 12 46 12 32 V16 Z' fill='none' stroke='%2300e676' stroke-width='4'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='20' font-weight='bold' fill='%2322d3ee' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306090b'/%3E%3Cpath d='M32 8 L52 16 V32 C52 46 44 56 32 60 C20 56 12 46 12 32 V16 Z' fill='none' stroke='%2300e676' stroke-width='4'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='20' font-weight='bold' fill='%2322d3ee' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
 
   <!-- Structured data: Person -->
   <script type="application/ld+json">
@@ -83,22 +83,24 @@
 
   <style>
     :root {
-      --bg: #05080a;
-      --bg-2: #0a0f0d;
-      --surface: rgba(255, 255, 255, 0.04);
-      --surface-2: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #06090b;
+      --bg-2: #0a0e10;
+      --panel: #0d1216;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-2: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
       --emerald: #00e676;
       --emerald-dim: #00b35c;
       --cyan: #22d3ee;
       --red: #ff3b5c;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --muted-2: #6e7681;
+      --text: #eef2f5;
+      --muted: #9aa7b0;
+      --muted-2: #6e7a83;
       --mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --radius: 16px;
-      --max: 1100px;
+      --radius: 18px;
+      --max: 1140px;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -109,29 +111,36 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
-      line-height: 1.6;
+      font-size: 16px;
+      line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle grid + glow background */
+    /* Ambient background: soft glows + fine grid */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(600px 300px at 15% 0%, rgba(0, 230, 118, 0.08), transparent 60%),
-        radial-gradient(700px 350px at 85% 10%, rgba(34, 211, 238, 0.07), transparent 60%),
-        radial-gradient(500px 400px at 50% 100%, rgba(0, 230, 118, 0.05), transparent 60%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: auto, auto, auto, 44px 44px, 44px 44px;
+        radial-gradient(720px 360px at 12% -4%, rgba(0, 230, 118, 0.09), transparent 62%),
+        radial-gradient(760px 380px at 88% 6%, rgba(34, 211, 238, 0.08), transparent 62%),
+        radial-gradient(620px 480px at 50% 108%, rgba(0, 230, 118, 0.05), transparent 62%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: auto, auto, auto, 48px 48px, 48px 48px;
     }
 
     ::selection { background: var(--emerald); color: #04120a; }
 
     a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
     .skip-link {
       position: absolute;
@@ -145,23 +154,43 @@
     }
     .skip-link:focus { left: 0.5rem; top: 0.5rem; }
 
-    .container { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
 
-    /* ---------- Header / Nav ---------- */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      z-index: 70;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      box-shadow: 0 0 12px rgba(0, 230, 118, 0.6);
+    }
+
+    .glass {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* ---------- Header ---------- */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(5, 8, 10, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 9, 11, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 72px;
+      gap: 1rem;
     }
     .brand {
       display: flex;
@@ -169,32 +198,34 @@
       gap: 0.6rem;
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
     .brand:hover { text-decoration: none; }
     .brand .prompt { color: var(--emerald); }
+    .brand .handle { color: var(--emerald); }
     .brand .cursor {
       display: inline-block;
       width: 9px;
-      height: 1.15em;
+      height: 1.1em;
       background: var(--emerald);
       vertical-align: text-bottom;
       animation: blink 1.1s steps(1) infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
-    .brand .handle { color: var(--emerald); }
 
+    nav { display: flex; align-items: center; gap: 1.5rem; }
     nav ul {
       display: flex;
-      gap: 1.75rem;
+      gap: 1.6rem;
       list-style: none;
     }
     nav ul a {
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: color 0.2s;
     }
     nav ul a:hover { color: var(--emerald); text-decoration: none; }
@@ -211,26 +242,67 @@
       cursor: pointer;
     }
 
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--emerald);
+      color: #04120a;
+      box-shadow: 0 0 26px rgba(0, 230, 118, 0.32);
+    }
+    .btn-primary:hover { background: #2bff8f; }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-small { padding: 0.55rem 1rem; font-size: 0.82rem; }
+
     /* ---------- Hero ---------- */
-    .hero { padding: 4.5rem 0 3.5rem; }
+    .hero { padding: 5rem 0 2.5rem; }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 2.5rem;
+      gap: 3rem;
       align-items: center;
+    }
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--emerald);
+      box-shadow: 0 0 0 5px rgba(0, 230, 118, 0.12), 0 0 32px rgba(0, 230, 118, 0.35);
+      margin-bottom: 1.4rem;
+      display: block;
     }
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
       color: var(--emerald);
       background: rgba(0, 230, 118, 0.08);
       border: 1px solid rgba(0, 230, 118, 0.28);
       border-radius: 999px;
-      padding: 0.35rem 0.9rem;
-      margin-bottom: 1.25rem;
+      padding: 0.4rem 0.95rem;
+      margin-bottom: 1.4rem;
     }
     .badge .dot {
       width: 8px;
@@ -240,97 +312,80 @@
       box-shadow: 0 0 8px var(--emerald);
       animation: pulse 2s infinite;
     }
-    @keyframes pulse { 50% { opacity: 0.4; } }
+    @keyframes pulse { 50% { opacity: 0.35; } }
 
     h1 {
-      font-size: clamp(2.4rem, 6vw, 3.9rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.6rem, 6.4vw, 4.3rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
       font-weight: 800;
     }
     h1 .grad {
-      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      background: linear-gradient(92deg, var(--emerald) 10%, var(--cyan) 90%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
     .role {
-      margin-top: 0.9rem;
+      margin-top: 1rem;
       font-family: var(--mono);
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--muted);
     }
     .role strong { color: var(--text); font-weight: 600; }
 
     .motto {
-      margin-top: 1.25rem;
+      margin: 1.4rem 0 0;
+      padding: 0.9rem 1.2rem;
+      border-left: 3px solid var(--emerald);
+      background: rgba(0, 230, 118, 0.05);
+      border-radius: 0 12px 12px 0;
       font-family: var(--mono);
-      font-size: 1.05rem;
-      letter-spacing: 0.12em;
+      font-size: 1.02rem;
+      letter-spacing: 0.14em;
       color: var(--emerald);
     }
-    .motto::before { content: "// "; color: var(--muted-2); }
+    .motto small {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
 
     .hero p.lead {
-      margin-top: 1rem;
+      margin-top: 1.3rem;
       color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 34rem;
+      font-size: 1.06rem;
+      max-width: 35rem;
     }
-
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 0.8rem 1.4rem;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-    }
-    .btn:hover { text-decoration: none; transform: translateY(-2px); }
-    .btn-primary {
-      background: var(--emerald);
-      color: #04120a;
-      box-shadow: 0 0 24px rgba(0, 230, 118, 0.35);
-    }
-    .btn-primary:hover { background: #2bff8f; }
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-      backdrop-filter: blur(8px);
-    }
-    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.9rem; }
+    .cta-row.center { justify-content: center; }
 
     .social-row {
       display: flex;
-      gap: 1.25rem;
-      margin-top: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin-top: 1.6rem;
       font-family: var(--mono);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .social-row a { color: var(--muted); }
     .social-row a:hover { color: var(--emerald); text-decoration: none; }
 
     /* Terminal window */
     .terminal {
-      background: rgba(2, 6, 5, 0.9);
+      background: rgba(2, 6, 5, 0.92);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 230, 118, 0.06), 0 0 44px rgba(0, 230, 118, 0.08);
-      backdrop-filter: blur(12px);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), 0 0 44px rgba(0, 230, 118, 0.07);
     }
     .term-bar {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.7rem 1rem;
+      padding: 0.75rem 1rem;
       background: rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid var(--border);
     }
@@ -345,11 +400,11 @@
       color: var(--muted);
     }
     .term-body {
-      padding: 1.1rem 1.2rem 1.3rem;
+      padding: 1.15rem 1.25rem 1.35rem;
       font-family: var(--mono);
       font-size: 0.88rem;
-      line-height: 1.75;
-      min-height: 15rem;
+      line-height: 1.8;
+      min-height: 15.5rem;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -365,53 +420,88 @@
       animation: blink 1s steps(1) infinite;
     }
 
-    /* Stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-top: 3rem;
+    /* Stats strip */
+    .stats-strip {
+      display: flex;
+      margin-top: 3.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
     }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem 1rem;
+    .stat-item {
+      flex: 1;
       text-align: center;
-      backdrop-filter: blur(10px);
+      padding: 0 1rem;
     }
-    .stat b {
+    .stat-item + .stat-item { border-left: 1px solid var(--border); }
+    .stat-item b {
       display: block;
       font-family: var(--mono);
-      font-size: 1.6rem;
+      font-size: 1.9rem;
+      font-weight: 700;
       color: var(--emerald);
+      line-height: 1.2;
     }
-    .stat span { font-size: 0.85rem; color: var(--muted); }
+    .stat-item span { font-size: 0.86rem; color: var(--muted); }
+
+    /* Ticker */
+    .ticker {
+      margin-top: 2.5rem;
+      overflow: hidden;
+      padding: 0.7rem 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 38s linear infinite;
+    }
+    .ticker-track span {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      letter-spacing: 0.09em;
+      color: var(--muted-2);
+      white-space: nowrap;
+      padding-right: 0.5rem;
+    }
+    @keyframes marquee { to { transform: translateX(-50%); } }
 
     /* ---------- Sections ---------- */
-    section { padding: 4rem 0; }
-    .section-head { margin-bottom: 2rem; }
+    section { padding: 4.5rem 0; }
+    .section-head { margin-bottom: 2.4rem; max-width: 46rem; }
     .section-head .kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
       font-family: var(--mono);
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
       color: var(--emerald);
       text-transform: uppercase;
     }
+    .section-head .kicker::after {
+      content: "";
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, var(--emerald), transparent);
+    }
     .section-head h2 {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      margin-top: 0.4rem;
-      letter-spacing: -0.01em;
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      margin-top: 0.6rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
-    .section-head p { color: var(--muted); margin-top: 0.5rem; max-width: 42rem; }
-
-    .glass {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .section-head h2::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 3px;
+      margin-top: 0.7rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
     }
+    .section-head p { color: var(--muted); margin-top: 0.8rem; }
 
     /* About */
     .about-grid {
@@ -420,29 +510,29 @@
       gap: 1.5rem;
       align-items: stretch;
     }
-    .about-card { padding: 1.75rem; }
+    .about-card { padding: 2rem; }
     .about-card p { color: var(--muted); margin-bottom: 1rem; }
     .about-card p strong { color: var(--text); }
     .about-card p:last-child { margin-bottom: 0; }
 
     .philosophy-card {
-      padding: 1.75rem;
+      padding: 2rem;
       border-color: rgba(0, 230, 118, 0.25);
-      background: linear-gradient(160deg, rgba(0, 230, 118, 0.07), rgba(34, 211, 238, 0.04));
+      background: linear-gradient(160deg, rgba(0, 230, 118, 0.07), rgba(34, 211, 238, 0.03));
     }
     .philosophy-card h3 {
       font-family: var(--mono);
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--emerald);
-      margin-bottom: 1rem;
-      letter-spacing: 0.06em;
+      margin-bottom: 1.1rem;
+      letter-spacing: 0.1em;
     }
     .principles { list-style: none; }
     .principles li {
-      padding: 0.55rem 0;
+      padding: 0.6rem 0;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
     .principles li:last-child { border-bottom: none; }
     .principles li::before {
@@ -452,50 +542,84 @@
     }
     .principles li strong { color: var(--text); }
 
-    /* Certification */
-    .cert-card {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      align-items: center;
-      padding: 2rem;
-      border-color: rgba(34, 211, 238, 0.3);
-      background: linear-gradient(140deg, rgba(34, 211, 238, 0.08), rgba(0, 230, 118, 0.05));
+    /* What I Do */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
     }
-    .cert-badge {
-      flex-shrink: 0;
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
+    .service-card { padding: 1.9rem; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 230, 118, 0.38);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 35% 30%, rgba(34, 211, 238, 0.25), rgba(0, 230, 118, 0.1));
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 30px rgba(34, 211, 238, 0.25);
-      font-family: var(--mono);
-      text-align: center;
-    }
-    .cert-badge .shield { font-size: 1.9rem; line-height: 1; }
-    .cert-badge .lbl { font-size: 0.6rem; letter-spacing: 0.12em; color: var(--cyan); margin-top: 0.3rem; }
-    .cert-info { flex: 1; min-width: 240px; }
-    .cert-info h3 { font-size: 1.35rem; margin-bottom: 0.35rem; }
-    .cert-info p { color: var(--muted); }
-    .cert-info .issuer { font-family: var(--mono); font-size: 0.85rem; color: var(--cyan); margin-top: 0.6rem; }
-    .verified {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--mono);
-      font-size: 0.78rem;
       color: var(--emerald);
-      background: rgba(0, 230, 118, 0.1);
-      border: 1px solid rgba(0, 230, 118, 0.3);
-      border-radius: 999px;
-      padding: 0.25rem 0.75rem;
-      margin-top: 0.75rem;
+      background: rgba(0, 230, 118, 0.09);
+      border: 1px solid rgba(0, 230, 118, 0.25);
+      margin-bottom: 1.2rem;
     }
+    .service-icon svg { width: 26px; height: 26px; }
+    .service-card h3 { font-size: 1.15rem; margin-bottom: 0.55rem; }
+    .service-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Featured showcase */
+    .showcase {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2rem;
+      padding: 2.2rem;
+      border-color: rgba(0, 230, 118, 0.32);
+      background: linear-gradient(150deg, rgba(0, 230, 118, 0.07), rgba(34, 211, 238, 0.03));
+      align-items: center;
+    }
+    .showcase-text .flag {
+      display: inline-flex;
+      gap: 0.45rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    .showcase-text h3 {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin-bottom: 0.7rem;
+    }
+    .showcase-text p { color: var(--muted); margin-bottom: 1.1rem; }
+    .check-list { list-style: none; margin-bottom: 1.5rem; }
+    .check-list li {
+      padding: 0.32rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .check-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .check-list li strong { color: var(--text); }
+    .showcase-term {
+      background: rgba(2, 6, 5, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: #c9d1d9;
+      white-space: pre;
+      overflow-x: auto;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+    }
+    .showcase-term .cmd { color: var(--emerald); }
+    .showcase-term .hl { color: var(--cyan); }
 
     /* Projects */
     .projects-grid {
@@ -506,56 +630,69 @@
     .project-card {
       display: flex;
       flex-direction: column;
-      padding: 1.6rem;
+      padding: 1.7rem;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     .project-card:hover {
       transform: translateY(-4px);
       border-color: rgba(0, 230, 118, 0.4);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 230, 118, 0.08);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 26px rgba(0, 230, 118, 0.07);
     }
     .project-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
     .project-icon {
       width: 48px;
       height: 48px;
-      border-radius: 12px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      background: rgba(0, 230, 118, 0.1);
-      border: 1px solid rgba(0, 230, 118, 0.25);
+      color: var(--emerald);
+      background: rgba(0, 230, 118, 0.09);
+      border: 1px solid rgba(0, 230, 118, 0.22);
     }
+    .project-icon svg { width: 24px; height: 24px; }
+    .badges { display: flex; gap: 0.4rem; align-items: center; }
     .version {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--cyan);
       background: rgba(34, 211, 238, 0.09);
       border: 1px solid rgba(34, 211, 238, 0.25);
       border-radius: 999px;
       padding: 0.25rem 0.65rem;
     }
+    .new-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ff8fa3;
+      background: rgba(255, 59, 92, 0.12);
+      border: 1px solid rgba(255, 59, 92, 0.4);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem;
+      letter-spacing: 0.05em;
+    }
     .project-card h3 {
       font-family: var(--mono);
-      font-size: 1.08rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+      margin-bottom: 0.55rem;
       letter-spacing: 0.01em;
     }
     .project-card p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       flex: 1;
     }
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin: 1rem 0 1.1rem;
+      margin: 1.05rem 0 1.15rem;
     }
     .tag {
       font-family: var(--mono);
@@ -566,11 +703,29 @@
       border-radius: 999px;
       padding: 0.22rem 0.6rem;
     }
+    .project-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .lang .dot { width: 10px; height: 10px; border-radius: 50%; }
     .project-link {
       font-family: var(--mono);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--emerald);
+      white-space: nowrap;
     }
     .project-link:hover { color: var(--cyan); text-decoration: none; }
 
@@ -580,7 +735,7 @@
       display: flex;
       align-items: center;
       gap: 0.9rem;
-      padding: 1.1rem 1.4rem;
+      padding: 1.15rem 1.4rem;
       border-style: dashed;
       border-color: rgba(0, 230, 118, 0.35);
     }
@@ -596,115 +751,77 @@
       animation: pulse 2s infinite;
     }
 
-    /* Hero logo */
-    .hero-logo {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--emerald);
-      box-shadow: 0 0 28px rgba(0, 230, 118, 0.4);
-      margin-bottom: 1.1rem;
-      display: block;
-    }
-
-    /* Scroll progress bar */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0;
-      z-index: 60;
-      background: linear-gradient(90deg, var(--emerald), var(--cyan));
-      box-shadow: 0 0 12px rgba(0, 230, 118, 0.6);
-    }
-
-    /* Tools ticker */
-    .ticker {
-      margin-top: 2.5rem;
-      overflow: hidden;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 0.7rem 0;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    }
-    .ticker-track {
+    /* Certification */
+    .cert-card {
       display: flex;
-      width: max-content;
-      animation: marquee 36s linear infinite;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      align-items: center;
+      padding: 2.1rem;
+      border-color: rgba(34, 211, 238, 0.3);
+      background: linear-gradient(140deg, rgba(34, 211, 238, 0.08), rgba(0, 230, 118, 0.04));
     }
-    .ticker-track span {
+    .cert-badge {
+      flex-shrink: 0;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, rgba(34, 211, 238, 0.25), rgba(0, 230, 118, 0.1));
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 32px rgba(34, 211, 238, 0.25);
+      color: var(--cyan);
+    }
+    .cert-badge svg { width: 40px; height: 40px; }
+    .cert-badge .lbl { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; color: var(--cyan); margin-top: 0.35rem; }
+    .cert-info { flex: 1; min-width: 240px; }
+    .cert-info h3 { font-size: 1.35rem; margin-bottom: 0.4rem; line-height: 1.3; }
+    .cert-info p { color: var(--muted); }
+    .cert-info .issuer { font-family: var(--mono); font-size: 0.85rem; color: var(--cyan); margin-top: 0.65rem; }
+    .verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       font-family: var(--mono);
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      white-space: nowrap;
-      padding-right: 0.5rem;
-    }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-
-    /* Section title underline */
-    .section-head h2::after {
-      content: "";
-      display: block;
-      width: 56px;
-      height: 3px;
-      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--emerald);
+      background: rgba(0, 230, 118, 0.1);
+      border: 1px solid rgba(0, 230, 118, 0.3);
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--emerald), var(--cyan));
-    }
-
-    /* Stat hover */
-    .stat { transition: transform 0.2s, border-color 0.2s; }
-    .stat:hover {
-      transform: translateY(-3px);
-      border-color: rgba(0, 230, 118, 0.35);
-    }
-
-    /* Flagship + NEW badges */
-    .project-card.flagship {
-      border-color: rgba(0, 230, 118, 0.4);
-      background: linear-gradient(160deg, rgba(0, 230, 118, 0.08), rgba(34, 211, 238, 0.03));
-    }
-    .badges { display: flex; gap: 0.4rem; align-items: center; }
-    .flagship-badge {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #04120a;
-      background: var(--emerald);
-      border-radius: 999px;
-      padding: 0.25rem 0.65rem;
-      letter-spacing: 0.05em;
-    }
-    .new-badge {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #ff8fa3;
-      background: rgba(255, 59, 92, 0.12);
-      border: 1px solid rgba(255, 59, 92, 0.4);
-      border-radius: 999px;
-      padding: 0.25rem 0.6rem;
-      letter-spacing: 0.05em;
+      padding: 0.28rem 0.8rem;
+      margin-top: 0.8rem;
     }
 
     /* Skills */
+    .skill-groups {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .skill-group { padding: 1.8rem; }
+    .skill-group h3 {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 1.1rem;
+      text-transform: uppercase;
+    }
     .skills-cloud {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.7rem;
+      gap: 0.6rem;
     }
     .skill {
       font-family: var(--mono);
-      font-size: 0.92rem;
-      padding: 0.6rem 1.1rem;
+      font-size: 0.86rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(8px);
       transition: border-color 0.2s, color 0.2s, transform 0.15s;
       cursor: default;
     }
@@ -713,7 +830,17 @@
       color: var(--emerald);
       transform: translateY(-2px);
     }
-    .skill.core { border-color: rgba(0, 230, 118, 0.4); color: var(--emerald); }
+
+    /* CTA band */
+    .cta-band { padding: 1rem 0 4.5rem; }
+    .cta-inner {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-color: rgba(0, 230, 118, 0.3);
+      background: linear-gradient(150deg, rgba(0, 230, 118, 0.09), rgba(34, 211, 238, 0.04));
+    }
+    .cta-inner h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); letter-spacing: -0.01em; }
+    .cta-inner p { color: var(--muted); margin: 0.7rem auto 0; max-width: 36rem; }
 
     /* Connect */
     .connect-grid {
@@ -725,7 +852,7 @@
       display: flex;
       align-items: center;
       gap: 1rem;
-      padding: 1.4rem 1.5rem;
+      padding: 1.45rem 1.5rem;
       transition: transform 0.2s, border-color 0.2s;
     }
     .connect-card:hover {
@@ -737,14 +864,15 @@
       width: 46px;
       height: 46px;
       flex-shrink: 0;
-      border-radius: 12px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
-      background: rgba(34, 211, 238, 0.1);
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.09);
       border: 1px solid rgba(34, 211, 238, 0.25);
     }
+    .connect-card .icon svg { width: 23px; height: 23px; }
     .connect-card b { display: block; color: var(--text); font-size: 1rem; }
     .connect-card span { color: var(--muted); font-family: var(--mono); font-size: 0.82rem; }
     .connect-card .arrow { margin-left: auto; color: var(--muted); }
@@ -752,9 +880,35 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2.5rem 0 2rem;
+      padding: 3.5rem 0 2rem;
       margin-top: 1rem;
     }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 2.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .footer-brand p { color: var(--muted); font-size: 0.94rem; margin-top: 0.8rem; max-width: 26rem; }
+    .footer-brand .motto-mini {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      color: var(--emerald);
+      margin-top: 0.9rem;
+    }
+    .footer-col h4 {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.55rem; }
+    .footer-col a { color: var(--muted); font-size: 0.94rem; }
+    .footer-col a:hover { color: var(--emerald); text-decoration: none; }
     .disclaimer {
       font-size: 0.88rem;
       color: var(--muted);
@@ -782,39 +936,50 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .skill-groups { grid-template-columns: 1fr; }
+    }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
       .about-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .showcase { grid-template-columns: 1fr; }
       .connect-grid { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .stats-strip { flex-wrap: wrap; }
+      .stat-item { flex: 1 1 40%; padding: 0.6rem 1rem; }
+      .stat-item:nth-child(3) { border-left: none; }
     }
     @media (max-width: 640px) {
       .nav-toggle { display: block; }
+      .header-cta { display: none; }
       nav ul {
         display: none;
         position: absolute;
-        top: 64px;
+        top: 72px;
         left: 0;
         right: 0;
         flex-direction: column;
         gap: 0;
-        background: rgba(5, 8, 10, 0.97);
+        background: rgba(6, 9, 11, 0.97);
         border-bottom: 1px solid var(--border);
-        padding: 0.5rem 1.25rem 1rem;
+        padding: 0.5rem 1.5rem 1rem;
       }
       nav ul.open { display: flex; }
-      nav ul li { padding: 0.6rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+      nav ul li { padding: 0.65rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
       nav ul li:last-child { border-bottom: none; }
-      .hero { padding: 3rem 0 2.5rem; }
+      .hero { padding: 3.2rem 0 2rem; }
       .projects-grid { grid-template-columns: 1fr; }
-      .term-body { font-size: 0.8rem; min-height: 13rem; }
-      section { padding: 3rem 0; }
+      .term-body { font-size: 0.8rem; min-height: 13.5rem; }
+      section { padding: 3.2rem 0; }
+      .showcase, .about-card, .philosophy-card, .cert-card, .cta-inner { padding: 1.5rem; }
+      .showcase-term { font-size: 0.72rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .badge .dot, .brand .cursor, .term-body .caret { animation: none; }
+      .badge .dot, .brand .cursor, .term-body .caret, .wip-dot { animation: none; }
       .ticker-track { animation: none; }
     }
   </style>
@@ -832,11 +997,13 @@
         <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">☰</button>
         <ul id="navMenu">
           <li><a href="#about">About</a></li>
-          <li><a href="#certification">Certification</a></li>
+          <li><a href="#services">What I Do</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#certification">Certification</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#connect">Connect</a></li>
         </ul>
+        <a class="btn btn-primary btn-small header-cta" href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -851,7 +1018,9 @@
             <span class="badge"><span class="dot"></span> Available for Bug Bounty &amp; Security Research</span>
             <h1>DARK<br><span class="grad">IBRAHIM</span></h1>
             <p class="role"><strong>Md Ibrahim</strong> — Cyber Security Expert · Bug Bounty Hunter · Open-Source Tool Developer · Bangladesh</p>
-            <p class="motto">WE DEFEND, NOT DESTROY</p>
+            <blockquote class="motto">“WE DEFEND, NOT DESTROY”
+              <small>— THE RULE EVERY TOOL ON THIS SITE LIVES BY</small>
+            </blockquote>
             <p class="lead">I build free, open-source Python security tools that help defenders find weaknesses before attackers do. Six years in cyber security — from TLS auditing and JWT analysis to OSINT and phishing defence.</p>
             <div class="cta-row">
               <a class="btn btn-primary" href="#projects">View Projects ↓</a>
@@ -873,11 +1042,11 @@
           </div>
         </div>
 
-        <div class="stats" role="list" aria-label="Key numbers">
-          <div class="stat" role="listitem"><b>6+</b><span>Years in Cyber Security</span></div>
-          <div class="stat" role="listitem"><b>15</b><span>Open-Source Tools</span></div>
-          <div class="stat" role="listitem"><b>15</b><span>Open-Source Projects</span></div>
-          <div class="stat" role="listitem"><b>100%</b><span>Ethical &amp; Defensive</span></div>
+        <div class="stats-strip reveal" role="list" aria-label="Key numbers">
+          <div class="stat-item" role="listitem"><b>6+</b><span>Years in Cyber Security</span></div>
+          <div class="stat-item" role="listitem"><b>15</b><span>Open-Source Tools</span></div>
+          <div class="stat-item" role="listitem"><b>15</b><span>Open-Source Projects</span></div>
+          <div class="stat-item" role="listitem"><b>100%</b><span>Ethical &amp; Defensive</span></div>
         </div>
 
         <div class="ticker" aria-hidden="true">
@@ -916,25 +1085,74 @@
       </div>
     </section>
 
-    <!-- ============ CERTIFICATION ============ -->
-    <section id="certification" aria-label="Certification">
+    <!-- ============ WHAT I DO ============ -->
+    <section id="services" aria-label="What I do">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">02 // Verified Credential</span>
-          <h2>Certification</h2>
+          <span class="kicker">02 // What I Do</span>
+          <h2>Security, Built for Defenders</h2>
+          <p>Three things I do every day — hunting flaws, building the tools to find them, and helping systems get stronger.</p>
         </div>
-        <article class="glass cert-card reveal">
-          <div class="cert-badge" aria-hidden="true">
-            <span class="shield">🛡️</span>
-            <span class="lbl">VERIFIED</span>
+        <div class="services-grid">
+          <article class="glass service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            </div>
+            <h3>Bug Bounty &amp; Security Research</h3>
+            <p>I hunt vulnerabilities in real systems — web, API and infrastructure — and report them responsibly so they get fixed before attackers find them.</p>
+          </article>
+          <article class="glass service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6L3 12l5 6M16 6l5 6-5 6"/></svg>
+            </div>
+            <h3>Open-Source Tool Development</h3>
+            <p>I design and publish free Python security tools — scanners, auditors and OSINT utilities — real tested code anyone can run, study and learn from.</p>
+          </article>
+          <article class="glass service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Security Auditing &amp; Code Review</h3>
+            <p>From TLS configurations and JWT implementations to CORS and HTTP headers, I audit the small details that decide whether a system stays safe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED PROJECT ============ -->
+    <section id="featured" aria-label="Featured project">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">03 // Featured Project</span>
+          <h2>The Flagship Toolkit</h2>
+        </div>
+        <article class="glass showcase reveal">
+          <div class="showcase-text">
+            <span class="flag">
+              <span class="version">v4.0.4</span>
+              <span class="version" style="color: var(--emerald); border-color: rgba(0,230,118,0.35); background: rgba(0,230,118,0.09);">★ FLAGSHIP</span>
+            </span>
+            <h3>IBRAHIM SECURITY FRAMEWORK (ISF)</h3>
+            <p>My flagship terminal toolkit — 20 security, OSINT and network modules behind one clean menu. Port scanning, DNS lookup, IP tracking, URL scanning, subdomain discovery, hash tools, password generation and more, in a single Python project.</p>
+            <ul class="check-list">
+              <li><strong>20 modules</strong> across 5 categories — network, OSINT, web, security, system</li>
+              <li><strong>49 automated tests</strong> — every module covered, zero live network needed</li>
+              <li><strong>Runs anywhere</strong> — Termux, Kali Linux and any Linux terminal</li>
+              <li><strong>MIT licensed</strong> — free forever, for learners and defenders</li>
+            </ul>
+            <div class="cta-row" style="margin-top: 0;">
+              <a class="btn btn-primary" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework" target="_blank" rel="noopener">View on GitHub ↗</a>
+              <a class="btn btn-ghost" href="#projects">All Projects ↓</a>
+            </div>
           </div>
-          <div class="cert-info">
-            <h3>OPSWAT Introduction to Critical Infrastructure Protection (ICIP)</h3>
-            <p>Foundational certification in protecting critical infrastructure — the systems, networks and assets that modern society depends on. Issued by OPSWAT and verifiable on Credly.</p>
-            <p class="issuer">Issued by OPSWAT · Credential ID on Credly</p>
-            <span class="verified">✓ Verified Credential</span>
-          </div>
-          <a class="btn btn-primary" href="https://www.credly.com/badges/75bcf6df-4393-41c2-a984-3a5a952f038b" target="_blank" rel="noopener">Verify on Credly ↗</a>
+          <div class="showcase-term" aria-hidden="true"><span class="cmd">┌─[DARK IBRAHIM@ISF]─[~]</span>
+│  [01] IP Pinger        [11] IP Tracker
+│  [02] Port Scanner     [12] My IP Info
+│  [03] DNS Lookup       [13] Phone Info
+│  [04] Header Grabber   [14] Username Search
+│  [05] URL Scanner      [15] Hash Tools
+│  [06] Admin Finder     [16] Password Gen
+<span class="hl">└──╼ $ python3 main.py</span></div>
         </article>
       </div>
     </section>
@@ -943,175 +1161,220 @@
     <section id="projects" aria-label="Open-source projects">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">03 // Open Source</span>
-          <h2>Featured Projects</h2>
+          <span class="kicker">04 // Open Source</span>
+          <h2>All Projects</h2>
           <p>All 15 free Python security tools — version 4.0.4, MIT licensed, tested and maintained. Clone them, run them, break them, improve them.</p>
         </div>
         <div class="projects-grid">
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🔒</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>SSL-INSPECTOR</h3>
             <p>TLS/SSL security scanner — checks certificates, cipher suites, protocol versions and HSTS, and probes for Heartbleed, POODLE, FREAK, Logjam, DROWN and ROBOT vulnerabilities.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">TLS / SSL</span><span class="tag">Cryptography</span><span class="tag">CLI</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/ssl-inspector" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">TLS / SSL</span><span class="tag">Cryptography</span><span class="tag">CLI</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/ssl-inspector" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🔑</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M17 4l3 3M14 7l3 3"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>DARK-JWT-INSPECTOR</h3>
             <p>Offline-first JWT decoder, security auditor and signature verifier. Detects algorithm confusion, weak secrets, missing expiry and other token flaws — no data ever leaves your machine.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">JWT</span><span class="tag">AppSec</span><span class="tag">Offline</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/DARK-JWT-INSPECTOR" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">JWT</span><span class="tag">AppSec</span><span class="tag">Offline</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/DARK-JWT-INSPECTOR" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
-          <article class="glass project-card flagship reveal">
+          <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">⚔️</span>
-              <span class="badges"><span class="version">v4.0.4</span><span class="flagship-badge">★ FLAGSHIP</span></span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span><span class="version" style="color: var(--emerald); border-color: rgba(0,230,118,0.35); background: rgba(0,230,118,0.09);">★ FLAGSHIP</span></span>
             </div>
             <h3>IBRAHIM SECURITY FRAMEWORK (ISF)</h3>
             <p>Modular terminal toolkit with 20 security, OSINT and network modules — port scanning, DNS lookup, IP tracking, URL scanning, subdomain finder, hash tools, password generator and more.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">OSINT</span><span class="tag">Network</span><span class="tag">20 Modules</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">OSINT</span><span class="tag">Network</span><span class="tag">20 Modules</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🎣</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>PHISH-GUARD</h3>
             <p>Offline heuristic phishing URL analyzer with risk scoring. Flags lookalike domains, suspicious TLDs, IP-based URLs and deceptive patterns — fully offline, no third-party lookups.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Phishing</span><span class="tag">Heuristics</span><span class="tag">Offline</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/phish_guard" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">Phishing</span><span class="tag">Heuristics</span><span class="tag">Offline</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/phish_guard" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🔣</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>DARK IBRAHIM Base64 Toolkit</h3>
             <p>CLI Base64 encoder/decoder for text, files and URL-safe modes. Clean, fast and dependency-free — a daily-driver utility for security researchers and developers.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">Encoding</span><span class="tag">Stdlib Only</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark_ibrahim_b64" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">Encoding</span><span class="tag">Stdlib Only</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark_ibrahim_b64" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🔍</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>DARK RECON SUITE</h3>
             <p>Python recon dashboard — network, OSINT and Wi-Fi modules with Termux support. Run scans, gather intel and map targets from one clean menu.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Recon</span><span class="tag">OSINT</span><span class="tag">Wi-Fi</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark_recon_suite" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">Recon</span><span class="tag">OSINT</span><span class="tag">Wi-Fi</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark_recon_suite" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">📡</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.5 18.5a9 9 0 0 1 0-13M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>DARK NETWORK SCANNER</h3>
             <p>Fast network scanner — discovers live hosts, open ports and running services on your local network, with a clean report for every scan.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Network</span><span class="tag">Port Scan</span><span class="tag">CLI</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark_network_scanner" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">Network</span><span class="tag">Port Scan</span><span class="tag">CLI</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark_network_scanner" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">✍️</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>DARK PROMPT STUDIO</h3>
             <p>Prompt engineering studio — craft, test and organize AI prompts for security research, with saved templates and a focused workspace.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">AI Prompts</span><span class="tag">Productivity</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark_prompt_studio" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">AI Prompts</span><span class="tag">Productivity</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark_prompt_studio" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🧰</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>Bug Bounty Toolkit</h3>
             <p>Bug bounty recon toolkit — automates the first steps of a hunt: subdomain discovery, live-host checks and quick target profiling.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Bug Bounty</span><span class="tag">Recon</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-toolkit" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">Bug Bounty</span><span class="tag">Recon</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-toolkit" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">📸</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>DARK IBRAHIM INSTA EYE</h3>
             <p>Instagram OSINT tool — profile analysis, followers, following and media lookup. Works without login for public data; optional login for more.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">OSINT</span><span class="tag">Instagram</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-insta-eye" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">OSINT</span><span class="tag">Instagram</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-insta-eye" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🛠️</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>DARK IBRAHIM RECON SUITE</h3>
             <p>One-command recon installer for Kali / Ubuntu — installs Subfinder, Amass, Assetfinder, Findomain, MassDNS and more, idempotent and dry-run safe.</p>
-            <div class="tags"><span class="tag">Bash</span><span class="tag">Installer</span><span class="tag">Kali Linux</span><span class="tag">Recon</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-recon-suite" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">Installer</span><span class="tag">Kali Linux</span><span class="tag">Recon</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#89e051"></span>Bash</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-recon-suite" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🌐</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>HTTP HEADERS SCANNER (Web)</h3>
             <p>Web dashboard that grades any site's security headers 0–100 (A+ to F) — CSP, HSTS, X-Frame-Options and 6 more — with findings, fixes and PDF/JSON reports.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Web Security</span><span class="tag">SSRF-Safe</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-http-headers-scanner" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">Flask</span><span class="tag">Web Security</span><span class="tag">SSRF-Safe</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-http-headers-scanner" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">💻</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>HTTP HEADERS SCANNER (CLI)</h3>
             <p>Terminal scanner for 10 security headers with A+–F grades, Server-disclosure warnings, cookie flag checks and JSON reports — single URL or a whole list.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">Web Security</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-http-headers-scanner" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">Web Security</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-http-headers-scanner" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🔓</span>
-              <span class="version">v4.0.4</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/></svg></span>
+              <span class="badges"><span class="version">v4.0.4</span></span>
             </div>
             <h3>CORS MISCONFIGURATION CHECKER</h3>
             <p>Single-file CLI that probes CORS misconfigurations — wildcard origins, null origin, credential reflection and scheme downgrade — with a clear verdict.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">CORS</span><span class="tag">Web Security</span><span class="tag">CLI</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-cors-checker" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">CORS</span><span class="tag">Web Security</span><span class="tag">CLI</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-ibrahim-cors-checker" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
           <article class="glass project-card reveal">
             <div class="project-top">
-              <span class="project-icon" aria-hidden="true">🛡️</span>
+              <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
               <span class="badges"><span class="version">v4.0.4</span><span class="new-badge">NEW</span></span>
             </div>
             <h3>DARK CORS INSPECTOR</h3>
             <p>Full modular CORS inspector — preflight analysis, risk scoring 0–100, SSRF protection and JSON / HTML / CSV reports. The deep-dive version of the checker.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">CORS</span><span class="tag">Web Security</span><span class="tag">Reports</span></div>
-            <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-cors-inspector" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="tags"><span class="tag">CORS</span><span class="tag">Web Security</span><span class="tag">Reports</span></div>
+            <div class="project-foot">
+              <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/dark-cors-inspector" target="_blank" rel="noopener">View on GitHub →</a>
+            </div>
           </article>
 
         </div>
@@ -1123,29 +1386,83 @@
       </div>
     </section>
 
+    <!-- ============ CERTIFICATION ============ -->
+    <section id="certification" aria-label="Certification">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">05 // Verified Credential</span>
+          <h2>Certification</h2>
+        </div>
+        <article class="glass cert-card reveal">
+          <div class="cert-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span class="lbl">VERIFIED</span>
+          </div>
+          <div class="cert-info">
+            <h3>OPSWAT Introduction to Critical Infrastructure Protection (ICIP)</h3>
+            <p>Foundational certification in protecting critical infrastructure — the systems, networks and assets that modern society depends on. Issued by OPSWAT and verifiable on Credly.</p>
+            <p class="issuer">Issued by OPSWAT · Earned November 2026 · Credential ID on Credly</p>
+            <span class="verified">✓ Verified Credential</span>
+          </div>
+          <a class="btn btn-primary" href="https://www.credly.com/badges/75bcf6df-4393-41c2-a984-3a5a952f038b" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </article>
+      </div>
+    </section>
+
     <!-- ============ SKILLS ============ -->
     <section id="skills" aria-label="Core skills">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">04 // Arsenal</span>
+          <span class="kicker">06 // Arsenal</span>
           <h2>Core Skills</h2>
+          <p>The stack behind every tool — languages I build with, security I practise, and the environments I work in.</p>
         </div>
-        <div class="skills-cloud reveal">
-          <span class="skill core">Python</span>
-          <span class="skill core">AppSec</span>
-          <span class="skill core">OSINT</span>
-          <span class="skill core">Linux</span>
-          <span class="skill">Bug Bounty</span>
-          <span class="skill">Network Security</span>
-          <span class="skill">Cryptography</span>
-          <span class="skill">Web Security</span>
-          <span class="skill">TLS / SSL</span>
-          <span class="skill">JWT Security</span>
-          <span class="skill">Phishing Analysis</span>
-          <span class="skill">Bash</span>
-          <span class="skill">Kali Linux</span>
-          <span class="skill">Termux</span>
-          <span class="skill">Git &amp; GitHub</span>
+        <div class="skill-groups">
+          <article class="glass skill-group reveal">
+            <h3>Core Stack</h3>
+            <div class="skills-cloud">
+              <span class="skill">Python</span>
+              <span class="skill">Bash</span>
+              <span class="skill">Linux</span>
+              <span class="skill">Git &amp; GitHub</span>
+            </div>
+          </article>
+          <article class="glass skill-group reveal">
+            <h3>Security Expertise</h3>
+            <div class="skills-cloud">
+              <span class="skill">AppSec</span>
+              <span class="skill">OSINT</span>
+              <span class="skill">Network Security</span>
+              <span class="skill">Cryptography</span>
+              <span class="skill">Web Security</span>
+              <span class="skill">TLS / SSL</span>
+              <span class="skill">JWT Security</span>
+              <span class="skill">Phishing Analysis</span>
+            </div>
+          </article>
+          <article class="glass skill-group reveal">
+            <h3>Environment &amp; Practice</h3>
+            <div class="skills-cloud">
+              <span class="skill">Kali Linux</span>
+              <span class="skill">Termux</span>
+              <span class="skill">Bug Bounty</span>
+              <span class="skill">Responsible Disclosure</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA BAND ============ -->
+    <section class="cta-band" aria-label="Work together">
+      <div class="container">
+        <div class="glass cta-inner reveal">
+          <h2>Have a system that needs securing?</h2>
+          <p>I take on responsible security research and bug bounty work. Reach out on Telegram — I reply personally.</p>
+          <div class="cta-row center">
+            <a class="btn btn-primary" href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Message on Telegram ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">Follow on GitHub ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1154,23 +1471,23 @@
     <section id="connect" aria-label="Connect">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">05 // Connect</span>
+          <span class="kicker">07 // Connect</span>
           <h2>Find Me Online</h2>
           <p>New tools drop regularly — follow the work, ask questions, or report an issue on GitHub.</p>
         </div>
         <div class="connect-grid">
           <a class="glass connect-card reveal" href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">🐙</span>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span>
             <span><b>GitHub</b><span>darkibrahim193-tech</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a class="glass connect-card reveal" href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">✈️</span>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11.5l6 2.5M21 4l-2.5 16-6.5-6.5M21 4L9 14M9 14l-2 5.5"/></svg></span>
             <span><b>Telegram</b><span>@Hunter_1B4H14</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a class="glass connect-card reveal" href="https://www.facebook.com/profile.php?id=61580661413217" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">👍</span>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
             <span><b>Facebook</b><span>Bug Hunter</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
@@ -1181,6 +1498,36 @@
 
   <footer>
     <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="DARK IBRAHIM — back to top">
+            <span class="prompt">┌─[</span><span class="handle">DARK&nbsp;IBRAHIM</span><span class="prompt">]</span>
+          </a>
+          <p>Cyber Security Expert, Bug Bounty Hunter &amp; Open-Source Tool Developer from Bangladesh. Building free security tools that help defenders stay ahead.</p>
+          <p class="motto-mini">WE DEFEND, NOT DESTROY</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">What I Do</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certification">Certification</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#connect">Connect</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Top Projects</h4>
+          <ul>
+            <li><a href="https://github.com/darkibrahim193-tech/ibrahim-security-framework" target="_blank" rel="noopener">ISF — Security Framework</a></li>
+            <li><a href="https://github.com/darkibrahim193-tech/ssl-inspector" target="_blank" rel="noopener">SSL-INSPECTOR</a></li>
+            <li><a href="https://github.com/darkibrahim193-tech/DARK-JWT-INSPECTOR" target="_blank" rel="noopener">DARK-JWT-INSPECTOR</a></li>
+            <li><a href="https://github.com/darkibrahim193-tech/phish_guard" target="_blank" rel="noopener">PHISH-GUARD</a></li>
+            <li><a href="https://github.com/darkibrahim193-tech?tab=repositories" target="_blank" rel="noopener">All repositories →</a></li>
+          </ul>
+        </div>
+      </div>
       <div class="disclaimer">
         <strong>⚠ ETHICAL USE DISCLAIMER</strong><br>
         All tools on this site are provided strictly for educational purposes and authorized penetration testing only. Only test systems you own or have written permission to test. DARK IBRAHIM is not responsible for any misuse of these tools.
