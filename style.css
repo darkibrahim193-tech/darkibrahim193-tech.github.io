@@ -851,23 +851,6 @@ footer {
 }
 .footer-bottom .heart { color: var(--amber); }
 
-/* ---------- Page-load sequence (hero only) ---------- */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-/* Gated behind html.site-ready so the hero entrance plays once the
-   page is ready; with JS off there is no animation
-   and all content is simply visible. */
-html.site-ready .hero [data-load] { animation: rise 0.9s cubic-bezier(0.16, 0.8, 0.24, 1) both; }
-html.site-ready .hero [data-load="1"] { animation-delay: 0.05s; }
-html.site-ready .hero [data-load="2"] { animation-delay: 0.18s; }
-html.site-ready .hero [data-load="3"] { animation-delay: 0.32s; }
-html.site-ready .hero [data-load="4"] { animation-delay: 0.45s; }
-html.site-ready .hero [data-load="5"] { animation-delay: 0.58s; }
-html.site-ready .hero [data-load="6"] { animation-delay: 0.7s; }
-html.site-ready .hero [data-load="7"] { animation-delay: 0.84s; }
-
 /* ---------- Filter reveal ---------- */
 @keyframes rowIn {
   from { opacity: 0; transform: translateY(8px); }
@@ -927,7 +910,6 @@ html.site-ready .hero [data-load="7"] { animation-delay: 0.84s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero [data-load] { animation: none; }
   .availability .dot, .brand .cursor, .term-body .caret, .wip-dot { animation: none; }
   .project-row.row-in { animation: none; }
 }
