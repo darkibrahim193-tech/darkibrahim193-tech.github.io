@@ -1,0 +1,8 @@
+# Ignore OS and editor files — the site itself is plain HTML/CSS/JS
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+*.tmp
+*.bak
