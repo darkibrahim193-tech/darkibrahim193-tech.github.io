@@ -635,6 +635,29 @@ section { padding: 7rem 0; }
 .project-row:hover .project-link { color: var(--amber); }
 .project-link:hover { text-decoration: none; }
 
+/* Account-update notice banner */
+.notice-banner {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius);
+}
+.notice-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.4rem;
+}
+.notice-banner p { color: var(--muted); }
+.notice-banner p strong { color: var(--text); }
+.notice-banner a { color: var(--amber); }
+
 /* Work-in-progress strip */
 .wip-strip {
   margin-top: 1.75rem;
