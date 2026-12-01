@@ -59,13 +59,13 @@
       [
         { t: "cmd", s: "$ python3 main.py" },
         { t: "out", s: "┌─[DARK IBRAHIM@ISF]─[~]" },
-        { t: "out", s: "[01] Port Scanner   [11] IP Tracker" },
-        { t: "out", s: "[02] DNS Lookup    [12] My IP Info" },
-        { t: "hl",  s: "20 modules — pick one to run" }
+        { t: "out", s: "[01] IP Pinger   [11] Admin Finder" },
+        { t: "out", s: "[02] Port Scanner    [12] Subdomain Finder" },
+        { t: "hl",  s: "25 tools — pick one to run" }
       ],
       [
         { t: "cmd", s: "$ python3 -m pytest tests/ -v" },
-        { t: "out", s: "49 passed" },
+        { t: "out", s: "99 passed" },
         { t: "cmd", s: "$ git clone https://github.com/darkibrahim193-tech/ssl-inspector.git" },
         { t: "out", s: "Cloning into 'ssl-inspector'..." },
         { t: "hl",  s: "19 tools — all on GitHub" }
