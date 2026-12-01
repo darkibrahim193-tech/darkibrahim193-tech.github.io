@@ -5,7 +5,7 @@
    Type: Bricolage Grotesque (display) · IBM Plex Sans (body) ·
    JetBrains Mono (terminal / labels only)
    Upgrades: larger display type, roomier rhythm, richer hover/press
-   motion, JS-only code-running intro, looping hero terminal.
+   motion, looping hero terminal.
    ============================================================ */
 
 :root {
@@ -856,8 +856,8 @@ footer {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
-/* Gated behind html.site-ready so the hero entrance plays after the
-   JS intro overlay dismisses; with JS off there is no animation
+/* Gated behind html.site-ready so the hero entrance plays once the
+   page is ready; with JS off there is no animation
    and all content is simply visible. */
 html.site-ready .hero [data-load] { animation: rise 0.9s cubic-bezier(0.16, 0.8, 0.24, 1) both; }
 html.site-ready .hero [data-load="1"] { animation-delay: 0.05s; }
@@ -868,59 +868,12 @@ html.site-ready .hero [data-load="5"] { animation-delay: 0.58s; }
 html.site-ready .hero [data-load="6"] { animation-delay: 0.7s; }
 html.site-ready .hero [data-load="7"] { animation-delay: 0.84s; }
 
-/* ---------- Filter reveal + opening intro ---------- */
+/* ---------- Filter reveal ---------- */
 @keyframes rowIn {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .project-row.row-in { animation: rowIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-
-/* Opening "code running" intro — the overlay element itself is
-   created by JavaScript only, so with JS off nothing ever appears. */
-.intro-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--ink);
-  cursor: pointer;
-  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
-}
-.intro-overlay.intro-done {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.intro-term { width: min(560px, 90vw); }
-.intro-body {
-  font-family: var(--mono);
-  font-size: 1rem;
-  line-height: 1.9;
-  white-space: pre-wrap;
-  word-break: break-word;
-  min-height: 11.5rem;
-}
-.intro-body .cmd { color: var(--amber); }
-.intro-body .out { color: var(--text); }
-.intro-body .hl { color: var(--term-hl); }
-.intro-body .caret {
-  display: inline-block;
-  width: 9px;
-  height: 1.05em;
-  background: var(--amber);
-  vertical-align: text-bottom;
-  animation: blink 1s steps(1) infinite;
-}
-.intro-hint {
-  margin-top: 1.5rem;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  text-align: center;
-  letter-spacing: 0.06em;
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
@@ -975,7 +928,6 @@ html.site-ready .hero [data-load="7"] { animation-delay: 0.84s; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero [data-load] { animation: none; }
-  .availability .dot, .brand .cursor, .term-body .caret, .intro-body .caret, .wip-dot { animation: none; }
+  .availability .dot, .brand .cursor, .term-body .caret, .wip-dot { animation: none; }
   .project-row.row-in { animation: none; }
-  .intro-overlay { display: none; }
 }

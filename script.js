@@ -1,6 +1,6 @@
 /* ============================================================
    DARK IBRAHIM — portfolio v5
-   Vanilla JS only: opening code-running intro, looping hero
+   Vanilla JS only: looping hero
    terminal, mobile nav, project filter, footer year,
    scroll progress. No frameworks, no trackers, no network calls.
    ============================================================ */
@@ -8,9 +8,8 @@
   "use strict";
 
   /* ---- Runs fn once the page is ready to animate.
-     The intro overlay dismisses and calls markReady(); if the
-     intro is skipped (reduced motion) markReady runs at once.
-     A safety timeout guarantees fn() always runs. ---- */
+     markReady() runs at once on load; a safety timeout
+     guarantees fn() always runs. ---- */
   var readyFired = false;
   function whenReady(fn) {
     if (readyFired || document.documentElement.classList.contains("site-ready")) {
@@ -33,87 +32,10 @@
     document.dispatchEvent(new CustomEvent("site:ready"));
   }
 
-  /* ---- Opening "code running" intro (JS-injected only) ----
-     The overlay element is created here in JS, so with JS
-     disabled it never exists and the site is fully visible.
-     Real commands from the site; max ~3.5s; click or any key
-     skips it. Reduced motion skips it entirely. ---- */
-  (function intro() {
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) { markReady(); return; }
-
-    var overlay = document.createElement("div");
-    overlay.className = "intro-overlay";
-    overlay.setAttribute("aria-hidden", "true");
-    var term = document.createElement("div");
-    term.className = "intro-term";
-    var bodyEl = document.createElement("div");
-    bodyEl.className = "intro-body";
-    var hint = document.createElement("p");
-    hint.className = "intro-hint";
-    hint.textContent = "click anywhere or press any key to skip";
-    term.appendChild(bodyEl);
-    term.appendChild(hint);
-    overlay.appendChild(term);
-    document.body.appendChild(overlay);
-    document.body.style.overflow = "hidden";
-
-    var lines = [
-      { t: "cmd", s: "$ whoami" },
-      { t: "out", s: "dark_ibrahim" },
-      { t: "cmd", s: "$ cat mission.txt" },
-      { t: "hl",  s: "WE DEFEND, NOT DESTROY" },
-      { t: "cmd", s: "$ ls ~/tools" },
-      { t: "out", s: "15 tools — all on GitHub" }
-    ];
-    var li = 0, ci = 0, current = null, timer = null, gone = false;
-    var caret = document.createElement("span");
-    caret.className = "caret";
-
-    function dismiss() {
-      if (gone) return;
-      gone = true;
-      clearTimeout(timer);
-      clearTimeout(safety);
-      overlay.classList.add("intro-done");
-      document.body.style.overflow = "";
-      markReady();
-      setTimeout(function () {
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-      }, 500);
-      document.removeEventListener("keydown", dismiss);
-      overlay.removeEventListener("click", dismiss);
-    }
-
-    /* Hard cap: the intro never runs longer than ~3.5 seconds. */
-    var safety = setTimeout(dismiss, 3400);
-    overlay.addEventListener("click", dismiss);
-    document.addEventListener("keydown", dismiss);
-
-    function tick() {
-      if (gone) return;
-      if (li >= lines.length) { dismiss(); return; }
-      var line = lines[li];
-      if (!current) {
-        current = document.createElement("div");
-        current.className = line.t === "cmd" ? "cmd" : line.t === "hl" ? "hl" : "out";
-        bodyEl.appendChild(current);
-        bodyEl.appendChild(caret);
-        ci = 0;
-      }
-      if (ci < line.s.length) {
-        current.textContent += line.s.charAt(ci);
-        bodyEl.appendChild(caret);
-        ci++;
-        timer = setTimeout(tick, line.t === "cmd" ? 30 : 10);
-      } else {
-        current = null;
-        li++;
-        timer = setTimeout(tick, line.t === "cmd" ? 180 : 260);
-      }
-    }
-    setTimeout(tick, 350);
-  })();
+  /* ---- No opening intro (removed 2026-12-01 at MD's request:
+     it delayed the site appearing). markReady() runs at once so
+     the hero entrance plays immediately on load. ---- */
+  markReady();
 
   /* ---- Hero terminal: continuous typing loop ----
      Types a snippet, shows its output, holds, then clears and
