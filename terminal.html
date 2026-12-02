@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Terminal — DARK IBRAHIM | Run Security Tools Online</title>
+
+  <!-- Primary SEO -->
+  <meta name="description" content="DARK IBRAHIM Browser Terminal — run real security tools in your browser. Base64, JWT decode, hash tools, phishing header analysis and cookie flag checks. No download, no app, no server. WE DEFEND, NOT DESTROY.">
+  <meta name="keywords" content="DARK IBRAHIM, Browser Terminal, online security tools, Base64, JWT decoder, hash identifier, phishing header analyzer, cookie flags, Pyodide">
+  <meta name="author" content="DARK IBRAHIM (Md Ibrahim)">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070b12">
+  <link rel="canonical" href="https://darkibrahim193-tech.github.io/terminal.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DARK IBRAHIM">
+  <meta property="og:title" content="Browser Terminal — DARK IBRAHIM">
+  <meta property="og:description" content="Run real security tools in your browser — no download, no app. Base64, JWT, hashes, phishing headers, cookie flags.">
+  <meta property="og:url" content="https://darkibrahim193-tech.github.io/terminal.html">
+  <meta property="og:image" content="https://darkibrahim193-tech.github.io/logo.jpg">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b12'/%3E%3Cpath d='M32 8 L52 16 V32 C52 46 44 56 32 60 C20 56 12 46 12 32 V16 Z' fill='none' stroke='%23e8a33d' stroke-width='4'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='20' font-weight='bold' fill='%23e8a33d' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ---------- Browser Terminal page ---------- */
+    .term-page { padding: 3.5rem 0 1rem; }
+    .term-page h1 {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 1.02;
+    }
+    .term-page h1 .amber { color: var(--amber); }
+    .term-lead { color: var(--muted); max-width: 44rem; margin-top: 1rem; font-size: 1.08rem; }
+    .term-lead strong { color: var(--text); }
+
+    #browserTerm { margin-top: 2rem; }
+    #browserTerm .term-body {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      padding: 1rem 1rem 0.5rem;
+      height: 26rem;
+      overflow-y: auto;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .t-line { margin: 0 0 0.1rem; }
+    .t-line:empty { height: 0.8rem; }
+    .t-cmd { color: var(--text); }
+    .t-cmd .t-prompt { color: var(--amber); font-weight: 700; }
+    .t-hl { color: var(--term-hl); font-weight: 600; }
+    .t-ok { color: #4ade80; }
+    .t-warn { color: #facc15; }
+    .t-err { color: #f87171; }
+    .t-dim { color: var(--muted); }
+    .t-line a { color: var(--amber); overflow-wrap: anywhere; }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem 0.9rem;
+      border-top: 1px solid var(--line);
+      background: var(--term-bg);
+    }
+    .term-input-row .input-prompt {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--amber);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #termInput {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 16px; /* 16px stops mobile browsers zooming on focus */
+      caret-color: var(--amber);
+    }
+    #termInput:disabled { opacity: 0.55; }
+    .term-status {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.6rem 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .term-status.loading { color: #facc15; }
+    .term-status.ready { color: #4ade80; }
+    .term-status.error { color: #f87171; }
+
+    /* Quick command chips — tap to run */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--amber); color: var(--amber); }
+    .chip-label { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); align-self: center; }
+
+    /* Tool availability cards */
+    .term-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+    .term-tools .panel { padding: 1.4rem 1.5rem; }
+    .term-tools h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+    .term-tools ul { list-style: none; margin: 0; padding: 0; }
+    .term-tools li { padding: 0.35rem 0; color: var(--muted); font-size: 0.95rem; }
+    .term-tools li b { color: var(--text); font-family: var(--mono); font-size: 0.88rem; }
+    .term-tools li .badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+    .badge-run { background: rgba(74, 222, 128, 0.14); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); }
+    .badge-server { background: rgba(250, 204, 21, 0.1); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); }
+    .term-tools p { color: var(--muted); font-size: 0.92rem; margin-top: 0.8rem; }
+
+    .term-note { margin-top: 2rem; }
+    .term-note p { color: var(--muted); }
+
+    @media (max-width: 720px) {
+      .term-tools { grid-template-columns: 1fr; }
+      #browserTerm .term-body { height: 22rem; font-size: 0.82rem; }
+      .term-page { padding-top: 2.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="DARK IBRAHIM — home">
+        <img class="brand-logo" src="logo.jpg" alt="" width="32" height="32">
+        <span class="brand-name">DARK&nbsp;IBRAHIM</span>
+      </a>
+      <nav aria-label="Primary">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">☰</button>
+        <ul id="navMenu">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#services">What I Do</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#certification">Certification</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#connect">Connect</a></li>
+          <li><a href="terminal.html" aria-current="page">Terminal</a></li>
+        </ul>
+        <a class="btn btn-amber btn-small header-cta" href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Hire me ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="term-page" aria-label="Browser terminal">
+      <div class="container">
+        <h1>Browser <span class="amber">Terminal</span></h1>
+        <p class="term-lead"><strong>Run real security tools right here in your browser</strong> — no app, no download, no server. ব্রাউজারেই আসল টুল চালান — কোনো অ্যাপ ডাউনলোড লাগবে না। Type <strong>help</strong> and press Enter. Commands run as real Python (Pyodide) on your own machine — nothing you type ever leaves your browser.</p>
+
+        <div class="terminal" id="browserTerm">
+          <div class="term-bar">
+            <span class="light r"></span><span class="light y"></span><span class="light g"></span>
+            <span class="title">dark_ibrahim@web: ~</span>
+          </div>
+          <div class="term-body" id="termOut" aria-live="polite"></div>
+          <label class="term-input-row" for="termInput">
+            <span class="input-prompt">dark_ibrahim@web:~$</span>
+            <input id="termInput" type="text" autocomplete="off" autocapitalize="off"
+                   autocorrect="off" spellcheck="false" enterkeyhint="go"
+                   placeholder="type help and press Enter…" aria-label="Terminal command">
+          </label>
+          <div class="term-status loading" id="termStatus">Loading Python engine…</div>
+        </div>
+
+        <div class="chip-row" aria-label="Try a command">
+          <span class="chip-label">Try / চেষ্টা করুন:</span>
+          <button type="button" class="chip" data-cmd="help">help</button>
+          <button type="button" class="chip" data-cmd="list">list</button>
+          <button type="button" class="chip" data-cmd="b64 encode Hello DARK IBRAHIM">b64 encode</button>
+          <button type="button" class="chip" data-cmd="hash hello">hash</button>
+          <button type="button" class="chip" data-cmd="phish sample">phish sample</button>
+          <button type="button" class="chip" data-cmd="cookie sample">cookie sample</button>
+          <button type="button" class="chip" data-cmd="passgen">passgen</button>
+        </div>
+
+        <div class="term-tools">
+          <article class="panel">
+            <h3>Runs here in your browser <span class="badge badge-run">REAL · WORKS NOW</span></h3>
+            <ul>
+              <li><b>b64</b> — Base64 Toolkit: encode / decode</li>
+              <li><b>jwt</b> — DARK-JWT-INSPECTOR: decode tokens</li>
+              <li><b>hash / hash-id</b> — ISF: MD5, SHA1, SHA256 + identify</li>
+              <li><b>phish</b> — Phishing Email Header Analyzer v2.0.2: score 0–100</li>
+              <li><b>cookie</b> — Cookie Flags Analyzer v4.0.4: flag score 0–100</li>
+              <li><b>passgen</b> — ISF: strong random password</li>
+            </ul>
+            <p>Real Python, real logic — the same code as the GitHub tools. Your input never leaves your machine.</p>
+          </article>
+          <article class="panel">
+            <h3>Needs the full tool <span class="badge badge-server">SERVER VERSION COMING</span></h3>
+            <ul>
+              <li><b>port-scan</b> — DARK NETWORK SCANNER</li>
+              <li><b>subdomain</b> — Subdomain Enumerator</li>
+              <li><b>dns</b> — DARK DNS SECURITY CHECKER</li>
+              <li><b>cors</b> — DARK CORS INSPECTOR</li>
+              <li><b>headers</b> — HTTP HEADERS SCANNER</li>
+            </ul>
+            <p>Browsers cannot do live network scans, so these commands show an honest message + the GitHub link instead of a fake result. Type one in the terminal to see it.</p>
+          </article>
+        </div>
+
+        <div class="panel term-note">
+          <p><strong>Ethical use only.</strong> These tools are for education and authorized testing — only test systems you own or have written permission to test. DARK IBRAHIM is not responsible for any misuse. <strong>শুধু অনুমোদিত টেস্টের জন্য।</strong></p>
+          <p style="margin-top:0.6rem">Want the full tools on your own machine? <a href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">All 20 tools on GitHub →</a> · <a href="index.html">Back to homepage ↓</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> <span class="heart">DARK IBRAHIM</span> — WE DEFEND, NOT DESTROY</span>
+        <span><a href="index.html">Home</a> · <a href="terminal.html">Terminal</a> · <a href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">GitHub</a> · <a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Telegram</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>
