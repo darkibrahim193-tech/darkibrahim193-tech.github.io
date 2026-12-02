@@ -688,6 +688,32 @@ section { padding: 7rem 0; }
   align-items: center;
   padding: 2.2rem;
 }
+.mentor-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.2rem;
+}
+.mentor-photo {
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--amber);
+  box-shadow: 0 0 36px rgba(232, 163, 61, 0.22);
+}
+.mentor-info { flex: 1; min-width: 240px; }
+.mentor-info h3 {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.2rem;
+}
+.mentor-role { color: var(--amber); font-weight: 600; margin-bottom: 0.7rem; }
+.mentor-bn { color: var(--muted); margin-top: 0.6rem; }
 .cert-badge {
   flex-shrink: 0;
   width: 104px;
@@ -919,7 +945,7 @@ footer {
   .hero { padding: 3.2rem 0 2rem; }
   .term-body { font-size: 0.8rem; min-height: 13.5rem; }
   section { padding: 4rem 0; }
-  .showcase, .about-card, .philosophy-card, .cert-card, .cta-inner { padding: 1.5rem; }
+  .showcase, .about-card, .philosophy-card, .cert-card, .mentor-card, .cta-inner { padding: 1.5rem; }
   .showcase-term { font-size: 0.72rem; }
   .project-row { grid-template-columns: 40px 1fr; }
   .project-icon { width: 40px; height: 40px; }
