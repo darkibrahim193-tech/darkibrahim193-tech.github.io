@@ -70,6 +70,44 @@
     "headers": { name: "HTTP HEADERS SCANNER", repo: "https://github.com/darkibrahim193-tech/dark-http-headers-scanner" }
   };
 
+  /* ASCII banners (pyfiglet slant — same style as the CLI tools). */
+  var BANNERS = {
+    "b64": "    ____  _____ __ __\n   / __ )/ ___// // /\n  / __  / __ \\/ // /_\n / /_/ / /_/ /__  __/\n/_____/\\____/  /_/   \n                     ",
+    "jwt": "       ___       ________\n      / / |     / /_  __/\n __  / /| | /| / / / /   \n/ /_/ / | |/ |/ / / /    \n\\____/  |__/|__/ /_/     \n                         ",
+    "hash": "    __  _____   _____ __  __\n   / / / /   | / ___// / / /\n  / /_/ / /| | \\__ \\/ /_/ / \n / __  / ___ |___/ / __  /  \n/_/ /_/_/  |_/____/_/ /_/   \n                            ",
+    "phish": "    ____  __  ___________ __  __\n   / __ \\/ / / /  _/ ___// / / /\n  / /_/ / /_/ // / \\__ \\/ /_/ / \n / ____/ __  // / ___/ / __  /  \n/_/   /_/ /_/___//____/_/ /_/   \n                                ",
+    "cookie": "   __________  ____  __ __ __________\n  / ____/ __ \\/ __ \\/ //_//  _/ ____/\n / /   / / / / / / ,<   / // __/   \n/ /___/ /_/ / /_/ / /| |_/ // /___   \n\\____/\\____/\\____/_/ |_/___/_____/   \n                                     ",
+    "passgen": "    ____  ___   __________\n   / __ \\/   | / ___/ ___/\n  / /_/ / /| | \\__ \\\\__ \\ \n / ____/ ___ |___/ /__/ / \n/_/   /_/  |_/____/____/  \n                          ",
+    "port-scan": "   _____ _________    _   __\n  / ___// ____/   |  / | / /\n  \\__ \\/ /   / /| | /  |/ / \n ___/ / /___/ ___ |/ /|  /  \n/____/\\____/_/  |_/_/ |_/   \n                            ",
+    "subdomain": "   _____ __  ______ \n  / ___// / / / / __ )\n  \\__ \\/ / / / / __  |\n ___/ / /_/ / /_/ /  \n/____/\\____/_____/  \n                    ",
+    "dns": "    ____  _   _______\n   / __ \\/ | / / ___/\n  / / / /  |/ /\\__ \\ \n / /_/ / /|  /___/ / \n/_____/_/ |_//____/  \n                     ",
+    "cors": "   __________  ____  _____\n  / ____/ __ \\/ __ \\/ ___/\n / /   / / / / /_/ /\\__ \\ \n/ /___/ /_/ / _, _/___/ / \n\\____/\\____/_/ |_|/____/  \n                          ",
+    "headers": "    __  __________________ \n   / / / /_  __/_  __/ __ \\\n  / /_/ / / /   / / / /_/ /\n / __  / / /   / / / ____/ \n/_/ /_/ /_/   /_/ /_/      \n                           ",
+  };
+
+  var BANNER_TITLES = {
+    "b64": "Base64 Toolkit v4.0.4",
+    "jwt": "DARK-JWT-INSPECTOR v4.0.4",
+    "hash": "ISF — Hash Tools v5.0.2",
+    "phish": "Phishing Email Header Analyzer v2.0.2",
+    "cookie": "Cookie Flags Analyzer v4.0.4",
+    "passgen": "ISF — Password Generator v5.0.2",
+    "port-scan": "DARK NETWORK SCANNER v4.0.4",
+    "subdomain": "Subdomain Enumerator v4.0.4",
+    "dns": "DARK DNS SECURITY CHECKER v4.0.4",
+    "cors": "DARK CORS INSPECTOR v4.0.4",
+    "headers": "HTTP HEADERS SCANNER v4.0.4",
+  };
+
+  /* Show the tool banner, like the CLI tools do on every run. */
+  function printToolBanner(cmd) {
+    var art = BANNERS[cmd];
+    if (!art) return;
+    print(art, "t-hl");
+    if (BANNER_TITLES[cmd]) print("  " + BANNER_TITLES[cmd], "t-dim");
+    print("");
+  }
+
   /* ---------------- output helpers ---------------- */
 
   function esc(s) {
@@ -366,6 +404,10 @@
       print("পাইথন ইঞ্জিন লোড হচ্ছে — কয়েক সেকেন্ড অপেক্ষা করুন।", "t-warn");
       return;
     }
+
+    /* Show the tool banner on every tool run, like the CLI tools do. */
+    if (cmd === "hash-id") printToolBanner("hash");
+    else printToolBanner(cmd);
 
     switch (cmd) {
       case "help":
