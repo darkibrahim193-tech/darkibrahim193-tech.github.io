@@ -65,7 +65,7 @@
       ],
       [
         { t: "cmd", s: "$ python3 -m pytest tests/ -v" },
-        { t: "out", s: "416 passed" },
+        { t: "out", s: "448 passed" },
         { t: "cmd", s: "$ git clone https://github.com/darkibrahim193-tech/ssl-inspector.git" },
         { t: "out", s: "Cloning into 'ssl-inspector'..." },
         { t: "hl",  s: "21 tools — all on GitHub" }
