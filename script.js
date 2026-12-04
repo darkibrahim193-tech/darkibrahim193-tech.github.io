@@ -52,7 +52,7 @@
         { t: "cmd", s: "$ ls ~/tools" },
         { t: "out", s: "ssl-inspector  dark-jwt-inspector  isf" },
         { t: "out", s: "phish-guard  base64-toolkit  recon-suite  …" },
-        { t: "out", s: "22 tools — all on GitHub" },
+        { t: "out", s: "23 tools — all on GitHub" },
         { t: "cmd", s: "$ ./run --ethical-only" },
         { t: "hl",  s: "Authorized testing only. Stay safe." }
       ],
@@ -68,7 +68,7 @@
         { t: "out", s: "680 passed" },
         { t: "cmd", s: "$ git clone https://github.com/darkibrahim193-tech/ssl-inspector.git" },
         { t: "out", s: "Cloning into 'ssl-inspector'..." },
-        { t: "hl",  s: "22 tools — all on GitHub" }
+        { t: "hl",  s: "23 tools — all on GitHub" }
       ]
     ];
     var body = document.getElementById("termBody");
@@ -225,8 +225,8 @@
       });
       if (status) {
         status.textContent = filter === "all"
-          ? "Showing all 22 tools"
-          : "Showing " + shown + " of 22 tools — " + labels[filter];
+          ? "Showing all 23 tools"
+          : "Showing " + shown + " of 23 tools — " + labels[filter];
       }
     }
 
