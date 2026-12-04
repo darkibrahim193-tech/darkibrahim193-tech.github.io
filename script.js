@@ -173,9 +173,8 @@
     buttons.forEach(function (btn) {
       var target = document.getElementById(btn.getAttribute("data-target"));
       if (!target) return;
-      var count = target.querySelectorAll(".skill").length;
-      var label = "Skills (" + count + ")";
-      var hideLabel = "Hide Skills (" + count + ")";
+      var label = "Skills";
+      var hideLabel = "Hide Skills";
       target.classList.add("is-hidden");
       btn.setAttribute("aria-expanded", "false");
       btn.textContent = label;
