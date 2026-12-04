@@ -165,7 +165,7 @@
       document.querySelectorAll(".filter-btn")
     );
     var rows = Array.prototype.slice.call(
-      document.querySelectorAll(".project-row")
+      document.querySelectorAll("#projectList .project-row")
     );
     var status = document.getElementById("filterStatus");
     if (!buttons.length || !rows.length) return;
