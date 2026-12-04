@@ -159,6 +159,34 @@
     });
   })();
 
+  /* ---- Person skills toggles ----
+     Each mentor/member card has a Skills button that shows or
+     hides only that person's skill-groups. The groups start
+     hidden (JS adds .is-hidden on load), so with JS disabled
+     the skills stay visible. The #skills Core Skills section
+     is not a .skills-toggle target and is never hidden. ---- */
+  (function skillsToggles() {
+    var buttons = Array.prototype.slice.call(
+      document.querySelectorAll(".skills-toggle")
+    );
+    if (!buttons.length) return;
+    buttons.forEach(function (btn) {
+      var target = document.getElementById(btn.getAttribute("data-target"));
+      if (!target) return;
+      var count = target.querySelectorAll(".skill").length;
+      var label = "Skills (" + count + ")";
+      var hideLabel = "Hide Skills (" + count + ")";
+      target.classList.add("is-hidden");
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = label;
+      btn.addEventListener("click", function () {
+        var hidden = target.classList.toggle("is-hidden");
+        btn.setAttribute("aria-expanded", hidden ? "false" : "true");
+        btn.textContent = hidden ? label : hideLabel;
+      });
+    });
+  })();
+
   /* ---- Project filter ---- */
   (function filter() {
     var buttons = Array.prototype.slice.call(
