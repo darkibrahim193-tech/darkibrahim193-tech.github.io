@@ -81,6 +81,81 @@
   }
   </script>
 
+
+  <!-- Structured data: FAQ -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are all the tools really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All 29 tools on this site are free and open source under the MIT license. The flagship IBRAHIM SECURITY FRAMEWORK (ISF) is 100% free through v8.0.8, with no paid edition, no license activation and no subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the tools run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most tools are Python and run on Kali Linux, Kali NetHunter, Arch Linux, Debian and Ubuntu, on x86_64 and ARM64/aarch64 where supported. Each tool's README on GitHub lists its exact setup and run commands, and there is a browser terminal on this site with nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I am a beginner. Where should I start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the IBRAHIM SECURITY FRAMEWORK (ISF) and its free PDF guide. Every tool has a free PDF guide in Bengali + English covering setup, the menu and the safety rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it legal to use these tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when used the right way. Every tool is built strictly for education and authorized penetration testing: only test systems you own or have written permission to test."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the tools send my data anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No tracking, no accounts, no hidden uploads. Many tools are fully offline. Network tools only contact the target you give them and ask for authorization before probing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the PDF guides free too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every tool has a free PDF guide in Bengali + English in the PDF Guides section. Download them and read offline, no sign-up needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I found a bug, or I want a new feature. What do I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open an issue on the tool's GitHub repository under darkibrahim193-tech, or message DARK IBRAHIM on Telegram with the tool name, version, your system and the exact error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I hire you for bug bounty or a security audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. DARK IBRAHIM takes on responsible security research, bug bounty work and security auditing. Message him on Telegram (@Hunter_1B4H14) with what you need tested and your authorization scope."
+      }
+    }
+  ]
+}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -108,6 +183,7 @@
           <li><a href="#pdf-guides">PDF Guides</a></li>
           <li><a href="#certification">Certification</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#connect">Connect</a></li>
           <li><a href="terminal.html">Terminal</a></li>
         </ul>
@@ -1768,6 +1844,67 @@
       </div>
     </section>
 
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about the tools, how to run them, and how to work with me.</p>
+        </div>
+        <div class="faq-list">
+          <details class="panel faq-item" open>
+            <summary>Are all the tools really free?</summary>
+            <div class="faq-body">
+              <p>Yes. All 29 tools on this site are free and open source under the MIT license — clone them, run them, study the code and improve them. The flagship IBRAHIM SECURITY FRAMEWORK (ISF) is 100% free through v8.0.8, with no paid edition, no license activation and no subscription.</p>
+            </div>
+          </details>
+          <details class="panel faq-item">
+            <summary>Where do the tools run?</summary>
+            <div class="faq-body">
+              <p>Most tools are Python and run on Kali Linux, Kali NetHunter, Arch Linux, Debian and Ubuntu — on x86_64 and ARM64/aarch64 where supported. Many are standard-library only, so there is nothing extra to install. Each tool's README on GitHub lists its exact setup and run commands, and you can also try the <a href="terminal.html">browser terminal</a> right on this site with nothing to install.</p>
+            </div>
+          </details>
+          <details class="panel faq-item">
+            <summary>I am a beginner. Where should I start?</summary>
+            <div class="faq-body">
+              <p>Start with the <a href="#featured">IBRAHIM SECURITY FRAMEWORK (ISF)</a> — 41 tools behind one clean menu — and read its free <a href="#pdf-guides">PDF guide</a>. Every tool has a free PDF guide in Bengali + English, so you can learn the setup, the menu and the safety rules in your own language before you run anything.</p>
+            </div>
+          </details>
+          <details class="panel faq-item">
+            <summary>Is it legal to use these tools?</summary>
+            <div class="faq-body">
+              <p>Yes — when you use them the right way. Every tool here is built strictly for education and authorized penetration testing: only test systems you own or have written permission to test. Tools that contact an external target ask for your authorization first. WE DEFEND, NOT DESTROY is the rule every tool on this site lives by.</p>
+            </div>
+          </details>
+          <details class="panel faq-item">
+            <summary>Do the tools send my data anywhere?</summary>
+            <div class="faq-body">
+              <p>No tracking, no accounts, no hidden uploads. Many tools are fully offline — JWT decoding, secret scanning, phishing-message analysis and extension auditing never leave your machine. Network tools only contact the target you give them, and they ask for authorization before probing. This website itself runs with zero trackers.</p>
+            </div>
+          </details>
+          <details class="panel faq-item">
+            <summary>Are the PDF guides free too?</summary>
+            <div class="faq-body">
+              <p>Yes. Every tool has a free PDF guide in Bengali + English in the <a href="#pdf-guides">PDF Guides</a> section — setup commands, menu walkthrough, how to read the score, and the safety rules. Download them and read offline, no sign-up needed.</p>
+            </div>
+          </details>
+          <details class="panel faq-item">
+            <summary>I found a bug, or I want a new feature. What do I do?</summary>
+            <div class="faq-body">
+              <p>Open an issue on the tool's GitHub repository under <a href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">darkibrahim193-tech</a>, or message me on <a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Telegram</a>. Tell me the tool name, the version, your system, and the exact error — screenshots help me fix it faster.</p>
+            </div>
+          </details>
+          <details class="panel faq-item">
+            <summary>Can I hire you for bug bounty or a security audit?</summary>
+            <div class="faq-body">
+              <p>Yes. I take on responsible security research, bug bounty work and security auditing — web, API and infrastructure. Message me on <a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Telegram (@Hunter_1B4H14)</a> with what you need tested and your authorization scope, and I will reply personally.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ FINAL CALL TO ACTION ============ -->
     <section id="connect" class="cta-section" aria-label="Work together">
       <div class="container">
@@ -1827,6 +1964,7 @@
             <li><a href="#pdf-guides">PDF Guides</a></li>
             <li><a href="#certification">Certification</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#connect">Connect</a></li>
             <li><a href="terminal.html">Browser Terminal</a></li>
           </ul>
