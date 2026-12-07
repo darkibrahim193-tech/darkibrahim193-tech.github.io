@@ -1,0 +1,341 @@
+{
+  "backed_up_at": "2026-12-07T09:57:12+06:00",
+  "source": "https://abacus.jasoncameron.dev namespace darkibrahim193-tech-github-io",
+  "views": {
+    "total": 7,
+    "today_date": "2026-12-07",
+    "today": 7
+  },
+  "rating_global": {
+    "net_by_stars": {
+      "1": 0,
+      "2": 0,
+      "3": 14,
+      "4": 3,
+      "5": 54
+    },
+    "count": 71,
+    "average": 4.56
+  },
+  "tools": {
+    "ai-agent-honeypot": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "base64-toolkit": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "bug-bounty-toolkit": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "count": 2,
+      "average": 5.0
+    },
+    "cookie-flags-analyzer": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 1
+      },
+      "count": 2,
+      "average": 4.0
+    },
+    "cors-checker": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "count": 2,
+      "average": 5.0
+    },
+    "dark-cors-inspector": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "count": 2,
+      "average": 5.0
+    },
+    "dark-ext-auditor": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "dark-network-scanner": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "count": 2,
+      "average": 5.0
+    },
+    "dark-recon-suite": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "dark-secret-scanner": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "darktex": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 3
+      },
+      "count": 3,
+      "average": 5.0
+    },
+    "dns-security-checker": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 1
+      },
+      "count": 2,
+      "average": 4.0
+    },
+    "http-headers-scanner-cli": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 1
+      },
+      "count": 2,
+      "average": 4.5
+    },
+    "http-headers-scanner-web": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 1
+      },
+      "count": 2,
+      "average": 4.0
+    },
+    "insta-eye": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 1
+      },
+      "count": 1,
+      "average": 5.0
+    },
+    "isf-v7-9-0": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 1
+      },
+      "count": 2,
+      "average": 4.5
+    },
+    "jwt-inspector": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 3
+      },
+      "count": 3,
+      "average": 5.0
+    },
+    "llm-firewall": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "phish-guard": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 1
+      },
+      "count": 2,
+      "average": 4.5
+    },
+    "phishguard-ai": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 1
+      },
+      "count": 2,
+      "average": 4.0
+    },
+    "phishing-email-header-analyzer": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "count": 2,
+      "average": 5.0
+    },
+    "photo-metadata-osint": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "count": 2,
+      "average": 5.0
+    },
+    "prompt-studio": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2
+      },
+      "count": 2,
+      "average": 5.0
+    },
+    "recon-suite-installer": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "sbom-tracker": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 3
+      },
+      "count": 3,
+      "average": 5.0
+    },
+    "security-suite": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "ssl-inspector": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 3
+      },
+      "count": 3,
+      "average": 5.0
+    },
+    "subdomain-enumerator": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    },
+    "wifi-homeguard": {
+      "net_by_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 2
+      },
+      "count": 3,
+      "average": 4.33
+    }
+  }
+}
