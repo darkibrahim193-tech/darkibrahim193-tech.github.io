@@ -370,13 +370,25 @@
       });
     }
 
-    /* Average rating from the five star-value counters. */
+    /* Average rating from the five star-value counters.
+       Changing a rating hits a matching "x<stars>" cancel
+       counter for the old value, so the net count per star
+       value is plus minus cancel. */
     function fetchAverage(slug) {
-      return Promise.all([1, 2, 3, 4, 5].map(function (stars) {
-        return counter("get", "rating-" + slug + "-" + stars);
+      var keys = [];
+      [1, 2, 3, 4, 5].forEach(function (stars) {
+        keys.push("rating-" + slug + "-" + stars);
+        keys.push("rating-" + slug + "-x" + stars);
+      });
+      return Promise.all(keys.map(function (key) {
+        return counter("get", key);
       })).then(function (counts) {
         var total = 0, sum = 0;
-        counts.forEach(function (c, i) { total += c; sum += c * (i + 1); });
+        [1, 2, 3, 4, 5].forEach(function (stars, i) {
+          var net = Math.max(0, counts[i * 2] - counts[i * 2 + 1]);
+          total += net;
+          sum += net * stars;
+        });
         return { count: total, average: total ? sum / total : 0 };
       });
     }
@@ -394,6 +406,7 @@
 
     /* Star widgets beside every tool and every PDF. */
     var widgetsBySlug = {};
+    var currentPopupSlug = null;
 
     function storedRating(slug) {
       var v = parseInt(storageGet("localStorage", "di-rating-" + slug), 10);
@@ -412,28 +425,14 @@
       });
     }
 
-    /* First tap selects a star value (tap another star to
-       change it); tapping the same star again confirms and
-       only then is the rating saved. This stops an accidental
-       1-star tap from locking the other four stars. */
-    var pendingRatings = {};
-
-    function selectRating(slug, value) {
-      pendingRatings[slug] = value;
-      (widgetsBySlug[slug] || []).forEach(function (w) {
-        paintWidget(w, value);
-      });
-      setSlugLabel(slug, "You selected " + value +
-        "★ — tap the same star again to confirm, or tap another star to change");
-      if (popupTimer) {
-        clearTimeout(popupTimer);
-        popupTimer = setTimeout(closePopup, 20000);
-      }
-    }
-
+    /* One tap saves the rating; tapping a different star
+       afterwards changes it (old value is cancelled, new
+       value added), so all five stars always keep working.
+       One rating per tool per device still holds: changing
+       moves the vote, it never adds a second one. */
     function rate(slug, value) {
-      if (storedRating(slug)) return;
-      delete pendingRatings[slug];
+      var old = storedRating(slug);
+      if (old === value) return;
       if (!isLive) {
         setSlugLabel(slug, "Rating works on the live website");
         return;
@@ -443,27 +442,39 @@
         paintWidget(w, value);
       });
       setSlugLabel(slug, "Saving your rating…");
-      Promise.all([
+      var hits = [
         counter("hit", "rating-" + slug + "-" + value),
         counter("hit", "rating-global-" + value)
-      ]).then(function () {
+      ];
+      if (old) {
+        hits.push(counter("hit", "rating-" + slug + "-x" + old));
+        hits.push(counter("hit", "rating-global-x" + old));
+      }
+      Promise.all(hits).then(function () {
         storageSet("localStorage", "di-rating-" + slug, String(value));
-        setSlugLabel(slug, "Thanks! You rated " + value + "★");
+        (widgetsBySlug[slug] || []).forEach(function (w) {
+          w.buttons.forEach(function (b) { b.disabled = false; });
+        });
+        setSlugLabel(slug, "Thanks! You rated " + value +
+          "★ — tap another star to change");
         fetchAverage(slug).then(function (r) {
           if (r.count) {
             setSlugLabel(slug, "Thanks! Average " + r.average.toFixed(1) +
-              "★ (" + fmt(r.count) + (r.count === 1 ? " rating)" : " ratings)"));
+              "★ (" + fmt(r.count) + (r.count === 1 ? " rating" : " ratings") +
+              ") — tap another star to change");
           }
         }).catch(function () { /* thanks label stays */ });
         paintFooterRating();
-        setTimeout(closePopup, 1400);
+        if (currentPopupSlug === slug) {
+          currentPopupSlug = null;
+          setTimeout(closePopup, 1400);
+        }
       }).catch(function () {
-        pendingRatings[slug] = value;
         (widgetsBySlug[slug] || []).forEach(function (w) {
           w.buttons.forEach(function (b) { b.disabled = false; });
-          paintWidget(w, value);
+          paintWidget(w, old);
         });
-        setSlugLabel(slug, "Could not save rating — tap the same star again to retry");
+        setSlugLabel(slug, "Could not save rating — please tap a star again");
       });
     }
 
@@ -490,24 +501,19 @@
         btn.textContent = "★";
         btn.setAttribute("aria-label",
           "Rate " + title + " " + value + (value === 1 ? " star" : " stars"));
-        if (mine) btn.disabled = true;
         btn.addEventListener("mouseenter", function () {
-          if (!storedRating(slug)) paintWidget(widget, value);
+          paintWidget(widget, value);
         });
         btn.addEventListener("mouseleave", function () {
-          paintWidget(widget, storedRating(slug) || pendingRatings[slug] || 0);
+          paintWidget(widget, storedRating(slug));
         });
-        btn.addEventListener("click", function () {
-          if (storedRating(slug)) return;
-          if (pendingRatings[slug] === value) rate(slug, value);
-          else selectRating(slug, value);
-        });
+        btn.addEventListener("click", function () { rate(slug, value); });
         stars.appendChild(btn);
         widget.buttons.push(btn);
       });
 
       label.textContent = mine
-        ? "Your rating: " + mine + "★ — thanks!"
+        ? "Your rating: " + mine + "★ — tap another star to change"
         : (kind === "pdf" ? "Rate this PDF (optional)" : "Rate this tool (optional)");
       paintWidget(widget, mine);
 
@@ -561,6 +567,7 @@
     var popupTimer = null;
 
     function closePopup() {
+      currentPopupSlug = null;
       popup.classList.remove("is-open");
       if (popupTimer) clearTimeout(popupTimer);
     }
@@ -574,6 +581,7 @@
       if (storedRating(slug)) return;
       if (storageGet("sessionStorage", "di-rating-popup-shown") === "1") return;
       storageSet("sessionStorage", "di-rating-popup-shown", "1");
+      currentPopupSlug = slug;
       popup.querySelector(".rating-popup-title").textContent = title;
       var holder = popup.querySelector(".rating-popup-stars");
       holder.innerHTML = "";
