@@ -320,7 +320,7 @@
       });
     }
 
-    function counter(action, key) {
+    function counterNow(action, key) {
       if (action === "hit" || !("fetch" in window)) {
         return counterJsonp(action, key);
       }
@@ -337,6 +337,53 @@
         })
         .then(function (d) { return Number(d.value) || 0; })
         .catch(function () { return counterJsonp(action, key); });
+    }
+
+    /* Abacus rate-limits to about 30 requests per 10 seconds
+       per IP (mobile carrier IPs are shared), and a rating
+       change plus average reads used to burst past it, which
+       showed "Could not save rating" on a real phone. Space
+       request starts 350ms apart and retry failed hits. */
+    var nextCounterSlot = 0;
+    var counterQueue = [];
+    var counterPumping = false;
+    function counter(action, key) {
+      return new Promise(function (resolve, reject) {
+        counterQueue.push({
+          action: action, key: key, resolve: resolve, reject: reject
+        });
+        pumpCounterQueue();
+      });
+    }
+    function pumpCounterQueue() {
+      if (counterPumping) return;
+      counterPumping = true;
+      (function step() {
+        if (!counterQueue.length) { counterPumping = false; return; }
+        /* Rating/view hits jump ahead of queued reads so a
+           tap never waits behind footer average reads. */
+        var idx = 0;
+        for (var i = 0; i < counterQueue.length; i++) {
+          if (counterQueue[i].action === "hit") { idx = i; break; }
+        }
+        var item = counterQueue.splice(idx, 1)[0];
+        var now = Date.now();
+        var wait = Math.max(0, nextCounterSlot - now);
+        nextCounterSlot = Math.max(now, nextCounterSlot) + 350;
+        setTimeout(function () {
+          counterNow(item.action, item.key).then(item.resolve, item.reject);
+          step();
+        }, wait);
+      })();
+    }
+
+    function hitWithRetry(key, attemptsLeft) {
+      return counter("hit", key).catch(function (err) {
+        if (attemptsLeft <= 1) throw err;
+        return new Promise(function (resolve) {
+          setTimeout(resolve, 3000);
+        }).then(function () { return hitWithRetry(key, attemptsLeft - 1); });
+      });
     }
 
     function dhakaDate() {
@@ -389,20 +436,48 @@
           total += net;
           sum += net * stars;
         });
-        return { count: total, average: total ? sum / total : 0 };
+        return { count: total, sum: sum, average: total ? sum / total : 0 };
       });
     }
 
-    function paintFooterRating() {
+    var footerRating = { count: null, sum: 0 };
+    function renderFooterRating() {
       var avgEl = document.getElementById("ratingAverage");
       var countEl = document.getElementById("ratingCount");
-      if (!avgEl || !countEl) return;
+      if (!avgEl || !countEl || footerRating.count === null) return;
+      avgEl.textContent = footerRating.count
+        ? (footerRating.sum / footerRating.count).toFixed(1) + " / 5" : "—";
+      countEl.textContent = fmt(footerRating.count);
+      storageSet("localStorage", "di-footer-rating", JSON.stringify({
+        count: footerRating.count, sum: footerRating.sum, ts: Date.now()
+      }));
+    }
+    function paintFooterRating() {
+      /* Reuse a recent cached footer rating instead of ten
+         counter reads on every page load. */
+      try {
+        var cached = JSON.parse(storageGet("localStorage", "di-footer-rating"));
+        if (cached && Date.now() - cached.ts < 10 * 60 * 1000) {
+          footerRating = { count: cached.count, sum: cached.sum };
+          renderFooterRating();
+          return;
+        }
+      } catch (e) { /* no usable cache */ }
       fetchAverage("global").then(function (r) {
-        avgEl.textContent = r.count ? r.average.toFixed(1) + " / 5" : "—";
-        countEl.textContent = fmt(r.count);
+        footerRating = { count: r.count, sum: r.sum };
+        renderFooterRating();
       }).catch(function () { /* keep placeholders */ });
     }
     paintFooterRating();
+
+    /* After this device rates, update the footer locally
+       instead of re-reading twenty counters. */
+    function updateFooterLocal(oldValue, newValue) {
+      if (footerRating.count === null) return;
+      if (!oldValue) footerRating.count += 1;
+      footerRating.sum += newValue - (oldValue || 0);
+      renderFooterRating();
+    }
 
     /* Star widgets beside every tool and every PDF. */
     var widgetsBySlug = {};
@@ -443,12 +518,12 @@
       });
       setSlugLabel(slug, "Saving your rating…");
       var hits = [
-        counter("hit", "rating-" + slug + "-" + value),
-        counter("hit", "rating-global-" + value)
+        hitWithRetry("rating-" + slug + "-" + value, 3),
+        hitWithRetry("rating-global-" + value, 3)
       ];
       if (old) {
-        hits.push(counter("hit", "rating-" + slug + "-x" + old));
-        hits.push(counter("hit", "rating-global-x" + old));
+        hits.push(hitWithRetry("rating-" + slug + "-x" + old, 3));
+        hits.push(hitWithRetry("rating-global-x" + old, 3));
       }
       Promise.all(hits).then(function () {
         storageSet("localStorage", "di-rating-" + slug, String(value));
@@ -457,14 +532,7 @@
         });
         setSlugLabel(slug, "Thanks! You rated " + value +
           "★ — tap another star to change");
-        fetchAverage(slug).then(function (r) {
-          if (r.count) {
-            setSlugLabel(slug, "Thanks! Average " + r.average.toFixed(1) +
-              "★ (" + fmt(r.count) + (r.count === 1 ? " rating" : " ratings") +
-              ") — tap another star to change");
-          }
-        }).catch(function () { /* thanks label stays */ });
-        paintFooterRating();
+        updateFooterLocal(old, value);
         if (currentPopupSlug === slug) {
           currentPopupSlug = null;
           setTimeout(closePopup, 1400);
