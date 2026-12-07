@@ -412,8 +412,28 @@
       });
     }
 
+    /* First tap selects a star value (tap another star to
+       change it); tapping the same star again confirms and
+       only then is the rating saved. This stops an accidental
+       1-star tap from locking the other four stars. */
+    var pendingRatings = {};
+
+    function selectRating(slug, value) {
+      pendingRatings[slug] = value;
+      (widgetsBySlug[slug] || []).forEach(function (w) {
+        paintWidget(w, value);
+      });
+      setSlugLabel(slug, "You selected " + value +
+        "★ — tap the same star again to confirm, or tap another star to change");
+      if (popupTimer) {
+        clearTimeout(popupTimer);
+        popupTimer = setTimeout(closePopup, 20000);
+      }
+    }
+
     function rate(slug, value) {
       if (storedRating(slug)) return;
+      delete pendingRatings[slug];
       if (!isLive) {
         setSlugLabel(slug, "Rating works on the live website");
         return;
@@ -438,11 +458,12 @@
         paintFooterRating();
         setTimeout(closePopup, 1400);
       }).catch(function () {
+        pendingRatings[slug] = value;
         (widgetsBySlug[slug] || []).forEach(function (w) {
           w.buttons.forEach(function (b) { b.disabled = false; });
-          paintWidget(w, 0);
+          paintWidget(w, value);
         });
-        setSlugLabel(slug, "Could not save rating — please try again");
+        setSlugLabel(slug, "Could not save rating — tap the same star again to retry");
       });
     }
 
@@ -474,9 +495,13 @@
           if (!storedRating(slug)) paintWidget(widget, value);
         });
         btn.addEventListener("mouseleave", function () {
-          paintWidget(widget, storedRating(slug));
+          paintWidget(widget, storedRating(slug) || pendingRatings[slug] || 0);
         });
-        btn.addEventListener("click", function () { rate(slug, value); });
+        btn.addEventListener("click", function () {
+          if (storedRating(slug)) return;
+          if (pendingRatings[slug] === value) rate(slug, value);
+          else selectRating(slug, value);
+        });
         stars.appendChild(btn);
         widget.buttons.push(btn);
       });
