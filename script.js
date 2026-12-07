@@ -282,7 +282,48 @@
       try { window[store].setItem(key, value); } catch (e) { /* private mode */ }
     }
 
+    /* JSONP transport: some mobile in-app browsers block the
+       cross-origin fetch response even though the counter was
+       incremented server-side, which left the footer showing
+       dashes. A script-tag callback reads the value reliably.
+       Hits go straight to JSONP so a blocked fetch can never
+       double-count; reads try fetch first, then JSONP. */
+    var cbSeq = 0;
+    function counterJsonp(action, key) {
+      return new Promise(function (resolve, reject) {
+        var name = "diCounterCb" + (++cbSeq) + "_" +
+          Math.floor(Math.random() * 1e9);
+        var script = document.createElement("script");
+        var timer = setTimeout(function () {
+          cleanup();
+          reject(new Error("counter timeout"));
+        }, 8000);
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[name]; } catch (e) { window[name] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        window[name] = function (d) {
+          cleanup();
+          resolve(Number(d && d.value) || 0);
+        };
+        script.onerror = function () {
+          cleanup();
+          /* A missing counter reads as 0 (rating buckets start
+             empty); a failed hit is a real error. */
+          if (action === "get") resolve(0);
+          else reject(new Error("counter load failed"));
+        };
+        script.src = API + "/" + action + "/" + NS + "/" + key +
+          "?callback=" + name;
+        (document.head || document.body).appendChild(script);
+      });
+    }
+
     function counter(action, key) {
+      if (action === "hit" || !("fetch" in window)) {
+        return counterJsonp(action, key);
+      }
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
       var opts = { cache: "no-store" };
@@ -290,11 +331,12 @@
       return fetch(API + "/" + action + "/" + NS + "/" + key, opts)
         .then(function (r) {
           if (timer) clearTimeout(timer);
-          if (r.status === 404 && action === "get") return { value: 0 };
+          if (r.status === 404) return { value: 0 };
           if (!r.ok) throw new Error("counter " + r.status);
           return r.json();
         })
-        .then(function (d) { return Number(d.value) || 0; });
+        .then(function (d) { return Number(d.value) || 0; })
+        .catch(function () { return counterJsonp(action, key); });
     }
 
     function dhakaDate() {
@@ -312,7 +354,7 @@
     /* Views (today + total) in the footer. */
     var todayEl = document.getElementById("viewsToday");
     var totalEl = document.getElementById("viewsTotal");
-    if (todayEl && totalEl && "fetch" in window) {
+    if (todayEl && totalEl) {
       var counted = storageGet("sessionStorage", "di-view-counted") === "1";
       var action = (isLive && !counted) ? "hit" : "get";
       Promise.all([
@@ -342,7 +384,7 @@
     function paintFooterRating() {
       var avgEl = document.getElementById("ratingAverage");
       var countEl = document.getElementById("ratingCount");
-      if (!avgEl || !countEl || !("fetch" in window)) return;
+      if (!avgEl || !countEl) return;
       fetchAverage("global").then(function (r) {
         avgEl.textContent = r.count ? r.average.toFixed(1) + " / 5" : "—";
         countEl.textContent = fmt(r.count);
@@ -372,7 +414,7 @@
 
     function rate(slug, value) {
       if (storedRating(slug)) return;
-      if (!isLive || !("fetch" in window)) {
+      if (!isLive) {
         setSlugLabel(slug, "Rating works on the live website");
         return;
       }
