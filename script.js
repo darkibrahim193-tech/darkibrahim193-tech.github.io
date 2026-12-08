@@ -53,7 +53,7 @@
         { t: "cmd", s: "$ ls ~/tools" },
         { t: "out", s: "ssl-inspector  dark-jwt-inspector  isf" },
         { t: "out", s: "phish-guard  base64-toolkit  recon-suite  …" },
-        { t: "out", s: "31 tools — all on GitHub" },
+        { t: "out", s: "32 tools — all on GitHub" },
         { t: "cmd", s: "$ ./run --ethical-only" },
         { t: "hl",  s: "Authorized testing only. Stay safe." }
       ],
@@ -66,10 +66,10 @@
       ],
       [
         { t: "cmd", s: "$ python3 -m pytest tests/ -v" },
-        { t: "out", s: "680 passed" },
+        { t: "out", s: "801 passed" },
         { t: "cmd", s: "$ git clone https://github.com/darkibrahim193-tech/ssl-inspector.git" },
         { t: "out", s: "Cloning into 'ssl-inspector'..." },
-        { t: "hl",  s: "31 tools — all on GitHub" }
+        { t: "hl",  s: "32 tools — all on GitHub" }
       ]
     ];
     var body = document.getElementById("termBody");
