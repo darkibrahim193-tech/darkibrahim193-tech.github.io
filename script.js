@@ -53,15 +53,15 @@
         { t: "cmd", s: "$ ls ~/tools" },
         { t: "out", s: "ssl-inspector  dark-jwt-inspector  isf" },
         { t: "out", s: "phish-guard  base64-toolkit  recon-suite  …" },
-        { t: "out", s: "30 tools — all on GitHub" },
+        { t: "out", s: "31 tools — all on GitHub" },
         { t: "cmd", s: "$ ./run --ethical-only" },
         { t: "hl",  s: "Authorized testing only. Stay safe." }
       ],
       [
         { t: "cmd", s: "$ python3 main.py" },
         { t: "out", s: "┌─[DARK IBRAHIM@ISF]─[~]" },
-        { t: "out", s: "[01] IP Pinger   [11] Admin Finder" },
-        { t: "out", s: "[02] Port Scanner    [12] Subdomain Finder" },
+        { t: "out", s: "[01] IP Pinger   [17] Admin Panel Finder" },
+        { t: "out", s: "[02] Port Scanner    [18] Subdomain Finder" },
         { t: "hl",  s: "41 tools — pick one to run" }
       ],
       [
@@ -69,7 +69,7 @@
         { t: "out", s: "680 passed" },
         { t: "cmd", s: "$ git clone https://github.com/darkibrahim193-tech/ssl-inspector.git" },
         { t: "out", s: "Cloning into 'ssl-inspector'..." },
-        { t: "hl",  s: "30 tools — all on GitHub" }
+        { t: "hl",  s: "31 tools — all on GitHub" }
       ]
     ];
     var body = document.getElementById("termBody");
@@ -226,8 +226,8 @@
       });
       if (status) {
         status.textContent = filter === "all"
-          ? "Showing all 30 tools"
-          : "Showing " + shown + " of 30 tools — " + labels[filter];
+          ? "Showing all " + rows.length + " tools"
+          : "Showing " + shown + " of " + rows.length + " tools — " + labels[filter];
       }
     }
 
