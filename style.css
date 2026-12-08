@@ -431,7 +431,7 @@ section { padding: 7rem 0; }
 /* Featured showcase */
 .showcase {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 2.75rem;
   padding: 2.8rem;
   align-items: center;
@@ -468,11 +468,13 @@ section { padding: 7rem 0; }
   border-radius: 12px;
   padding: 1.1rem 1.2rem;
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: clamp(0.52rem, 2.35vw, 0.8rem);
   line-height: 1.75;
   color: var(--text);
   white-space: pre;
   overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
 }
 .showcase-term .cmd { color: var(--amber); }
@@ -1064,7 +1066,7 @@ footer {
   .term-body { font-size: 0.8rem; min-height: 13.5rem; }
   section { padding: 4rem 0; }
   .showcase, .about-card, .philosophy-card, .cert-card, .mentor-card, .cta-inner { padding: 1.5rem; }
-  .showcase-term { font-size: 0.62rem; padding: 0.9rem 0.8rem; }
+  .showcase-term { padding: 0.9rem 0.8rem; }
   .project-row { grid-template-columns: 40px 1fr; }
   .project-icon { width: 40px; height: 40px; }
   .project-side { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; }
