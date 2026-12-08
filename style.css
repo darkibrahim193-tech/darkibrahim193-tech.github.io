@@ -1064,7 +1064,7 @@ footer {
   .term-body { font-size: 0.8rem; min-height: 13.5rem; }
   section { padding: 4rem 0; }
   .showcase, .about-card, .philosophy-card, .cert-card, .mentor-card, .cta-inner { padding: 1.5rem; }
-  .showcase-term { font-size: 0.72rem; }
+  .showcase-term { font-size: 0.62rem; padding: 0.9rem 0.8rem; }
   .project-row { grid-template-columns: 40px 1fr; }
   .project-icon { width: 40px; height: 40px; }
   .project-side { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; }
