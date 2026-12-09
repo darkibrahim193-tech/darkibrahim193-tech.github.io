@@ -111,6 +111,16 @@
           if (!data) return;
           applyHero(data.hero);
           applyNotice(data.notice);
+          if (data.texts && typeof data.texts === "object") {
+            Object.keys(data.texts).forEach(function (key) {
+              setText(key, data.texts[key]);
+            });
+          }
+          if (data.design && /^#[0-9a-fA-F]{6}$/.test(
+              data.design.accent || "")) {
+            document.documentElement.style.setProperty(
+              "--amber", data.design.accent);
+          }
         })
         .catch(function () { /* fallback text stays */ });
     } catch (e) { /* fallback text stays */ }

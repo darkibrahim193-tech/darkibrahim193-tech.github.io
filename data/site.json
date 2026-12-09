@@ -1,10 +1,13 @@
 {
+  "design": {
+    "accent": "#e8a33d"
+  },
   "hero": {
     "availability": "Available for Bug Bounty & Security Research",
-    "lead": "I build free, open-source Python security tools that help defenders find weaknesses before attackers do. Six years in cyber security \u2014 from TLS auditing and JWT analysis to OSINT and phishing defence.",
-    "motto": "\u201cWE DEFEND, NOT DESTROY\u201d",
+    "lead": "I build free, open-source Python security tools that help defenders find weaknesses before attackers do. Six years in cyber security — from TLS auditing and JWT analysis to OSINT and phishing defence.",
+    "motto": "“WE DEFEND, NOT DESTROY”",
     "mottoSmall": "The rule every tool on this site lives by",
-    "role": "Md Ibrahim \u2014 Cyber Security Expert \u00b7 Bug Bounty Hunter \u00b7 Open-Source Tool Developer \u00b7 Bangladesh"
+    "role": "Md Ibrahim — Cyber Security Expert · Bug Bounty Hunter · Open-Source Tool Developer · Bangladesh"
   },
   "notice": {
     "enabled": true,
@@ -12,6 +15,25 @@
     "linkUrl": "https://github.com/darkibrahim193-tech",
     "strong": "My previous GitHub account (@darkibrahim) was suspended",
     "tag": "Account Update",
-    "text": " on 28 November 2026 \u2014 so I rebuilt everything from scratch. Nothing was lost: all 32 tools are now live on my new account, darkibrahim193-tech. If you followed the old account, please follow the new one."
+    "text": " on 28 November 2026 — so I rebuilt everything from scratch. Nothing was lost: all 32 tools are now live on my new account, darkibrahim193-tech. If you followed the old account, please follow the new one."
+  },
+  "texts": {
+    "aboutHeading": "About & Philosophy",
+    "aboutSub": "Who I am, and the five rules I build by.",
+    "connectHeading": "Have a system that needs securing?",
+    "connectText": "I take on responsible security research and bug bounty work. Reach out on Telegram — I reply personally.",
+    "faqHeading": "Frequently Asked Questions",
+    "faqSub": "Quick answers about the tools, how to run them, and how to work with me.",
+    "featuredHeading": "The Flagship Toolkit",
+    "featuredSub": "The one project that holds the whole practice together.",
+    "footerBrand": "Cyber Security Expert, Bug Bounty Hunter & Open-Source Tool Developer from Bangladesh. Building free security tools that help defenders stay ahead.",
+    "footerMotto": "WE DEFEND, NOT DESTROY",
+    "membersHeading": "Members",
+    "membersSub": "Members of the community.",
+    "pdfHeading": "PDF Guides",
+    "pdfSub": "Free PDF guide for every tool — Bengali + English. Download and read offline. Star rating beside every PDF is optional — downloads are never blocked.",
+    "projectsHeading": "All Projects",
+    "servicesHeading": "Security, Built for Defenders",
+    "servicesSub": "Three things I do every day — hunting flaws, building the tools to find them, and helping systems get stronger."
   }
 }

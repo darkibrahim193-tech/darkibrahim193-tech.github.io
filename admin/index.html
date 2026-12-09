@@ -62,6 +62,8 @@
       </div>
       <div class="stats">
         <div class="stat"><span id="statTools">…</span><small>মোট tool</small></div>
+        <div class="stat"><span id="statMembers">…</span><small>Member</small></div>
+        <div class="stat"><span id="statPdfs">…</span><small>PDF guide</small></div>
         <div class="stat wide"><span id="statCommit">…</span><small>শেষ পরিবর্তন</small></div>
       </div>
       <p class="links">
@@ -72,7 +74,18 @@
       </p>
     </section>
 
-    <section class="card">
+    <nav class="tabs" id="tabs" aria-label="Admin sections">
+      <button type="button" data-tab="tools" class="tab is-active">🛠️ Tools</button>
+      <button type="button" data-tab="members" class="tab">👥 Members</button>
+      <button type="button" data-tab="texts" class="tab">✏️ লেখা</button>
+      <button type="button" data-tab="links" class="tab">🔗 Links</button>
+      <button type="button" data-tab="images" class="tab">🖼️ ছবি</button>
+      <button type="button" data-tab="pdfs" class="tab">📄 PDF</button>
+      <button type="button" data-tab="design" class="tab">🎨 Design</button>
+      <button type="button" data-tab="history" class="tab">🕘 History</button>
+    </nav>
+
+    <section class="card" data-panel="texts">
       <h2>📢 Notice banner</h2>
       <p class="hint">ওয়েবসাইটের উপরের ঘোষণা। বন্ধ করলে আর দেখাবে না।</p>
       <label class="check">
@@ -96,7 +109,7 @@
       <button id="noticeSaveBtn" class="btn primary" type="button">Notice সেভ করো</button>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="texts">
       <h2>✏️ Hero লেখা (নামের নিচের পরিচিতি)</h2>
       <label>Availability লেখা
         <input id="heroAvailability" type="text">
@@ -116,7 +129,7 @@
       <button id="heroSaveBtn" class="btn primary" type="button">Hero লেখা সেভ করো</button>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="tools">
       <h2>🛠️ নতুন tool যোগ করো</h2>
       <p class="hint">আগে GitHub-এ tool-এর repo থাকতে হবে। সেভ করলে
       card যোগ হবে আর tool count নিজে নিজে বেড়ে যাবে।</p>
@@ -134,13 +147,16 @@
           <option value="utilities">Utilities</option>
         </select>
       </label>
+      <label>Developer / Author credit (অন্যের tool হলে)
+        <input id="toolDeveloper" type="text" placeholder="BLACK ZER0">
+      </label>
       <label>বর্ণনা (English) *
         <textarea id="toolDesc" rows="4"
           placeholder="What this tool does, in simple English."></textarea>
       </label>
       <label>GitHub repo link *
         <input id="toolRepo" type="url"
-          placeholder="https://github.com/darkibrahim193-tech/my-new-tool">
+          placeholder="https://github.com/OWNER/my-new-tool (যেকোনো owner)">
       </label>
       <label>PDF guide link (থাকলে)
         <input id="toolPdf" type="text" placeholder="pdfs/my-new-tool.pdf">
@@ -159,6 +175,119 @@
         New badge দাও (আগের tool-এর New badge সরে যাবে)
       </label>
       <button id="toolPreviewBtn" class="btn primary" type="button">Preview দেখো</button>
+    </section>
+
+
+    <section class="card" data-panel="tools">
+      <h2>🧰 সব tool (edit / delete / সাজাও)</h2>
+      <p class="hint">নিজের বা অন্যের — সব tool এখান থেকে বদলাতে, মুছতে, উপরে-নিচে সাজাতে পারবে।</p>
+      <label>খুঁজো<input id="toolSearch" type="text" placeholder="Tool-এর নাম লেখো"></label>
+      <div id="toolList"></div>
+      <div id="toolEditBox"></div>
+    </section>
+
+    <section class="card" data-panel="members" style="display:none">
+      <h2>👥 Members — যোগ / edit / delete</h2>
+      <p class="hint">ইচ্ছে করলে member যোগ করো, ইচ্ছে করলে delete করো — ছবি, skill, link সবসহ।</p>
+      <div id="memberList"></div>
+      <h3 id="memberFormTitle">➕ নতুন member যোগ করো</h3>
+      <label>নাম *<input id="memberName" type="text" placeholder="NEW MEMBER"></label>
+      <label>Role / পদবি<input id="memberRole" type="text" placeholder="Cyber Security Expert"></label>
+      <label>ছবি upload (JPG/PNG/WebP, সর্বোচ্চ 2MB)
+        <input id="memberPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div id="memberPhotoPreview"></div>
+      <label>Skills (প্রতি লাইনে একটা)
+        <textarea id="memberSkills" rows="6" placeholder="Python&#10;OSINT&#10;Web Security"></textarea></label>
+      <label>Telegram link<input id="memberTelegram" type="url" placeholder="https://t.me/username"></label>
+      <label>GitHub link<input id="memberGithub" type="url" placeholder="https://github.com/username"></label>
+      <label>Facebook link<input id="memberFacebook" type="url" placeholder="https://www.facebook.com/..."></label>
+      <label>অন্য link (নাম | https://…)
+        <input id="memberOtherLink" type="text" placeholder="Website | https://example.com"></label>
+      <div class="row">
+        <button id="memberSaveBtn" class="btn primary" type="button">Member সেভ করো</button>
+        <button id="memberCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
+      </div>
+    </section>
+
+    <section class="card" data-panel="texts" style="display:none">
+      <h2>📝 Section heading ও footer লেখা</h2>
+      <div id="textsForm"></div>
+      <button id="textsSaveBtn" class="btn primary" type="button">লেখা সেভ করো</button>
+    </section>
+
+    <section class="card" data-panel="texts" style="display:none">
+      <h2>ℹ️ About লেখা</h2>
+      <p class="hint">প্রতি paragraph আলাদা বাক্সে। নতুন paragraph যোগ করতে নিচের বাক্সে লেখো।</p>
+      <div id="aboutForm"></div>
+      <button id="aboutSaveBtn" class="btn primary" type="button">About সেভ করো</button>
+    </section>
+
+    <section class="card" data-panel="texts" style="display:none">
+      <h2>❓ FAQ — যোগ / edit / delete</h2>
+      <div id="faqList"></div>
+      <h3 id="faqFormTitle">➕ নতুন FAQ</h3>
+      <label>প্রশ্ন *<input id="faqQuestion" type="text"></label>
+      <label>উত্তর *<textarea id="faqAnswer" rows="4"></textarea></label>
+      <div class="row">
+        <button id="faqSaveBtn" class="btn primary" type="button">FAQ সেভ করো</button>
+        <button id="faqCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
+      </div>
+    </section>
+
+    <section class="card" data-panel="links" style="display:none">
+      <h2>🔗 Links</h2>
+      <label>আমার Telegram link (সব জায়গায় বদলাবে)
+        <input id="mainTelegram" type="url" placeholder="https://t.me/Hunter_1B4H14"></label>
+      <button id="telegramSaveBtn" class="btn primary" type="button">Telegram link সেভ করো</button>
+      <h3>Connect card গুলো</h3>
+      <div id="connectList"></div>
+      <h3 id="connectFormTitle">➕ নতুন link card (LinkedIn, Email ইত্যাদি)</h3>
+      <label>নাম *<input id="connectLabel" type="text" placeholder="LinkedIn"></label>
+      <label>নিচের ছোট লেখা<input id="connectSub" type="text" placeholder="Md Ibrahim"></label>
+      <label>Link * (https://… বা mailto:…)
+        <input id="connectUrl" type="text" placeholder="https://www.linkedin.com/in/..."></label>
+      <div class="row">
+        <button id="connectSaveBtn" class="btn primary" type="button">Link card সেভ করো</button>
+        <button id="connectCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
+      </div>
+    </section>
+
+    <section class="card" data-panel="images" style="display:none">
+      <h2>🖼️ Logo ছবি বদলাও</h2>
+      <p class="hint">নতুন logo upload করলে ওয়েবসাইটের সব জায়গায় বদলে যাবে। JPG/PNG/WebP, সর্বোচ্চ 2MB।</p>
+      <div id="logoPreview"></div>
+      <label>নতুন logo বেছে নাও
+        <input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button id="logoSaveBtn" class="btn primary" type="button">Logo সেভ করো</button>
+      <p class="hint">Member-এর ছবি বদলাতে Members tab-এ গিয়ে member edit করো।</p>
+    </section>
+
+    <section class="card" data-panel="pdfs" style="display:none">
+      <h2>📄 PDF guide গুলো</h2>
+      <div id="pdfList"></div>
+      <h3>➕ নতুন PDF upload / replace</h3>
+      <label>PDF ফাইল বেছে নাও (সর্বোচ্চ 20MB)
+        <input id="pdfFile" type="file" accept="application/pdf,.pdf"></label>
+      <label>ফাইলের নাম (pdfs/ এর ভেতরে)
+        <input id="pdfName" type="text" placeholder="my-tool-guide.pdf"></label>
+      <button id="pdfUploadBtn" class="btn primary" type="button">PDF upload করো</button>
+    </section>
+
+    <section class="card" data-panel="design" style="display:none">
+      <h2>🎨 Design রঙ</h2>
+      <p class="hint">ওয়েবসাইটের মূল accent রঙ বদলাও। Default amber।</p>
+      <div class="row" id="colorPresets"></div>
+      <label>নিজের রঙ বেছে নাও
+        <input id="accentColor" type="color" value="#e8a33d"></label>
+      <button id="designSaveBtn" class="btn primary" type="button">রঙ সেভ করো</button>
+    </section>
+
+    <section class="card" data-panel="history" style="display:none">
+      <h2>🕘 History / Backup</h2>
+      <p class="hint">প্রতিটা পরিবর্তন GitHub-এ save থাকে। ভুল হলে GitHub history থেকে আগের অবস্থায় ফেরা যায়।</p>
+      <div id="historyList"></div>
+      <p class="links"><a target="_blank" rel="noopener"
+        href="https://github.com/darkibrahim193-tech/darkibrahim193-tech.github.io/commits/main">GitHub-এ পুরো history দেখো ↗</a></p>
     </section>
 
     <section id="confirmBox" class="card confirm" style="display:none">
