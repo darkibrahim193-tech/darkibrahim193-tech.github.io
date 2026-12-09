@@ -466,10 +466,17 @@
         var name = "diCounterCb" + (++cbSeq) + "_" +
           Math.floor(Math.random() * 1e9);
         var script = document.createElement("script");
+        /* Abacus can take 20s+ to answer when overloaded
+           (measured 2026-12-09: reads timing out past 15-20s
+           on desktop and phone alike). The old 8s timeout
+           declared "Could not save rating" while the server
+           was still working, so hits now wait up to 30s. */
         var timer = setTimeout(function () {
           cleanup();
-          reject(new Error("counter timeout"));
-        }, 8000);
+          var err = new Error("counter timeout");
+          err.isTimeout = true;
+          reject(err);
+        }, action === "hit" ? 30000 : 15000);
         function cleanup() {
           clearTimeout(timer);
           try { delete window[name]; } catch (e) { window[name] = undefined; }
@@ -497,7 +504,7 @@
         return counterJsonp(action, key);
       }
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
       var opts = { cache: "no-store" };
       if (ctrl) opts.signal = ctrl.signal;
       return fetch(API + "/" + action + "/" + NS + "/" + key, opts)
@@ -508,7 +515,14 @@
           return r.json();
         })
         .then(function (d) { return Number(d.value) || 0; })
-        .catch(function () { return counterJsonp(action, key); });
+        .catch(function (e) {
+          if (timer) clearTimeout(timer);
+          /* A timed-out read means the server is overloaded;
+             firing a second JSONP request only adds load and
+             steals rate-limit budget from rating hits. */
+          if (e && e.name === "AbortError") throw e;
+          return counterJsonp(action, key);
+        });
     }
 
     /* Abacus rate-limits to about 30 requests per 10 seconds
@@ -541,6 +555,9 @@
         var item = counterQueue.splice(idx, 1)[0];
         var now = Date.now();
         var wait = Math.max(0, nextCounterSlot - now);
+        /* A rating tap must not wait seconds behind slots
+           reserved by queued footer reads. */
+        if (item.action === "hit") wait = Math.min(wait, 700);
         nextCounterSlot = Math.max(now, nextCounterSlot) + 350;
         setTimeout(function () {
           counterNow(item.action, item.key).then(item.resolve, item.reject);
@@ -551,9 +568,13 @@
 
     function hitWithRetry(key, attemptsLeft) {
       return counter("hit", key).catch(function (err) {
-        if (attemptsLeft <= 1) throw err;
+        /* Never retry a timeout: the slow request may still
+           land server-side, and a blind retry would count
+           the same vote twice. Fast failures (rate limit,
+           network) are safe to retry after a pause. */
+        if (attemptsLeft <= 1 || (err && err.isTimeout)) throw err;
         return new Promise(function (resolve) {
-          setTimeout(resolve, 3000);
+          setTimeout(resolve, 4000);
         }).then(function () { return hitWithRetry(key, attemptsLeft - 1); });
       });
     }
@@ -625,20 +646,41 @@
       }));
     }
     function paintFooterRating() {
-      /* Reuse a recent cached footer rating instead of ten
-         counter reads on every page load. */
+      /* Reuse a cached footer rating for hours instead of
+         ten counter reads on every page load — those reads
+         competed with rating hits for the shared per-IP
+         rate limit (carrier/hospital NAT) and helped votes
+         fail. Fresh reads wait until the footer is seen. */
       try {
         var cached = JSON.parse(storageGet("localStorage", "di-footer-rating"));
-        if (cached && Date.now() - cached.ts < 10 * 60 * 1000) {
+        if (cached && Date.now() - cached.ts < 6 * 60 * 60 * 1000) {
           footerRating = { count: cached.count, sum: cached.sum };
           renderFooterRating();
           return;
         }
       } catch (e) { /* no usable cache */ }
-      fetchAverage("global").then(function (r) {
-        footerRating = { count: r.count, sum: r.sum };
-        renderFooterRating();
-      }).catch(function () { /* keep placeholders */ });
+      var loaded = false;
+      function load() {
+        if (loaded) return;
+        loaded = true;
+        fetchAverage("global").then(function (r) {
+          footerRating = { count: r.count, sum: r.sum };
+          renderFooterRating();
+        }).catch(function () { /* keep placeholders */ });
+      }
+      var avgEl = document.getElementById("ratingAverage");
+      if (avgEl && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (en) { return en.isIntersecting; })) {
+            io.disconnect();
+            load();
+          }
+        }, { rootMargin: "200px" });
+        io.observe(avgEl);
+        setTimeout(load, 20000);
+      } else {
+        setTimeout(load, 4000);
+      }
     }
     paintFooterRating();
 
@@ -679,7 +721,11 @@
        moves the vote, it never adds a second one. */
     function rate(slug, value) {
       var old = storedRating(slug);
-      if (old === value) return;
+      if (old === value) {
+        setSlugLabel(slug, "Your rating " + value +
+          "★ is already saved — tap another star to change");
+        return;
+      }
       if (!isLive) {
         setSlugLabel(slug, "Rating works on the live website");
         return;
@@ -689,15 +735,12 @@
         paintWidget(w, value);
       });
       setSlugLabel(slug, "Saving your rating…");
-      var hits = [
-        hitWithRetry("rating-" + slug + "-" + value, 3),
-        hitWithRetry("rating-global-" + value, 3)
-      ];
-      if (old) {
-        hits.push(hitWithRetry("rating-" + slug + "-x" + old, 3));
-        hits.push(hitWithRetry("rating-global-x" + old, 3));
-      }
-      Promise.all(hits).then(function () {
+      /* Only this tool's own counter decides success. The
+         old code required 2-4 slow hits to ALL succeed, so
+         one overloaded request rejected the whole vote even
+         when the rating itself had saved. Global/cancel
+         counters now update best-effort in the background. */
+      hitWithRetry("rating-" + slug + "-" + value, 3).then(function () {
         storageSet("localStorage", "di-rating-" + slug, String(value));
         (widgetsBySlug[slug] || []).forEach(function (w) {
           w.buttons.forEach(function (b) { b.disabled = false; });
@@ -709,6 +752,14 @@
           currentPopupSlug = null;
           setTimeout(closePopup, 1400);
         }
+        var secondary = ["rating-global-" + value];
+        if (old) {
+          secondary.push("rating-" + slug + "-x" + old);
+          secondary.push("rating-global-x" + old);
+        }
+        secondary.forEach(function (key) {
+          hitWithRetry(key, 3).catch(function () { /* best effort */ });
+        });
       }).catch(function () {
         (widgetsBySlug[slug] || []).forEach(function (w) {
           w.buttons.forEach(function (b) { b.disabled = false; });
