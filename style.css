@@ -690,6 +690,20 @@ section { padding: 7rem 0; }
   align-items: center;
   padding: 2.2rem;
 }
+.cert-card + .cert-card { margin-top: 1.25rem; }
+.cert-image {
+  flex: 0 1 300px;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+.cert-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .mentor-card {
   display: flex;
   flex-wrap: wrap;
