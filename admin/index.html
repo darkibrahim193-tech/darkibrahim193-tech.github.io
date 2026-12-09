@@ -81,6 +81,7 @@
       <button type="button" data-tab="links" class="tab">🔗 Links</button>
       <button type="button" data-tab="images" class="tab">🖼️ ছবি</button>
       <button type="button" data-tab="pdfs" class="tab">📄 PDF</button>
+      <button type="button" data-tab="promo" class="tab">🎟️ Promo Code</button>
       <button type="button" data-tab="design" class="tab">🎨 Design</button>
       <button type="button" data-tab="history" class="tab">🕘 History</button>
     </nav>
@@ -158,6 +159,10 @@
         <input id="toolRepo" type="url"
           placeholder="https://github.com/OWNER/my-new-tool (যেকোনো owner)">
       </label>
+      <label>YouTube video link (থাকলে)
+        <input id="toolYoutube" type="url"
+          placeholder="https://www.youtube.com/watch?v=... বা https://youtu.be/...">
+      </label>
       <label>PDF guide link (থাকলে)
         <input id="toolPdf" type="text" placeholder="pdfs/my-new-tool.pdf">
       </label>
@@ -201,6 +206,7 @@
       <label>Telegram link<input id="memberTelegram" type="url" placeholder="https://t.me/username"></label>
       <label>GitHub link<input id="memberGithub" type="url" placeholder="https://github.com/username"></label>
       <label>Facebook link<input id="memberFacebook" type="url" placeholder="https://www.facebook.com/..."></label>
+      <label>YouTube channel/video link<input id="memberYoutube" type="url" placeholder="https://www.youtube.com/@channel"></label>
       <label>অন্য link (নাম | https://…)
         <input id="memberOtherLink" type="text" placeholder="Website | https://example.com"></label>
       <div class="row">
@@ -241,11 +247,11 @@
       <button id="telegramSaveBtn" class="btn primary" type="button">Telegram link সেভ করো</button>
       <h3>Connect card গুলো</h3>
       <div id="connectList"></div>
-      <h3 id="connectFormTitle">➕ নতুন link card (LinkedIn, Email ইত্যাদি)</h3>
-      <label>নাম *<input id="connectLabel" type="text" placeholder="LinkedIn"></label>
-      <label>নিচের ছোট লেখা<input id="connectSub" type="text" placeholder="Md Ibrahim"></label>
+      <h3 id="connectFormTitle">➕ নতুন link card (YouTube, LinkedIn, Email ইত্যাদি)</h3>
+      <label>নাম *<input id="connectLabel" type="text" placeholder="YouTube"></label>
+      <label>নিচের ছোট লেখা<input id="connectSub" type="text" placeholder="@channel-name"></label>
       <label>Link * (https://… বা mailto:…)
-        <input id="connectUrl" type="text" placeholder="https://www.linkedin.com/in/..."></label>
+        <input id="connectUrl" type="text" placeholder="https://www.youtube.com/@channel"></label>
       <div class="row">
         <button id="connectSaveBtn" class="btn primary" type="button">Link card সেভ করো</button>
         <button id="connectCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
@@ -271,6 +277,52 @@
       <label>ফাইলের নাম (pdfs/ এর ভেতরে)
         <input id="pdfName" type="text" placeholder="my-tool-guide.pdf"></label>
       <button id="pdfUploadBtn" class="btn primary" type="button">PDF upload করো</button>
+    </section>
+
+    <section class="card" data-panel="promo" style="display:none">
+      <h2>🎟️ Promo Code — Course ও Tool-এর জন্য</h2>
+      <p class="hint">Code চালু থাকলে ওয়েবসাইটে promo box দেখাবে।
+      Visitor code বসালে discount দেখবে আর Telegram-এ তোমাকে
+      message করে claim করতে পারবে। কোনো code চালু না থাকলে
+      ওয়েবসাইটে কিছুই দেখাবে না।</p>
+      <div class="warn">⚠️ জেনে রাখো: code গুলো ওয়েবসাইটের public
+      data file-এ থাকে, technical কেউ চাইলে দেখতে পারে। তাই এটা
+      public offer-এর জন্য ব্যবহার করো, গোপন discount-এর জন্য না।</div>
+      <div id="promoList"></div>
+      <h3 id="promoFormTitle">➕ নতুন promo code</h3>
+      <label>Code * (যেমন DARK20)
+        <input id="promoCode" type="text" placeholder="DARK20"
+          autocomplete="off" style="text-transform:uppercase"></label>
+      <label>কোনটার জন্য *
+        <select id="promoApplies">
+          <option value="both">দুটোর জন্যই (Course + Tool)</option>
+          <option value="course">শুধু Course</option>
+          <option value="tool">শুধু Tool</option>
+        </select></label>
+      <label>Discount-এর ধরন *
+        <select id="promoDiscountType">
+          <option value="percent">Percent (%)</option>
+          <option value="bdt">টাকা (BDT)</option>
+        </select></label>
+      <label>Discount-এর পরিমাণ *
+        <input id="promoDiscountValue" type="number" min="1"
+          placeholder="20"></label>
+      <label>Offer-এর বর্ণনা (ওয়েবসাইটে English-এ দেখাবে)
+        <textarea id="promoDesc" rows="3"
+          placeholder="Special offer for our community members."></textarea></label>
+      <label>Expiry date (না দিলে মেয়াদ শেষ হবে না)
+        <input id="promoExpiry" type="date"></label>
+      <label>Note (থাকলে, ওয়েবসাইটে দেখাবে)
+        <input id="promoNote" type="text"
+          placeholder="One code per person."></label>
+      <label class="check">
+        <input id="promoActive" type="checkbox" checked>
+        Code চালু রাখো
+      </label>
+      <div class="row">
+        <button id="promoSaveBtn" class="btn primary" type="button">Promo code সেভ করো</button>
+        <button id="promoCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
+      </div>
     </section>
 
     <section class="card" data-panel="design" style="display:none">

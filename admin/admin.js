@@ -54,6 +54,45 @@
       url: "https://github.com/" + m[1] + "/" + m[2] };
   }
 
+  /* Optional YouTube video link for a tool card. Empty is fine;
+     only watch / youtu.be / shorts video URLs are accepted. */
+  function validateYouTubeUrl(url) {
+    var s = String(url || "").trim();
+    if (!s) return { ok: true, url: "" };
+    var videoId = "[A-Za-z0-9_-]{6,}";
+    var ok = new RegExp("^https://(?:www\\.|m\\.)?youtube\\.com/watch\\?" +
+      "(?:[^\\s\"'<>#&]+&)*v=" + videoId +
+      "(?:&[^\\s\"'<>#]*)?(?:#[^\\s\"'<>]*)?$").test(s) ||
+      new RegExp("^https://youtu\\.be/" + videoId +
+        "(?:\\?[^\\s\"'<>#]*)?(?:#[^\\s\"'<>]*)?$").test(s) ||
+      new RegExp("^https://(?:www\\.|m\\.)?youtube\\.com/shorts/" +
+        videoId + "(?:\\?[^\\s\"'<>#]*)?(?:#[^\\s\"'<>]*)?$").test(s);
+    if (!ok) {
+      return { ok: false, error: "YouTube video link হতে হবে " +
+        "https://www.youtube.com/watch?v=... অথবা " +
+        "https://youtu.be/... অথবা " +
+        "https://www.youtube.com/shorts/... (খালি রাখলেও চলবে)" };
+    }
+    return { ok: true, url: s };
+  }
+
+  /* Any YouTube link (channel or video) — member/connect links. */
+  function validateYouTubeLink(url) {
+    var s = String(url || "").trim();
+    if (!s) return { ok: true, url: "" };
+    if (!/^https:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/[^\s"'<>]+$/
+        .test(s)) {
+      return { ok: false, error: "YouTube link হতে হবে " +
+        "https://www.youtube.com/... অথবা https://youtu.be/... " +
+        "(খালি রাখলেও চলবে)" };
+    }
+    return { ok: true, url: s };
+  }
+  function isYouTubeUrl(url) {
+    return /^https:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\//
+      .test(String(url || ""));
+  }
+
   /* Accept pdfs/name.pdf or the full site URL; return pdfs/name.pdf
      (star-rating slug is derived from this path by script.js). */
   function normalizePdfPath(input) {
@@ -127,6 +166,11 @@
       ? '\n              <a class="project-link" href="' +
         escapeHtml(tool.pdfPath) + '" download>Download PDF ↓</a>'
       : "";
+    var youtube = tool.youtubeUrl
+      ? '\n              <a class="project-link youtube-link" href="' +
+        escapeHtml(tool.youtubeUrl) +
+        '" target="_blank" rel="noopener">▶ YouTube</a>'
+      : "";
     return [
       '          <article class="project-row" data-category="' +
         escapeHtml(tool.category) + '">',
@@ -145,7 +189,7 @@
         escapeHtml(tool.language || "Python") + "</span>",
       '              <a class="project-link" href="' +
         escapeHtml(tool.repoUrl) +
-        '" target="_blank" rel="noopener">GitHub →</a>' + pdf,
+        '" target="_blank" rel="noopener">GitHub →</a>' + youtube + pdf,
       "            </div>",
       "          </article>"
     ].join("\n");
@@ -202,6 +246,9 @@
       "\n" + buildToolCard(tool) + "\n" + PROJECTS_END);
     summary.push("নতুন tool card যোগ হবে: " + tool.name + " " +
       tool.version);
+    if (tool.youtubeUrl) {
+      summary.push("YouTube video button যোগ হবে: " + tool.youtubeUrl);
+    }
     if (tool.pdfPath) {
       if (html.indexOf(PDF_END) < 0) {
         throw new Error("PDF list-এর শেষ খুঁজে পাওয়া যায়নি।");
@@ -318,11 +365,16 @@
     var repoUrl = (raw.match(
       /href="(https:\/\/github\.com\/[^"]+)"[^>]*>GitHub/) || [])[1] || "";
     var pdfPath = (raw.match(/href="(pdfs\/[^"]+\.pdf)"/) || [])[1] || "";
+    var youtubeUrl = decodeHtml((raw.match(
+      /<a class="project-link youtube-link" href="([^"]+)"/) ||
+      raw.match(/href="(https:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/[^"]+)"/) ||
+      [])[1] || "");
     var icon = (raw.match(
       /<span class="project-icon"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || "";
     return { name: name, version: version, category: cat,
       description: desc, developer: dev.trim(), tags: tags,
       language: lang || "Python", repoUrl: repoUrl, pdfPath: pdfPath,
+      youtubeUrl: youtubeUrl,
       isNew: raw.indexOf('class="new-badge"') >= 0,
       flagship: raw.indexOf('class="flagship-badge"') >= 0,
       iconHtml: icon, raw: raw };
@@ -699,10 +751,13 @@
     return out;
   }
   function buildConnectCard(card) {
+    var icon = isYouTubeUrl(card.url)
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
     return [
       '          <a class="panel connect-card" href="' +
         escapeHtml(card.url) + '" target="_blank" rel="noopener">',
-      '            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>',
+      '            <span class="icon" aria-hidden="true">' + icon + "</span>",
       "            <span><b>" + escapeHtml(card.label) + "</b><span>" +
         escapeHtml(card.sub || "") + "</span></span>",
       '            <span class="arrow" aria-hidden="true">↗</span>',
@@ -742,6 +797,112 @@
       summary: ["তোমার Telegram link বদলাবে (" + hits + " জায়গায়)"] };
   }
 
+  /* --- promo codes (course + tools, claimed via Telegram) --- */
+  var PROMO_APPLIES = { course: "Course", tool: "Tool",
+    both: "Course & Tools" };
+  function normalizePromoCode(code) {
+    return String(code || "").trim().toUpperCase().replace(/\s+/g, "");
+  }
+  function validatePromo(promo) {
+    var code = normalizePromoCode(promo && promo.code);
+    if (!/^[A-Z0-9][A-Z0-9_-]{2,29}$/.test(code)) {
+      return "Promo code হতে হবে ৩–৩০ অক্ষরের, শুধু English letter, " +
+        "number, - বা _ (যেমন DARK20)।";
+    }
+    if (!PROMO_APPLIES[promo.appliesTo]) {
+      return "Promo code কোনটার জন্য (Course/Tool/দুটোই) বেছে নাও।";
+    }
+    var value = Number(promo.discountValue);
+    if (!isFinite(value) || value <= 0) {
+      return "Discount-এর পরিমাণ ০-এর বেশি হতে হবে।";
+    }
+    if (promo.discountType === "percent") {
+      if (value > 100) return "Percent discount সর্বোচ্চ ১০০% হতে পারবে।";
+    } else if (promo.discountType !== "bdt") {
+      return "Discount-এর ধরন (% বা BDT) বেছে নাও।";
+    }
+    if (promo.expiry &&
+        !/^\d{4}-\d{2}-\d{2}$/.test(String(promo.expiry))) {
+      return "Expiry date ঠিক নেই।";
+    }
+    return "";
+  }
+  function cleanPromo(promo) {
+    return {
+      code: normalizePromoCode(promo.code),
+      appliesTo: promo.appliesTo,
+      discountType: promo.discountType,
+      discountValue: Number(promo.discountValue),
+      description: String(promo.description || "").trim(),
+      expiry: String(promo.expiry || ""),
+      note: String(promo.note || "").trim(),
+      active: promo.active !== false
+    };
+  }
+  function upsertPromo(list, promo, oldCode) {
+    var err = validatePromo(promo);
+    if (err) throw new Error(err);
+    var clean = cleanPromo(promo);
+    var out = (list || []).map(cleanPromo);
+    var old = normalizePromoCode(oldCode || "");
+    if (out.some(function (p) {
+      return p.code === clean.code && p.code !== old;
+    })) throw new Error("এই promo code আগেই আছে: " + clean.code);
+    var at = out.findIndex(function (p) { return p.code === old; });
+    if (old && at < 0) throw new Error("Promo code খুঁজে পাওয়া যায়নি।");
+    if (at >= 0) out[at] = clean; else out.push(clean);
+    return { list: out, promo: clean,
+      summary: ["Promo code " + (at >= 0 ? "আপডেট" : "যোগ") + " হবে: " +
+        clean.code + " — " + promoDiscountText(clean) + " (" +
+        PROMO_APPLIES[clean.appliesTo] + ")" +
+        (clean.active ? "" : " [বন্ধ]")] };
+  }
+  function deletePromo(list, code) {
+    var target = normalizePromoCode(code);
+    var out = (list || []).map(cleanPromo).filter(function (p) {
+      return p.code !== target;
+    });
+    if (out.length === (list || []).length) {
+      throw new Error("Promo code খুঁজে পাওয়া যায়নি।");
+    }
+    return { list: out,
+      summary: ["Promo code মুছে যাবে: " + target] };
+  }
+  function promoDiscountText(promo) {
+    return promo.discountType === "percent"
+      ? promo.discountValue + "% off"
+      : promo.discountValue + " BDT off";
+  }
+  function promoClaimUrl(promo) {
+    var text = "Assalamu alaikum, I want to claim promo code " +
+      promo.code + " (" + promoDiscountText(promo) + " on " +
+      PROMO_APPLIES[promo.appliesTo] + ").";
+    return "https://t.me/Hunter_1B4H14?text=" +
+      encodeURIComponent(text);
+  }
+  /* Visitor-side check. today = "YYYY-MM-DD" (expiry day included). */
+  function checkPromo(list, code, today) {
+    var target = normalizePromoCode(code);
+    if (!target) return { ok: false, reason: "empty" };
+    var promo = (list || []).map(cleanPromo).filter(function (p) {
+      return p.code === target;
+    })[0];
+    if (!promo) return { ok: false, reason: "wrong" };
+    if (!promo.active) return { ok: false, reason: "inactive" };
+    if (promo.expiry && today && promo.expiry < today) {
+      return { ok: false, reason: "expired", promo: promo };
+    }
+    return { ok: true, promo: promo,
+      discount: promoDiscountText(promo),
+      applies: PROMO_APPLIES[promo.appliesTo],
+      claimUrl: promoClaimUrl(promo) };
+  }
+  function activePromos(list, today) {
+    return (list || []).map(cleanPromo).filter(function (p) {
+      return p.active && (!p.expiry || !today || p.expiry >= today);
+    });
+  }
+
   function validateAccent(color) {
     return /^#[0-9a-fA-F]{6}$/.test(String(color || ""))
       ? "" : "রঙ ঠিক নেই।";
@@ -751,6 +912,9 @@
     OWNER: OWNER, REPO: REPO, CATEGORIES: CATEGORIES,
     escapeHtml: escapeHtml, validateAccount: validateAccount,
     validateRepoUrl: validateRepoUrl,
+    validateYouTubeUrl: validateYouTubeUrl,
+    validateYouTubeLink: validateYouTubeLink,
+    isYouTubeUrl: isYouTubeUrl,
     normalizePdfPath: normalizePdfPath,
     normalizeVersion: normalizeVersion,
     parseToolCount: parseToolCount,
@@ -777,7 +941,14 @@
     updateConnectCard: updateConnectCard,
     deleteConnectCard: deleteConnectCard,
     replaceMainTelegram: replaceMainTelegram,
-    validateAccent: validateAccent
+    validateAccent: validateAccent,
+    PROMO_APPLIES: PROMO_APPLIES,
+    normalizePromoCode: normalizePromoCode,
+    validatePromo: validatePromo, cleanPromo: cleanPromo,
+    upsertPromo: upsertPromo, deletePromo: deletePromo,
+    promoDiscountText: promoDiscountText,
+    promoClaimUrl: promoClaimUrl, checkPromo: checkPromo,
+    activePromos: activePromos
   };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = logic;
@@ -945,6 +1116,7 @@
     msg("globalMsg", "সেভ হয়েছে ✅ Live হতে ১–২ মিনিট লাগতে পারে। " +
       "Commit: " + commit.html_url, true);
     loadDashboard();
+    loadSiteData();
     refreshAll().catch(function () {});
   }
 
@@ -1035,6 +1207,7 @@
       $("heroMottoSmall").value = h.mottoSmall || "";
       $("heroLead").value = h.lead || "";
       renderTexts();
+      renderPromos();
     }).catch(function (e) { msg("globalMsg", friendlyError(e)); });
   }
 
@@ -1090,6 +1263,8 @@
     if (!repo.ok) { msg("globalMsg", repo.error); return; }
     var pdf = normalizePdfPath($("toolPdf").value);
     if (!pdf.ok) { msg("globalMsg", pdf.error); return; }
+    var youtube = validateYouTubeUrl($("toolYoutube").value);
+    if (!youtube.ok) { msg("globalMsg", youtube.error); return; }
     var tool = {
       name: $("toolName").value.trim(),
       version: normalizeVersion($("toolVersion").value),
@@ -1097,6 +1272,7 @@
       description: $("toolDesc").value.trim(),
       developer: $("toolDeveloper").value.trim(),
       repoUrl: repo.url,
+      youtubeUrl: youtube.url,
       pdfPath: pdf.path,
       pdfDescription: $("toolPdfDesc").value.trim(),
       language: $("toolLang").value.trim() || "Python",
@@ -1279,6 +1455,9 @@
         escapeHtml(tool.description) + "</textarea></label>" +
       '<label>GitHub link<input id="' + prefix + 'Repo" value="' +
         escapeHtml(tool.repoUrl) + '"></label>' +
+      '<label>YouTube video link<input id="' + prefix +
+        'Youtube" value="' + escapeHtml(tool.youtubeUrl || "") +
+        '" placeholder="https://youtu.be/... (খালি রাখলেও চলবে)"></label>' +
       '<label>PDF link<input id="' + prefix + 'Pdf" value="' +
         escapeHtml(tool.pdfPath || "") + '" placeholder="pdfs/name.pdf"></label>' +
       '<label>Tags (কমা দিয়ে)<input id="' + prefix + 'Tags" value="' +
@@ -1321,13 +1500,16 @@
           if (!repo.ok) { msg("globalMsg", repo.error); return; }
           var pdf = normalizePdfPath($("tePdf").value);
           if (!pdf.ok) { msg("globalMsg", pdf.error); return; }
+          var youtube = validateYouTubeUrl($("teYoutube").value);
+          if (!youtube.ok) { msg("globalMsg", youtube.error); return; }
           var updated = {
             name: $("teName").value.trim(),
             version: normalizeVersion($("teVersion").value),
             developer: $("teDeveloper").value.trim(),
             category: $("teCategory").value,
             description: $("teDesc").value.trim(),
-            repoUrl: repo.url, pdfPath: pdf.path,
+            repoUrl: repo.url, youtubeUrl: youtube.url,
+            pdfPath: pdf.path,
             pdfDescription: $("teDesc").value.trim(),
             tags: $("teTags").value.split(",").map(function (t) {
               return t.trim();
@@ -1344,7 +1526,10 @@
           }, "Admin panel: update tool " + updated.name,
             "Tool আপডেট করবে?",
             [updated.name + " " + updated.version,
-             "GitHub: " + updated.repoUrl],
+             "GitHub: " + updated.repoUrl,
+             updated.youtubeUrl
+               ? "YouTube: " + updated.youtubeUrl
+               : "YouTube button থাকবে না"],
             '<div class="preview-card">' +
               buildToolCard(updated) + "</div>");
         };
@@ -1380,11 +1565,13 @@
     var tg = $("memberTelegram").value.trim();
     var gh = $("memberGithub").value.trim();
     var fb = $("memberFacebook").value.trim();
+    var yt = $("memberYoutube").value.trim();
     var other = $("memberOtherLink").value.trim();
     if (tg) links.push({ url: tg, label: "@" +
       tg.replace(/\/$/, "").split("/").pop() });
     if (gh) links.push({ url: gh, label: "GitHub" });
     if (fb) links.push({ url: fb, label: "Facebook" });
+    if (yt) links.push({ url: yt, label: "YouTube" });
     if (other) {
       var parts = other.split("|");
       if (parts.length === 2) {
@@ -1392,13 +1579,28 @@
       }
     }
     if (!links.length && existing) return existing;
+    /* keep any extra existing links the form has no field for */
+    if (existing) {
+      var known = function (l) {
+        return l.url.indexOf("t.me/") >= 0 ||
+          l.url.indexOf("github.com/") >= 0 ||
+          l.url.indexOf("facebook.com/") >= 0 || isYouTubeUrl(l.url);
+      };
+      var extras = existing.filter(function (l) { return !known(l); });
+      extras.slice(1).forEach(function (l) {
+        if (!links.some(function (x) { return x.url === l.url; })) {
+          links.push(l);
+        }
+      });
+    }
     return links;
   }
   function resetMemberForm() {
     editingMember = null; memberPhotoData = null;
     $("memberFormTitle").textContent = "➕ নতুন member যোগ করো";
     ["memberName", "memberRole", "memberSkills", "memberTelegram",
-     "memberGithub", "memberFacebook", "memberOtherLink"].forEach(
+     "memberGithub", "memberFacebook", "memberYoutube",
+     "memberOtherLink"].forEach(
       function (id) { $(id).value = ""; });
     $("memberPhotoFile").value = "";
     $("memberPhotoPreview").innerHTML = "";
@@ -1433,6 +1635,16 @@
         $("memberFacebook").value = (member.links.filter(function (l) {
           return l.url.indexOf("facebook.com/") >= 0;
         })[0] || {}).url || "";
+        $("memberYoutube").value = (member.links.filter(function (l) {
+          return isYouTubeUrl(l.url);
+        })[0] || {}).url || "";
+        var otherLink = member.links.filter(function (l) {
+          return l.url.indexOf("t.me/") < 0 &&
+            l.url.indexOf("github.com/") < 0 &&
+            l.url.indexOf("facebook.com/") < 0 && !isYouTubeUrl(l.url);
+        })[0];
+        $("memberOtherLink").value = otherLink
+          ? otherLink.label + " | " + otherLink.url : "";
         $("memberPhotoPreview").innerHTML =
           '<img class="img-preview" src="../' +
           escapeHtml(member.photo) + '" alt="">' +
@@ -1480,6 +1692,8 @@
     if (!name) { msg("globalMsg", "Member-এর নাম দিতেই হবে।"); return; }
     var existing = editingMember ? parseMembers(indexCache).filter(
       function (m) { return m.name === editingMember; })[0] : null;
+    var ytCheck = validateYouTubeLink($("memberYoutube").value);
+    if (!ytCheck.ok) { msg("globalMsg", ytCheck.error); return; }
     var links = memberLinksFromForm(existing && existing.links);
     for (var i = 0; i < links.length; i++) {
       var check = validateHttpsUrl(links[i].url);
@@ -1725,6 +1939,124 @@
       data.design.accent = color;
     }, "Admin panel: update accent color", "রঙ সেভ করবে?",
       ["নতুন accent রঙ: " + color]);
+  });
+
+  /* ----- promo codes ----- */
+  var editingPromo = null; /* old code or null */
+  function promoList() {
+    return ((siteData && siteData.promoCodes) || []).map(cleanPromo);
+  }
+  function resetPromoForm() {
+    editingPromo = null;
+    $("promoFormTitle").textContent = "➕ নতুন promo code";
+    ["promoCode", "promoDiscountValue", "promoDesc", "promoExpiry",
+     "promoNote"].forEach(function (id) { $(id).value = ""; });
+    $("promoApplies").value = "both";
+    $("promoDiscountType").value = "percent";
+    $("promoActive").checked = true;
+    $("promoCancelBtn").style.display = "none";
+  }
+  function renderPromos() {
+    var box = $("promoList");
+    if (!box) return;
+    box.innerHTML = "";
+    var list = promoList();
+    if (!list.length) {
+      box.innerHTML = '<p class="hint">এখনো কোনো promo code নেই। ' +
+        "নিচে নতুন code বানাও।</p>";
+      return;
+    }
+    list.forEach(function (promo) {
+      var item = el('<div class="item"><h4>🎟️ ' +
+        escapeHtml(promo.code) + " <small>" +
+        escapeHtml(promoDiscountText(promo)) + " · " +
+        escapeHtml(PROMO_APPLIES[promo.appliesTo]) + "</small></h4><p>" +
+        (promo.active ? "✅ চালু" : "⏸️ বন্ধ") +
+        (promo.expiry ? " · মেয়াদ: " + escapeHtml(promo.expiry) : "") +
+        "</p>" + (promo.description
+          ? "<p>" + escapeHtml(promo.description) + "</p>" : "") +
+        '<div class="row">' +
+        '<button class="btn cyan small" data-act="edit">Edit</button>' +
+        '<button class="btn ghost small" data-act="toggle">' +
+        (promo.active ? "বন্ধ করো" : "চালু করো") + "</button>" +
+        '<button class="btn danger small" data-act="del">Delete</button>' +
+        "</div></div>");
+      item.querySelector('[data-act="edit"]').onclick = function () {
+        editingPromo = promo.code;
+        $("promoFormTitle").textContent = "✏️ Edit: " + promo.code;
+        $("promoCode").value = promo.code;
+        $("promoApplies").value = promo.appliesTo;
+        $("promoDiscountType").value = promo.discountType;
+        $("promoDiscountValue").value = promo.discountValue;
+        $("promoDesc").value = promo.description;
+        $("promoExpiry").value = promo.expiry;
+        $("promoNote").value = promo.note;
+        $("promoActive").checked = promo.active;
+        $("promoCancelBtn").style.display = "";
+        $("promoFormTitle").scrollIntoView({ behavior: "smooth" });
+      };
+      item.querySelector('[data-act="toggle"]').onclick = function () {
+        var flipped = Object.assign({}, promo,
+          { active: !promo.active });
+        saveSiteData(function (data) {
+          data.promoCodes = upsertPromo(data.promoCodes, flipped,
+            promo.code).list;
+        }, "Admin panel: " + (flipped.active ? "activate" : "deactivate") +
+          " promo " + promo.code,
+          flipped.active ? "Code চালু করবে?" : "Code বন্ধ করবে?",
+          [promo.code + " " + (flipped.active
+            ? "চালু হবে — ওয়েবসাইটে promo box দেখাবে"
+            : "বন্ধ হবে — visitor আর ব্যবহার করতে পারবে না")]);
+      };
+      item.querySelector('[data-act="del"]').onclick = function () {
+        askConfirm("⚠️ Promo code delete করবে?",
+          [promo.code + " মুছে যাবে"], "", function () {
+            return commitFiles(["data/site.json"], function (files) {
+              var data = JSON.parse(files["data/site.json"]);
+              data.promoCodes = deletePromo(data.promoCodes,
+                promo.code).list;
+              siteData = data;
+              return { "data/site.json":
+                JSON.stringify(data, null, 2) + "\n" };
+            }, "Admin panel: delete promo " + promo.code);
+          }, promo.code);
+      };
+      box.appendChild(item);
+    });
+  }
+  $("promoCancelBtn").addEventListener("click", resetPromoForm);
+  $("promoSaveBtn").addEventListener("click", function () {
+    var promo = {
+      code: $("promoCode").value,
+      appliesTo: $("promoApplies").value,
+      discountType: $("promoDiscountType").value,
+      discountValue: $("promoDiscountValue").value,
+      description: $("promoDesc").value,
+      expiry: $("promoExpiry").value,
+      note: $("promoNote").value,
+      active: $("promoActive").checked
+    };
+    var err = validatePromo(promo);
+    if (err) { msg("globalMsg", err); return; }
+    var oldCode = editingPromo;
+    var preview;
+    try {
+      preview = upsertPromo(promoList(), promo, oldCode);
+    } catch (e) { msg("globalMsg", e.message); return; }
+    saveSiteData(function (data) {
+      data.promoCodes = upsertPromo(data.promoCodes, promo,
+        oldCode).list;
+    }, "Admin panel: " + (oldCode ? "update" : "add") + " promo " +
+      preview.promo.code,
+      oldCode ? "Promo code আপডেট করবে?" : "নতুন promo code যোগ করবে?",
+      preview.summary.concat([
+        preview.promo.description || "(বর্ণনা নেই)",
+        preview.promo.expiry
+          ? "মেয়াদ: " + preview.promo.expiry : "মেয়াদ শেষ হবে না",
+        preview.promo.active
+          ? "চালু থাকবে — ওয়েবসাইটে promo box দেখাবে"
+          : "বন্ধ থাকবে — ওয়েবসাইটে দেখাবে না"]));
+    resetPromoForm();
   });
 
   /* ----- PDFs ----- */

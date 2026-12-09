@@ -847,6 +847,54 @@ section { padding: 7rem 0; }
 .connect-card span span { color: var(--muted); font-family: var(--mono); font-size: 0.82rem; }
 .connect-card .arrow { margin-left: auto; color: var(--muted); }
 
+/* Promo code */
+.promo-inner {
+  text-align: center;
+  padding: 3rem 2rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.promo-inner h2 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+}
+.promo-inner p { color: var(--muted); margin: 0.7rem auto 0; max-width: 34rem; }
+.promo-row {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.promo-row input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8rem 1rem;
+  min-width: min(280px, 80vw);
+  text-align: center;
+}
+.promo-row input:focus {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.18);
+}
+.promo-result { margin-top: 1.25rem; }
+.promo-result .promo-discount {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+.promo-result .promo-error { color: #ff8a8a; }
+.promo-result .btn { margin-top: 1rem; }
+
 /* Footer */
 footer {
   border-top: 1px solid var(--line);

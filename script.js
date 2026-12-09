@@ -104,6 +104,88 @@
         p.appendChild(document.createTextNode(notice.text));
       }
     }
+    /* Promo codes: section stays hidden unless at least one
+       code is active and unexpired. Codes are never listed —
+       the visitor types a code and claims on Telegram. */
+    function applyPromo(codes) {
+      var section = document.getElementById("promo");
+      if (!section || !Array.isArray(codes)) return;
+      var now = new Date();
+      var today = now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+      var applies = { course: "Course", tool: "Tool",
+        both: "Course & Tools" };
+      function discountText(p) {
+        return p.discountType === "percent"
+          ? p.discountValue + "% off"
+          : p.discountValue + " BDT off";
+      }
+      var usable = codes.filter(function (p) {
+        return p && p.code && p.active !== false &&
+          (!p.expiry || p.expiry >= today);
+      });
+      if (!usable.length) return;
+      section.style.display = "";
+      var input = document.getElementById("promoInput");
+      var result = document.getElementById("promoResult");
+      function check() {
+        var target = (input.value || "").trim().toUpperCase()
+          .replace(/\s+/g, "");
+        result.textContent = "";
+        if (!target) return;
+        var promo = codes.filter(function (p) {
+          return p && String(p.code || "").toUpperCase() === target;
+        })[0];
+        if (!promo || promo.active === false ||
+            (promo.expiry && promo.expiry < today)) {
+          var err = document.createElement("p");
+          err.className = "promo-error";
+          err.textContent = promo && promo.expiry &&
+              promo.expiry < today
+            ? "This promo code has expired."
+            : "That code is not valid. Check it and try again.";
+          result.appendChild(err);
+          return;
+        }
+        var big = document.createElement("p");
+        big.className = "promo-discount";
+        big.textContent = discountText(promo) + " — " +
+          (applies[promo.appliesTo] || "Course & Tools");
+        result.appendChild(big);
+        if (promo.description) {
+          var desc = document.createElement("p");
+          desc.textContent = promo.description;
+          result.appendChild(desc);
+        }
+        if (promo.expiry) {
+          var exp = document.createElement("p");
+          exp.textContent = "Valid until " + promo.expiry + ".";
+          result.appendChild(exp);
+        }
+        if (promo.note) {
+          var note = document.createElement("p");
+          note.textContent = promo.note;
+          result.appendChild(note);
+        }
+        var claim = document.createElement("a");
+        claim.className = "btn btn-amber";
+        claim.target = "_blank";
+        claim.rel = "noopener";
+        claim.textContent = "Claim on Telegram ↗";
+        claim.href = "https://t.me/Hunter_1B4H14?text=" +
+          encodeURIComponent("Assalamu alaikum, I want to claim " +
+            "promo code " + promo.code + " (" +
+            discountText(promo) + " on " +
+            (applies[promo.appliesTo] || "Course & Tools") + ").");
+        result.appendChild(claim);
+      }
+      document.getElementById("promoApplyBtn")
+        .addEventListener("click", check);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") check();
+      });
+    }
     try {
       fetch("data/site.json", { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -111,6 +193,7 @@
           if (!data) return;
           applyHero(data.hero);
           applyNotice(data.notice);
+          applyPromo(data.promoCodes);
           if (data.texts && typeof data.texts === "object") {
             Object.keys(data.texts).forEach(function (key) {
               setText(key, data.texts[key]);
