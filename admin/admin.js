@@ -93,6 +93,32 @@
       .test(String(url || ""));
   }
 
+  /* Optional per-tool developer contact links (e.g. another
+     developer's Telegram / Facebook on his tool card). */
+  function validateTelegramUrl(url) {
+    var s = String(url || "").trim();
+    if (!s) return { ok: true, url: "" };
+    var ok = /^https:\/\/t\.me\/(?:\+[A-Za-z0-9_-]+|joinchat\/[A-Za-z0-9_-]+|[A-Za-z0-9_]{3,}(?:\/\d+)?)\/?$/
+      .test(s);
+    if (!ok) {
+      return { ok: false, error: "Telegram link হতে হবে " +
+        "https://t.me/username অথবা https://t.me/+invite " +
+        "(খালি রাখলেও চলবে)" };
+    }
+    return { ok: true, url: s };
+  }
+  function validateFacebookUrl(url) {
+    var s = String(url || "").trim();
+    if (!s) return { ok: true, url: "" };
+    var ok = /^https:\/\/(?:www\.|m\.|web\.)?facebook\.com\/[^\s"'<>]+$/
+      .test(s);
+    if (!ok) {
+      return { ok: false, error: "Facebook link হতে হবে " +
+        "https://www.facebook.com/... (খালি রাখলেও চলবে)" };
+    }
+    return { ok: true, url: s };
+  }
+
   /* Accept pdfs/name.pdf or the full site URL; return pdfs/name.pdf
      (star-rating slug is derived from this path by script.js). */
   function normalizePdfPath(input) {
@@ -171,6 +197,16 @@
         escapeHtml(tool.youtubeUrl) +
         '" target="_blank" rel="noopener">▶ YouTube</a>'
       : "";
+    var telegram = tool.telegramUrl
+      ? '\n              <a class="project-link telegram-link" href="' +
+        escapeHtml(tool.telegramUrl) +
+        '" target="_blank" rel="noopener">✈ Telegram</a>'
+      : "";
+    var facebook = tool.facebookUrl
+      ? '\n              <a class="project-link facebook-link" href="' +
+        escapeHtml(tool.facebookUrl) +
+        '" target="_blank" rel="noopener">Facebook</a>'
+      : "";
     return [
       '          <article class="project-row" data-category="' +
         escapeHtml(tool.category) + '">',
@@ -189,7 +225,8 @@
         escapeHtml(tool.language || "Python") + "</span>",
       '              <a class="project-link" href="' +
         escapeHtml(tool.repoUrl) +
-        '" target="_blank" rel="noopener">GitHub →</a>' + youtube + pdf,
+        '" target="_blank" rel="noopener">GitHub →</a>' + youtube +
+        telegram + facebook + pdf,
       "            </div>",
       "          </article>"
     ].join("\n");
@@ -248,6 +285,14 @@
       tool.version);
     if (tool.youtubeUrl) {
       summary.push("YouTube video button যোগ হবে: " + tool.youtubeUrl);
+    }
+    if (tool.telegramUrl) {
+      summary.push("Telegram contact button যোগ হবে: " +
+        tool.telegramUrl);
+    }
+    if (tool.facebookUrl) {
+      summary.push("Facebook contact button যোগ হবে: " +
+        tool.facebookUrl);
     }
     if (tool.pdfPath) {
       if (html.indexOf(PDF_END) < 0) {
@@ -369,12 +414,21 @@
       /<a class="project-link youtube-link" href="([^"]+)"/) ||
       raw.match(/href="(https:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/[^"]+)"/) ||
       [])[1] || "");
+    var telegramUrl = decodeHtml((raw.match(
+      /<a class="project-link telegram-link" href="([^"]+)"/) ||
+      raw.match(/href="(https:\/\/t\.me\/[^"]+)"/) ||
+      [])[1] || "");
+    var facebookUrl = decodeHtml((raw.match(
+      /<a class="project-link facebook-link" href="([^"]+)"/) ||
+      raw.match(/href="(https:\/\/(?:www\.|m\.|web\.)?facebook\.com\/[^"]+)"/) ||
+      [])[1] || "");
     var icon = (raw.match(
       /<span class="project-icon"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || "";
     return { name: name, version: version, category: cat,
       description: desc, developer: dev.trim(), tags: tags,
       language: lang || "Python", repoUrl: repoUrl, pdfPath: pdfPath,
-      youtubeUrl: youtubeUrl,
+      youtubeUrl: youtubeUrl, telegramUrl: telegramUrl,
+      facebookUrl: facebookUrl,
       isNew: raw.indexOf('class="new-badge"') >= 0,
       flagship: raw.indexOf('class="flagship-badge"') >= 0,
       iconHtml: icon, raw: raw };
@@ -915,6 +969,8 @@
     validateYouTubeUrl: validateYouTubeUrl,
     validateYouTubeLink: validateYouTubeLink,
     isYouTubeUrl: isYouTubeUrl,
+    validateTelegramUrl: validateTelegramUrl,
+    validateFacebookUrl: validateFacebookUrl,
     normalizePdfPath: normalizePdfPath,
     normalizeVersion: normalizeVersion,
     parseToolCount: parseToolCount,
@@ -1265,6 +1321,10 @@
     if (!pdf.ok) { msg("globalMsg", pdf.error); return; }
     var youtube = validateYouTubeUrl($("toolYoutube").value);
     if (!youtube.ok) { msg("globalMsg", youtube.error); return; }
+    var telegram = validateTelegramUrl($("toolTelegram").value);
+    if (!telegram.ok) { msg("globalMsg", telegram.error); return; }
+    var facebook = validateFacebookUrl($("toolFacebook").value);
+    if (!facebook.ok) { msg("globalMsg", facebook.error); return; }
     var tool = {
       name: $("toolName").value.trim(),
       version: normalizeVersion($("toolVersion").value),
@@ -1273,6 +1333,8 @@
       developer: $("toolDeveloper").value.trim(),
       repoUrl: repo.url,
       youtubeUrl: youtube.url,
+      telegramUrl: telegram.url,
+      facebookUrl: facebook.url,
       pdfPath: pdf.path,
       pdfDescription: $("toolPdfDesc").value.trim(),
       language: $("toolLang").value.trim() || "Python",
@@ -1458,6 +1520,14 @@
       '<label>YouTube video link<input id="' + prefix +
         'Youtube" value="' + escapeHtml(tool.youtubeUrl || "") +
         '" placeholder="https://youtu.be/... (খালি রাখলেও চলবে)"></label>' +
+      '<label>Developer-এর Telegram link (contact)<input id="' +
+        prefix + 'Telegram" value="' +
+        escapeHtml(tool.telegramUrl || "") +
+        '" placeholder="https://t.me/username (খালি রাখলেও চলবে)"></label>' +
+      '<label>Developer-এর Facebook link (contact)<input id="' +
+        prefix + 'Facebook" value="' +
+        escapeHtml(tool.facebookUrl || "") +
+        '" placeholder="https://www.facebook.com/... (খালি রাখলেও চলবে)"></label>' +
       '<label>PDF link<input id="' + prefix + 'Pdf" value="' +
         escapeHtml(tool.pdfPath || "") + '" placeholder="pdfs/name.pdf"></label>' +
       '<label>Tags (কমা দিয়ে)<input id="' + prefix + 'Tags" value="' +
@@ -1502,6 +1572,10 @@
           if (!pdf.ok) { msg("globalMsg", pdf.error); return; }
           var youtube = validateYouTubeUrl($("teYoutube").value);
           if (!youtube.ok) { msg("globalMsg", youtube.error); return; }
+          var telegram = validateTelegramUrl($("teTelegram").value);
+          if (!telegram.ok) { msg("globalMsg", telegram.error); return; }
+          var facebook = validateFacebookUrl($("teFacebook").value);
+          if (!facebook.ok) { msg("globalMsg", facebook.error); return; }
           var updated = {
             name: $("teName").value.trim(),
             version: normalizeVersion($("teVersion").value),
@@ -1509,6 +1583,7 @@
             category: $("teCategory").value,
             description: $("teDesc").value.trim(),
             repoUrl: repo.url, youtubeUrl: youtube.url,
+            telegramUrl: telegram.url, facebookUrl: facebook.url,
             pdfPath: pdf.path,
             pdfDescription: $("teDesc").value.trim(),
             tags: $("teTags").value.split(",").map(function (t) {
@@ -1529,7 +1604,13 @@
              "GitHub: " + updated.repoUrl,
              updated.youtubeUrl
                ? "YouTube: " + updated.youtubeUrl
-               : "YouTube button থাকবে না"],
+               : "YouTube button থাকবে না",
+             updated.telegramUrl
+               ? "Telegram: " + updated.telegramUrl
+               : "Telegram button থাকবে না",
+             updated.facebookUrl
+               ? "Facebook: " + updated.facebookUrl
+               : "Facebook button থাকবে না"],
             '<div class="preview-card">' +
               buildToolCard(updated) + "</div>");
         };
