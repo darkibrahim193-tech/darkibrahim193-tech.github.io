@@ -1,0 +1,17 @@
+{
+  "hero": {
+    "availability": "Available for Bug Bounty & Security Research",
+    "lead": "I build free, open-source Python security tools that help defenders find weaknesses before attackers do. Six years in cyber security \u2014 from TLS auditing and JWT analysis to OSINT and phishing defence.",
+    "motto": "\u201cWE DEFEND, NOT DESTROY\u201d",
+    "mottoSmall": "The rule every tool on this site lives by",
+    "role": "Md Ibrahim \u2014 Cyber Security Expert \u00b7 Bug Bounty Hunter \u00b7 Open-Source Tool Developer \u00b7 Bangladesh"
+  },
+  "notice": {
+    "enabled": true,
+    "linkLabel": "darkibrahim193-tech",
+    "linkUrl": "https://github.com/darkibrahim193-tech",
+    "strong": "My previous GitHub account (@darkibrahim) was suspended",
+    "tag": "Account Update",
+    "text": " on 28 November 2026 \u2014 so I rebuilt everything from scratch. Nothing was lost: all 32 tools are now live on my new account, darkibrahim193-tech. If you followed the old account, please follow the new one."
+  }
+}

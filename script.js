@@ -38,6 +38,85 @@
      the hero entrance plays immediately on load. ---- */
   markReady();
 
+  /* ---- Editable site text (admin panel) ----
+     data/site.json holds the notice banner + hero text so
+     DARK IBRAHIM can change them from /admin/ without code.
+     The HTML already contains the same text as a fallback:
+     if the fetch fails or data is invalid, nothing changes. */
+  (function siteData() {
+    function setText(id, value) {
+      var el = document.getElementById(id);
+      if (el && typeof value === "string" && value.trim()) {
+        el.textContent = value;
+      }
+    }
+    function applyHero(hero) {
+      if (!hero || typeof hero !== "object") return;
+      setText("heroAvailability", hero.availability);
+      setText("heroMotto", hero.motto);
+      setText("heroMottoSmall", hero.mottoSmall);
+      setText("heroLead", hero.lead);
+      var role = document.getElementById("heroRole");
+      if (role && typeof hero.role === "string" && hero.role.trim()) {
+        var parts = hero.role.split(" — ");
+        role.textContent = "";
+        var strong = document.createElement("strong");
+        strong.textContent = parts[0];
+        role.appendChild(strong);
+        if (parts.length > 1) {
+          role.appendChild(document.createTextNode(
+            " — " + parts.slice(1).join(" — ")));
+        }
+      }
+    }
+    function applyNotice(notice) {
+      var banner = document.getElementById("noticeBanner");
+      if (!banner || !notice || typeof notice !== "object") return;
+      if (notice.enabled === false) {
+        banner.style.display = "none";
+        return;
+      }
+      banner.style.display = "";
+      setText("noticeTag", notice.tag);
+      var p = document.getElementById("noticeText");
+      if (!p || typeof notice.text !== "string") return;
+      p.textContent = "";
+      if (typeof notice.strong === "string" && notice.strong.trim()) {
+        var strong = document.createElement("strong");
+        strong.textContent = notice.strong;
+        p.appendChild(strong);
+      }
+      var label = (typeof notice.linkLabel === "string")
+        ? notice.linkLabel : "";
+      var url = (typeof notice.linkUrl === "string") ? notice.linkUrl : "";
+      var at = label ? notice.text.indexOf(label) : -1;
+      if (at >= 0 && /^https:\/\//.test(url)) {
+        p.appendChild(document.createTextNode(notice.text.slice(0, at)));
+        var a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = label;
+        p.appendChild(a);
+        p.appendChild(document.createTextNode(
+          notice.text.slice(at + label.length)));
+      } else {
+        p.appendChild(document.createTextNode(notice.text));
+      }
+    }
+    try {
+      fetch("data/site.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          applyHero(data.hero);
+          applyNotice(data.notice);
+        })
+        .catch(function () { /* fallback text stays */ });
+    } catch (e) { /* fallback text stays */ }
+  })();
+
+
   /* ---- Hero terminal: continuous typing loop ----
      Types a snippet, shows its output, holds, then clears and
      starts the next one — forever, while the page is open.

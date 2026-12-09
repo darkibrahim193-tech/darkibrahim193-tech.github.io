@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>DARK IBRAHIM Admin Panel</title>
+<link rel="icon" href="../logo.jpg">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <img src="../logo.jpg" alt="" width="44" height="44">
+  <div>
+    <h1>DARK IBRAHIM <span>Admin Panel</span></h1>
+    <p>কোড না ধরেই নিজের ওয়েবসাইট বদলাও</p>
+  </div>
+</header>
+
+<main>
+  <p id="globalMsg" class="msg" role="status"></p>
+
+  <!-- ===== Login ===== -->
+  <section id="loginBox" class="card">
+    <h2>🔐 Login</h2>
+    <p>এই panel শুধু তোমার জন্য। Login হয় তোমার নিজের GitHub
+    token দিয়ে। Token শুধু এই ফোনের browser-এ থাকে, GitHub ছাড়া
+    আর কোথাও যায় না।</p>
+    <div class="warn">
+      ⚠️ Token কারো সাথে share করো না — আমাকেও (Muse) দিও না।
+      Token যার কাছে, ওয়েবসাইট বদলানোর ক্ষমতা তার কাছে।
+    </div>
+    <h3>প্রথমবার token বানানো (একবারই)</h3>
+    <ol class="steps">
+      <li>নিচের বাটনে চাপ দিয়ে GitHub-এ যাও, নিজের account
+        (<b>darkibrahim193-tech</b>) দিয়ে login করো।</li>
+      <li><b>Token name</b> দাও: <code>website-admin</code></li>
+      <li><b>Expiration</b> নিজের পছন্দমতো দাও (যেমন 90 days)।</li>
+      <li><b>Repository access</b> → <b>Only select repositories</b>
+        → শুধু <code>darkibrahim193-tech.github.io</code> বেছে নাও।</li>
+      <li><b>Permissions</b> → <b>Contents</b> →
+        <b>Read and write</b> দাও। আর কিছু লাগবে না।</li>
+      <li><b>Generate token</b> চেপে token-টা copy করে নিচে বসাও।</li>
+    </ol>
+    <p><a class="btn ghost" target="_blank" rel="noopener"
+      href="https://github.com/settings/personal-access-tokens/new">
+      GitHub-এ token বানাতে যাও ↗</a></p>
+    <label>Token বসাও
+      <input id="tokenInput" type="password" autocomplete="off"
+        placeholder="github_pat_...">
+    </label>
+    <button id="loginBtn" class="btn primary" type="button">Login করো</button>
+    <p id="loginMsg" class="msg" role="status"></p>
+  </section>
+
+  <!-- ===== Panel ===== -->
+  <div id="panelBox" style="display:none">
+    <section class="card">
+      <div class="row between">
+        <h2>📊 ওয়েবসাইটের অবস্থা</h2>
+        <button id="logoutBtn" class="btn danger" type="button">Logout</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span id="statTools">…</span><small>মোট tool</small></div>
+        <div class="stat wide"><span id="statCommit">…</span><small>শেষ পরিবর্তন</small></div>
+      </div>
+      <p class="links">
+        <a target="_blank" rel="noopener"
+          href="https://darkibrahim193-tech.github.io/">ওয়েবসাইট দেখো ↗</a>
+        <a target="_blank" rel="noopener"
+          href="https://github.com/darkibrahim193-tech/darkibrahim193-tech.github.io">GitHub repo ↗</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>📢 Notice banner</h2>
+      <p class="hint">ওয়েবসাইটের উপরের ঘোষণা। বন্ধ করলে আর দেখাবে না।</p>
+      <label class="check">
+        <input id="noticeEnabled" type="checkbox"> Notice চালু রাখো
+      </label>
+      <label>Tag (ছোট লেবেল)
+        <input id="noticeTag" type="text" placeholder="Account Update">
+      </label>
+      <label>মোটা লেখা (শুরুর অংশ)
+        <input id="noticeStrong" type="text">
+      </label>
+      <label>বাকি লেখা
+        <textarea id="noticeText" rows="4"></textarea>
+      </label>
+      <label>Link-এর লেখা (লেখার ভেতরে থাকতে হবে)
+        <input id="noticeLinkLabel" type="text" placeholder="darkibrahim193-tech">
+      </label>
+      <label>Link (https://…)
+        <input id="noticeLinkUrl" type="url" placeholder="https://github.com/darkibrahim193-tech">
+      </label>
+      <button id="noticeSaveBtn" class="btn primary" type="button">Notice সেভ করো</button>
+    </section>
+
+    <section class="card">
+      <h2>✏️ Hero লেখা (নামের নিচের পরিচিতি)</h2>
+      <label>Availability লেখা
+        <input id="heroAvailability" type="text">
+      </label>
+      <label>Role (নাম — পদবি)
+        <input id="heroRole" type="text">
+      </label>
+      <label>Motto
+        <input id="heroMotto" type="text">
+      </label>
+      <label>Motto-র নিচের ছোট লেখা
+        <input id="heroMottoSmall" type="text">
+      </label>
+      <label>পরিচিতি (বড় লেখা)
+        <textarea id="heroLead" rows="4"></textarea>
+      </label>
+      <button id="heroSaveBtn" class="btn primary" type="button">Hero লেখা সেভ করো</button>
+    </section>
+
+    <section class="card">
+      <h2>🛠️ নতুন tool যোগ করো</h2>
+      <p class="hint">আগে GitHub-এ tool-এর repo থাকতে হবে। সেভ করলে
+      card যোগ হবে আর tool count নিজে নিজে বেড়ে যাবে।</p>
+      <label>Tool-এর নাম *
+        <input id="toolName" type="text" placeholder="MY-NEW-TOOL">
+      </label>
+      <label>Version *
+        <input id="toolVersion" type="text" placeholder="v1.0.0">
+      </label>
+      <label>Category *
+        <select id="toolCategory">
+          <option value="web">Web and API</option>
+          <option value="recon">Recon and OSINT</option>
+          <option value="network">Network</option>
+          <option value="utilities">Utilities</option>
+        </select>
+      </label>
+      <label>বর্ণনা (English) *
+        <textarea id="toolDesc" rows="4"
+          placeholder="What this tool does, in simple English."></textarea>
+      </label>
+      <label>GitHub repo link *
+        <input id="toolRepo" type="url"
+          placeholder="https://github.com/darkibrahim193-tech/my-new-tool">
+      </label>
+      <label>PDF guide link (থাকলে)
+        <input id="toolPdf" type="text" placeholder="pdfs/my-new-tool.pdf">
+      </label>
+      <label>PDF card-এর বর্ণনা (PDF থাকলে)
+        <textarea id="toolPdfDesc" rows="3"></textarea>
+      </label>
+      <label>Tags (কমা দিয়ে আলাদা করো)
+        <input id="toolTags" type="text" placeholder="Network, CLI, Python">
+      </label>
+      <label>Language
+        <input id="toolLang" type="text" value="Python">
+      </label>
+      <label class="check">
+        <input id="toolNew" type="checkbox" checked>
+        New badge দাও (আগের tool-এর New badge সরে যাবে)
+      </label>
+      <button id="toolPreviewBtn" class="btn primary" type="button">Preview দেখো</button>
+    </section>
+
+    <section id="confirmBox" class="card confirm" style="display:none">
+      <h2 id="confirmTitle">নিশ্চিত করো</h2>
+      <ul id="confirmSummary"></ul>
+      <div id="confirmPreview"></div>
+      <div class="row">
+        <button id="confirmYesBtn" class="btn primary" type="button">হ্যাঁ, সেভ করো</button>
+        <button id="confirmNoBtn" class="btn ghost" type="button">না, বাতিল</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>DARK IBRAHIM · শুধু নিজের জন্য · Token এই browser-এর বাইরে যায় না</footer>
+<script src="admin.js"></script>
+</body>
+</html>
