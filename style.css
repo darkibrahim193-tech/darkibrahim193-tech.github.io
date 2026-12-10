@@ -659,6 +659,7 @@ section { padding: 7rem 0; }
 .notice-banner p { color: var(--muted); }
 .notice-banner p strong { color: var(--text); }
 .notice-banner a { color: var(--amber); }
+.notice-banner-isf { margin-top: 1rem; }
 
 /* Work-in-progress strip */
 .wip-strip {
