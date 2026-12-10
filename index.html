@@ -214,8 +214,8 @@
         <dl class="stats-strip" aria-label="Key numbers">
           <div class="stat-item"><dt>Years in Cyber Security</dt><dd>6+</dd></div>
           <div class="stat-item"><dt>Open-Source Tools</dt><dd>33</dd></div>
-          <div class="stat-item"><dt>ISF Tools</dt><dd>41</dd></div>
-          <div class="stat-item"><dt>ISF Automated Tests</dt><dd>801</dd></div>
+          <div class="stat-item"><dt>ISF Tools</dt><dd>60</dd></div>
+          <div class="stat-item"><dt>ISF Automated Tests</dt><dd>1185</dd></div>
         </dl>
 
         <div class="notice-banner" id="noticeBanner" role="note">
@@ -223,10 +223,6 @@
           <p id="noticeText"><strong>My previous GitHub account (@darkibrahim) was suspended</strong> on 28 November 2026 — so I rebuilt everything from scratch. Nothing was lost: all 33 tools are now live on my new account, <a href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">darkibrahim193-tech</a>. If you followed the old account, please follow the new one.</p>
         </div>
 
-        <div class="notice-banner notice-banner-isf" role="note">
-          <span class="notice-tag">ISF Update in Progress</span>
-          <p><strong>Sorry for the inconvenience — ISF tools update work is currently in progress.</strong> I am working to bring you the updated ISF tools, and some ISF information on this website may change while the update is underway. Thank you for your patience and support — the updated tools will be announced here as soon as the work is complete.</p>
-        </div>
       </div>
     </section>
 
@@ -961,15 +957,16 @@
         <article class="panel showcase">
           <div class="showcase-text">
             <p class="flag">
-              <span class="version">v7.9.0</span>
+              <span class="version">v8.0.0</span>
               <span class="flagship-badge">Flagship · Premium</span>
             </p>
             <h3>IBRAHIM SECURITY FRAMEWORK (ISF)</h3>
-            <p>My flagship terminal toolkit — 41 security, OSINT and network tools behind one clean menu. Port scanning, DNS lookup, IP tracking, URL scanning, subdomain discovery, WHOIS, JWT decoding, hash tools, password generation and more, in a single Python project.</p>
+            <p>My flagship terminal toolkit — 60 security, OSINT and network tools behind one clean menu. Port scanning, DNS lookup, IP tracking, URL scanning, subdomain discovery, WHOIS, JWT decoding, hash tools, password generation and more, in a single Python project.</p>
             <ul class="check-list">
-              <li><strong>41 tools</strong> across 6 categories — network, OSINT, web, security, system, Android Security &amp; Malware Intelligence</li>
-              <li><strong>801 automated tests</strong> — every tool covered</li>
+              <li><strong>60 tools</strong> — network, OSINT, web, security, system, Android Security &amp; Malware Intelligence, Advanced Web Security and Advanced Information Gathering</li>
+              <li><strong>1185 automated tests</strong> — every tool covered</li>
               <li><strong>Hardened 8 December 2026</strong> — APK cryptographic signature verification (v1 JAR / v2 / v3 / v3.1), full binary AXML AndroidManifest parser, and SSRF connection pinning with safe POST and unsafe-redirect control</li>
+              <li><strong>NEW in v8.0.0 — 19 more tools (42–60)</strong> — Advanced Web Security: SQLi Analyzer, XSS Analyzer, CSRF Checker, IDOR/BOLA Checker, SSRF Detector, SSTI Detector, Path Traversal, Smuggling Config, Misconfig Scanner, API Security; Advanced Information Gathering: SpiderFoot Integration, Subdomain Discovery, DNS Enumeration, WHOIS Intelligence, IP Intelligence, Email Intelligence, SSL Certificate Discovery, OSINT Report Generator, JSON/HTML Export</li>
               <li><strong>NEW in v7.9.0 — 9 more tools</strong> — Website Vulnerability Scanner (tech detection + NVD CVE lookup; CVEs are candidates, not proof), Google Dorking Query Builder, Image EXIF Analyzer, Instagram &amp; Username OSINT, SQLi / XSS Checker (authorized targets only), Password Strength &amp; Hash Audit (offline), DNS Resolution Time, IPv4 / IPv6 Detection, Network Quality Classification</li>
               <li><strong>NEW in v7.8.0 — Android Security &amp; Malware Intelligence</strong> — 7 defensive tools: RAT Detection, APK Analysis, Network Threat Monitor, C2 IOC Intelligence, Device Audit, Forensic Log Analysis, Quarantine (static, offline analysis only)</li>
               <li><strong>CLI mode &amp; report export</strong> — run any tool from the command line, save JSON/HTML/TXT reports; tools that contact external targets ask for authorization first (y/n, or --authorize in CLI)</li>
@@ -979,32 +976,42 @@
             </ul>
             <div class="cta-row">
               <a class="btn btn-amber" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework" target="_blank" rel="noopener">View on GitHub ↗</a>
-              <a class="btn btn-ghost" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework/releases/download/v7.9.0/ISF-v7.9.0.zip">Download ZIP v7.9.0 ↓</a>
+              <a class="btn btn-ghost" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework/releases/download/v8.0.0/ISF-v8.0.0.zip">Download ZIP v8.0.0 ↓</a>
               <a class="btn btn-ghost" href="#projects">All Projects ↓</a>
             </div>
           </div>
           <div class="showcase-term" aria-hidden="true"><span class="cmd">┌─[DARK IBRAHIM@ISF]─[~]</span>
-│  [01] IP Pinger            [22] Open Redirect
-│  [02] Port Scanner         [23] Website Vuln Scan
-│  [03] DNS Lookup           [24] SQLi/XSS Checker
-│  [04] Header Analyzer      [25] MD5 Generator
-│  [05] DNS Resolution Time  [26] SHA-256 Generator
-│  [06] IPv4/IPv6 Detection  [27] Password Generator
-│  [07] Network Quality      [28] Base64 Tool
-│  [08] IP Tracker           [29] MAC Lookup
-│  [09] My IP Info           [30] Hash Identifier
-│  [10] Phone Info           [31] JWT Decoder
-│  [11] Username Search      [32] Password Audit
-│  [12] WHOIS Lookup         [33] System Info
-│  [13] Google Dorking       [34] VPN / Proxy Check
-│  [14] Image EXIF Analyzer  [35] Android RAT Detect
-│  [15] Instagram OSINT      [36] APK Analysis
-│  [16] URL Scanner          [37] Android Monitor
-│  [17] Admin Panel Finder   [38] C2 Intelligence
-│  [18] Subdomain Finder     [39] Android Audit
-│  [19] SSL Certificate Info [40] Android Forensic
-│  [20] Technology Detector  [41] Malware Quarantine
-│  [21] CORS Checker         [42] Exit Toolkit
+│  [01] IP Pinger              [32] Password Audit
+│  [02] Port Scanner           [33] System Info
+│  [03] DNS Lookup             [34] VPN / Proxy Check
+│  [04] Header Analyzer        [35] Android RAT Detect
+│  [05] DNS Resolution Time    [36] APK Analysis
+│  [06] IPv4/IPv6 Detection    [37] Android Monitor
+│  [07] Network Quality        [38] C2 Intelligence
+│  [08] IP Tracker             [39] Android Audit
+│  [09] My IP Info             [40] Android Forensic
+│  [10] Phone Info             [41] Malware Quarantine
+│  [11] Username Search        [42] SQLi Analyzer
+│  [12] WHOIS Lookup           [43] XSS Analyzer
+│  [13] Google Dorking         [44] CSRF Checker
+│  [14] Image EXIF Analyzer    [45] IDOR/BOLA Checker
+│  [15] Instagram OSINT        [46] SSRF Detector
+│  [16] URL Scanner            [47] SSTI Detector
+│  [17] Admin Panel Finder     [48] Path Traversal
+│  [18] Subdomain Finder       [49] Smuggling Config
+│  [19] SSL Certificate Info   [50] Misconfig Scanner
+│  [20] Technology Detector    [51] API Security
+│  [21] CORS Checker           [52] SpiderFoot Integration
+│  [22] Open Redirect          [53] Subdomain Discovery
+│  [23] Website Vuln Scan      [54] DNS Enumeration
+│  [24] SQLi/XSS Checker       [55] WHOIS Intelligence
+│  [25] MD5 Generator          [56] IP Intelligence
+│  [26] SHA-256 Generator      [57] Email Intelligence
+│  [27] Password Generator     [58] SSL Certificate Discovery
+│  [28] Base64 Tool            [59] OSINT Report Generator
+│  [29] MAC Lookup             [60] JSON/HTML Export
+│  [30] Hash Identifier        [61] Exit Toolkit
+│  [31] JWT Decoder
 <span class="hl">└──╼ $ python3 main.py</span></div>
         </article>
       </div>
@@ -1015,7 +1022,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="projectsHeading">All Projects</h2>
-          <p>All 33 free security tools — MIT licensed, tested and maintained. ISF is now v7.9.0 Premium Edition — 100% FREE, no paid edition. Clone them, run them, break them, improve them. Star rating beside every tool is optional.</p>
+          <p>All 33 free security tools — MIT licensed, tested and maintained. ISF is now v8.0.0 Premium Edition — 100% FREE, no paid edition. Clone them, run them, break them, improve them. Star rating beside every tool is optional.</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter projects by category">
@@ -1060,15 +1067,15 @@
           <article class="project-row" data-category="recon">
             <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span>
             <div class="project-main">
-              <h3>IBRAHIM SECURITY FRAMEWORK (ISF) <span class="version">v7.9.0</span> <span class="flagship-badge">Flagship</span></h3>
-              <p>Modular terminal toolkit with 41 security, OSINT and network tools — port scanning, DNS lookup, IP tracking, URL scanning, subdomain finder, WHOIS, JWT decoder, hash tools, password generator and more, plus 7 Android Security &amp; Malware Intelligence tools and 9 new tools in v7.9.0: vulnerability scanning, dorking, EXIF, username OSINT, SQLi/XSS checks, password audit, DNS timing, IP version detection and network quality.</p>
-              <div class="tags"><span class="tag">OSINT</span><span class="tag">Network</span><span class="tag">41 Tools</span><span class="tag">Android Security</span><span class="tag">Premium</span></div>
+              <h3>IBRAHIM SECURITY FRAMEWORK (ISF) <span class="version">v8.0.0</span> <span class="flagship-badge">Flagship</span></h3>
+              <p>Modular terminal toolkit with 60 security, OSINT and network tools — port scanning, DNS lookup, IP tracking, URL scanning, subdomain finder, WHOIS, JWT decoder, hash tools, password generator and more, plus 7 Android Security &amp; Malware Intelligence tools, 10 Advanced Web Security tools (SQLi, XSS, CSRF, IDOR/BOLA, SSRF, SSTI, path traversal, smuggling config, misconfiguration, API security) and 9 Advanced Information Gathering tools (SpiderFoot integration, subdomain discovery, DNS enumeration, WHOIS/IP/email intelligence, SSL certificate discovery, OSINT reports, JSON/HTML export).</p>
+              <div class="tags"><span class="tag">OSINT</span><span class="tag">Network</span><span class="tag">60 Tools</span><span class="tag">Android Security</span><span class="tag">Premium</span></div>
             </div>
             <div class="project-side">
               <span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span>
               <a class="project-link" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework" target="_blank" rel="noopener">GitHub →</a>
-              <a class="project-link" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework/releases/download/v7.9.0/ISF-v7.9.0.zip">Download ZIP ↓</a>
-              <a class="project-link" href="pdfs/isf-v7.9.0.pdf" download>Download PDF ↓</a>
+              <a class="project-link" href="https://github.com/darkibrahim193-tech/ibrahim-security-framework/releases/download/v8.0.0/ISF-v8.0.0.zip">Download ZIP ↓</a>
+              <a class="project-link" href="pdfs/isf-v8.0.0.pdf" download>Download PDF ↓</a>
             </div>
           </article>
 
@@ -1508,13 +1515,13 @@
           <article class="project-row">
             <span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
             <div class="project-main">
-              <h3>IBRAHIM SECURITY FRAMEWORK (ISF) <span class="version">v7.9.0</span></h3>
-              <p>Modular terminal toolkit with 41 security, OSINT and network tools — plus 7 Android Security &amp; Malware Intelligence tools. 801 automated tests, APK signature verification and AXML manifest parsing. Bengali + English.</p>
+              <h3>IBRAHIM SECURITY FRAMEWORK (ISF) <span class="version">v8.0.0</span></h3>
+              <p>Modular terminal toolkit with 60 security, OSINT and network tools — plus 7 Android Security &amp; Malware Intelligence tools, Advanced Web Security and Advanced Information Gathering. 1185 automated tests, APK signature verification and AXML manifest parsing. Bengali + English.</p>
               <div class="tags"><span class="tag">PDF Guide</span><span class="tag">Bengali + English</span></div>
             </div>
             <div class="project-side">
               <span class="lang"><span class="dot" style="background:#E8A33D"></span>PDF</span>
-              <a class="project-link" href="pdfs/isf-v7.9.0.pdf" download>Download PDF ↓</a>
+              <a class="project-link" href="pdfs/isf-v8.0.0.pdf" download>Download PDF ↓</a>
             </div>
           </article>
 
@@ -2000,7 +2007,7 @@
           <details class="panel faq-item">
             <summary>I am a beginner. Where should I start?</summary>
             <div class="faq-body">
-              <p>Start with the <a href="#featured">IBRAHIM SECURITY FRAMEWORK (ISF)</a> — 41 tools behind one clean menu — and read its free <a href="#pdf-guides">PDF guide</a>. Every tool has a free PDF guide in Bengali + English, so you can learn the setup, the menu and the safety rules in your own language before you run anything.</p>
+              <p>Start with the <a href="#featured">IBRAHIM SECURITY FRAMEWORK (ISF)</a> — 60 tools behind one clean menu — and read its free <a href="#pdf-guides">PDF guide</a>. Every tool has a free PDF guide in Bengali + English, so you can learn the setup, the menu and the safety rules in your own language before you run anything.</p>
             </div>
           </details>
           <details class="panel faq-item">

@@ -88,10 +88,10 @@
   var BANNER_TITLES = {
     "b64": "Base64 Toolkit v4.0.4",
     "jwt": "DARK-JWT-INSPECTOR v4.0.4",
-    "hash": "ISF — Hash Tools v5.0.2",
+    "hash": "ISF — Hash Tools v8.0.0",
     "phish": "Phishing Email Header Analyzer v2.0.2",
     "cookie": "Cookie Flags Analyzer v4.0.4",
-    "passgen": "ISF — Password Generator v5.0.2",
+    "passgen": "ISF — Password Generator v8.0.0",
     "port-scan": "DARK NETWORK SCANNER v4.0.4",
     "subdomain": "Subdomain Enumerator v4.0.4",
     "dns": "DARK DNS SECURITY CHECKER v4.0.4",
@@ -421,7 +421,7 @@
         break;
       case "version":
         print("DARK IBRAHIM Browser Terminal — Pyodide Python 3.12");
-        print("Tools: Base64 Toolkit v4.0.4 · DARK-JWT-INSPECTOR v4.0.4 · ISF v5.0.2 ·");
+        print("Tools: Base64 Toolkit v4.0.4 · DARK-JWT-INSPECTOR v4.0.4 · ISF v8.0.0 ·");
         print("Phishing Email Header Analyzer v2.0.2 · Cookie Flags Analyzer v4.0.4");
         break;
       case "clear":

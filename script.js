@@ -234,11 +234,11 @@
         { t: "out", s: "┌─[DARK IBRAHIM@ISF]─[~]" },
         { t: "out", s: "[01] IP Pinger   [17] Admin Panel Finder" },
         { t: "out", s: "[02] Port Scanner    [18] Subdomain Finder" },
-        { t: "hl",  s: "41 tools — pick one to run" }
+        { t: "hl",  s: "60 tools — pick one to run" }
       ],
       [
         { t: "cmd", s: "$ python3 -m pytest tests/ -v" },
-        { t: "out", s: "801 passed" },
+        { t: "out", s: "1185 passed" },
         { t: "cmd", s: "$ git clone https://github.com/darkibrahim193-tech/ssl-inspector.git" },
         { t: "out", s: "Cloning into 'ssl-inspector'..." },
         { t: "hl",  s: "33 tools — all on GitHub" }
