@@ -259,7 +259,7 @@
 
   var PROJECTS_END = "\n        </div>\n\n        <div class=\"wip-strip\">";
   var PDF_END = "\n        </div>\n      </div>\n    </section>" +
-    "\n\n    <!-- ============ CERTIFICATION ============ -->";
+    "\n\n    <!-- ============ SKILLS ============ -->";
 
   function insertTool(html, tool) {
     html = String(html);
@@ -443,7 +443,7 @@
   }
   function pdfSegment(html) {
     var start = html.indexOf('<section id="pdf-guides"');
-    var end = html.indexOf('<section id="certification"', start);
+    var end = html.indexOf('<section id="skills"', start);
     if (start < 0 || end < 0) throw new Error("PDF list পাওয়া যায়নি।");
     return { start: start, end: end, text: html.slice(start, end) };
   }

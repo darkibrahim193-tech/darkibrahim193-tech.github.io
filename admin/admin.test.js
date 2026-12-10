@@ -1,0 +1,615 @@
+"use strict";
+/* Tests for admin panel pure logic. Run: node admin/admin.test.js
+   (local only — not pushed to the website repo) */
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const L = require("./admin.js");
+
+let passed = 0;
+function t(name, fn) { fn(); passed++; console.log("ok - " + name); }
+
+const indexHtml = fs.readFileSync(
+  path.join(__dirname, "..", "index.html"), "utf8");
+const scriptJs = fs.readFileSync(
+  path.join(__dirname, "..", "script.js"), "utf8");
+const siteJson = JSON.parse(fs.readFileSync(
+  path.join(__dirname, "..", "data", "site.json"), "utf8"));
+
+t("escapeHtml blocks XSS", () => {
+  assert.strictEqual(L.escapeHtml('<script>alert("x")</script>'),
+    "&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;");
+  const card = L.buildToolCard({
+    name: '<img src=x onerror=alert(1)>', version: "v1",
+    category: "web", description: "<b>hi</b>",
+    repoUrl: "https://github.com/darkibrahim193-tech/x",
+    pdfPath: "", tags: ["<i>t</i>"], language: "Python", isNew: false
+  });
+  assert.ok(!card.includes("<img"), "no raw img tag");
+  assert.ok(!card.includes("<b>hi</b>"), "no raw b tag");
+});
+
+t("validateAccount only allows MD", () => {
+  assert.ok(L.validateAccount({ login: "darkibrahim193-tech" }).ok);
+  assert.ok(!L.validateAccount({ login: "someone-else" }).ok);
+  assert.ok(!L.validateAccount(null).ok);
+  assert.ok(!L.validateAccount({}).ok);
+});
+
+t("validateRepoUrl", () => {
+  assert.ok(L.validateRepoUrl(
+    "https://github.com/darkibrahim193-tech/my-tool").ok);
+  assert.ok(L.validateRepoUrl(
+    "https://github.com/other/my-tool").ok); // any owner allowed
+  assert.ok(!L.validateRepoUrl("http://github.com/darkibrahim193-tech/x").ok);
+  assert.ok(!L.validateRepoUrl(
+    "https://github.com/darkibrahim193-tech/x/extra").ok);
+  assert.ok(!L.validateRepoUrl("javascript:alert(1)").ok);
+});
+
+t("normalizePdfPath", () => {
+  assert.strictEqual(L.normalizePdfPath("pdfs/a-b.pdf").path, "pdfs/a-b.pdf");
+  assert.strictEqual(L.normalizePdfPath(
+    "https://darkibrahim193-tech.github.io/pdfs/a.pdf").path, "pdfs/a.pdf");
+  assert.strictEqual(L.normalizePdfPath("").path, "");
+  assert.ok(!L.normalizePdfPath("https://evil.com/x.pdf").ok);
+  assert.ok(!L.normalizePdfPath("pdfs/../index.html").ok);
+});
+
+t("parseToolCount on real index = 33", () => {
+  assert.strictEqual(L.parseToolCount(indexHtml), 33);
+});
+
+t("insertTool: card position, badge move, counts 33->34", () => {
+  const tool = {
+    name: "TEST-TOOL", version: "v1.0.0", category: "network",
+    description: "A test tool.", tags: ["Network", "CLI"],
+    repoUrl: "https://github.com/darkibrahim193-tech/test-tool",
+    pdfPath: "pdfs/test-tool.pdf", pdfDescription: "Test guide.",
+    language: "Python", isNew: true
+  };
+  const r = L.insertTool(indexHtml, tool);
+  assert.strictEqual(r.from, 33);
+  assert.strictEqual(r.to, 34);
+  assert.strictEqual(L.parseToolCount(r.html), 34);
+  // new card is last in project list, before wip strip
+  const cardAt = r.html.indexOf("TEST-TOOL");
+  const wipAt = r.html.indexOf("wip-strip");
+  const iotAt = r.html.indexOf("IoT-CAMERA-LEAK-FINDER");
+  assert.ok(iotAt < cardAt && cardAt < wipAt, "card order");
+  // exactly 2 New badges (tool + pdf), both on the new tool
+  const badges = r.html.split('class="new-badge"').length - 1;
+  assert.strictEqual(badges, 2);
+  const iotH3 = r.html.slice(iotAt, iotAt + 200);
+  assert.ok(!iotH3.includes("new-badge"), "IoT badge removed");
+  // PDF card inserted in pdf section
+  const pdfAt = r.html.indexOf("pdfs/test-tool.pdf");
+  const certAt = r.html.indexOf('id="skills"');
+  assert.ok(pdfAt > 0 && pdfAt < certAt, "pdf card before skills");
+  // counts updated everywhere, no stale 32-count phrases
+  for (const stale of ["33 open-source security tools",
+    "All 33 tools on this site", "All 33 free security tools",
+    "Showing all 33 tools", "<dd>33</dd>"]) {
+    assert.ok(!r.html.includes(stale), "stale: " + stale);
+  }
+  assert.ok(r.html.includes("34 open-source security tools"));
+  // untouched: verification meta, mentor FB, ISF 801
+  assert.ok(r.html.includes("google-site-verification"));
+  assert.ok(r.html.includes("61594039323174"));
+  assert.ok(r.html.includes("801"));
+  assert.ok(!r.html.includes("61594594448616"));
+});
+
+t("insertTool without PDF and without New badge", () => {
+  const r = L.insertTool(indexHtml, {
+    name: "PLAIN-TOOL", version: "v2", category: "utilities",
+    description: "Plain.", tags: [],
+    repoUrl: "https://github.com/darkibrahim193-tech/plain-tool",
+    pdfPath: "", language: "Python", isNew: false
+  });
+  // IoT keeps its 2 badges
+  assert.strictEqual(r.html.split('class="new-badge"').length - 1, 2);
+  assert.strictEqual(L.parseToolCount(r.html), 34);
+});
+
+t("insertTool rejects duplicate repo", () => {
+  assert.throws(() => L.insertTool(indexHtml, {
+    name: "DUP", version: "v1", category: "web", description: "x",
+    tags: [], pdfPath: "", language: "Python", isNew: false,
+    repoUrl: "https://github.com/darkibrahim193-tech/iot-camera-leak-finder"
+  }), /আগেই/);
+});
+
+t("incrementScriptCounts 33->34", () => {
+  const r = L.incrementScriptCounts(scriptJs, 33, 34);
+  assert.strictEqual(r.hits, 2);
+  assert.ok(!r.js.includes('"33 tools — all on GitHub"'));
+  assert.ok(r.js.includes('"34 tools — all on GitHub"'));
+});
+
+t("validateNotice", () => {
+  assert.strictEqual(L.validateNotice(siteJson.notice), "");
+  assert.strictEqual(L.validateNotice(
+    { enabled: false, text: "", linkUrl: "", linkLabel: "" }), "");
+  assert.ok(L.validateNotice(
+    { enabled: true, text: "", linkUrl: "", linkLabel: "" }));
+  assert.ok(L.validateNotice({ enabled: true, text: "hi",
+    linkUrl: "http://x.com", linkLabel: "hi" }));
+  assert.ok(L.validateNotice({ enabled: true, text: "hi",
+    linkUrl: "https://x.com", linkLabel: "missing" }));
+});
+
+t("site.json defaults reproduce current notice + hero", () => {
+  assert.strictEqual(siteJson.notice.enabled, true);
+  assert.strictEqual(siteJson.notice.tag, "Account Update");
+  assert.ok(siteJson.notice.text.includes("all 33 tools"));
+  assert.ok(indexHtml.includes(siteJson.hero.lead));
+  assert.ok(indexHtml.includes(siteJson.notice.strong));
+});
+
+
+t("other-owner tool add with Developer credit", () => {
+  const r = L.insertTool(indexHtml, {
+    name: "FRIEND-TOOL", version: "v1.0.0", category: "web",
+    description: "A friend's tool.", developer: "BLACK ZER0",
+    tags: ["CLI"], language: "Python", isNew: true,
+    repoUrl: "https://github.com/BLACK-ZER-0/friend-tool",
+    pdfPath: "", pdfDescription: ""
+  });
+  assert.strictEqual(L.parseToolCount(r.html), 34);
+  assert.ok(r.html.includes("Developer: BLACK ZER0."));
+  assert.ok(r.html.includes('<span class="tag">Developer: BLACK ZER0</span>'));
+  assert.ok(r.html.includes("https://github.com/BLACK-ZER-0/friend-tool"));
+  const parsed = L.parseTools(r.html).find(
+    (x) => x.name === "FRIEND-TOOL");
+  assert.strictEqual(parsed.developer, "BLACK ZER0");
+});
+
+t("parseTools real index", () => {
+  const tools = L.parseTools(indexHtml);
+  assert.strictEqual(tools.length, 33);
+  assert.strictEqual(tools[0].name, "SSL-INSPECTOR");
+  const iot = tools.find((x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  assert.ok(iot && !iot.isNew && iot.pdfPath.endsWith(".pdf"));
+  const webscan = tools.find((x) => x.name === "DARK-WEBSCAN");
+  assert.ok(webscan && webscan.isNew && webscan.pdfPath.endsWith("dark-webscan-v3.5.0.pdf"));
+  const sbom = tools.find((x) => x.name === "SBOM-TRACKER");
+  assert.strictEqual(sbom.developer, "BLACK ZER0");
+  assert.strictEqual(L.parsePdfCards(indexHtml).length, 33);
+});
+
+t("updateTool edit + developer + pdf card sync", () => {
+  const iot = L.parseTools(indexHtml).find(
+    (x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  const r = L.updateTool(indexHtml, iot.repoUrl, {
+    name: "IoT-CAMERA-LEAK-FINDER", version: "v3.3.0",
+    category: "network", description: "Updated description.",
+    developer: "DARK IBRAHIM", tags: ["IoT"], language: "Python",
+    repoUrl: "https://github.com/someone-else/iot-fork",
+    pdfPath: iot.pdfPath, pdfDescription: "Updated guide.", isNew: true
+  });
+  assert.ok(r.html.includes("v3.3.0"));
+  assert.ok(r.html.includes("Developer: DARK IBRAHIM."));
+  assert.ok(r.html.includes("someone-else/iot-fork"));
+  assert.strictEqual(L.parseToolCount(r.html), 33);
+  assert.ok(r.html.includes("google-site-verification"));
+  assert.ok(r.html.includes("61594039323174"));
+  assert.ok(r.html.includes("801"));
+});
+
+t("deleteTool counts 33->32 + pdf card removed", () => {
+  const iot = L.parseTools(indexHtml).find(
+    (x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  const r = L.deleteTool(indexHtml, iot.repoUrl);
+  assert.strictEqual(r.to, 32);
+  assert.strictEqual(L.parseTools(r.html).length, 32);
+  assert.strictEqual(L.parsePdfCards(r.html).length, 32);
+  assert.ok(!r.html.includes("33 open-source security tools"));
+  assert.ok(r.html.includes("32 open-source security tools"));
+  assert.ok(r.html.includes("google-site-verification"));
+  assert.ok(r.html.includes("61594039323174"));
+  const scr = L.incrementScriptCounts(scriptJs, 33, 32);
+  assert.ok(scr.js.includes('"32 tools — all on GitHub"'));
+  const data = L.updateNoticeCount(siteJson, 33, 32);
+  assert.ok(data.notice.text.includes("all 32 tools"));
+});
+
+t("reorderTool swaps neighbours", () => {
+  const tools = L.parseTools(indexHtml);
+  const r = L.reorderTool(indexHtml, tools[1].repoUrl, -1);
+  const after = L.parseTools(r.html);
+  assert.strictEqual(after[0].name, tools[1].name);
+  assert.strictEqual(after[1].name, tools[0].name);
+  assert.throws(() => L.reorderTool(indexHtml, tools[0].repoUrl, -1));
+});
+
+t("parseMembers real index", () => {
+  const members = L.parseMembers(indexHtml);
+  assert.deepStrictEqual(members.map((m) => m.name),
+    ["DARK IBRAHIM", "KHALID BIN WALID", "BLACK ZER0",
+     "HTTPS ORDINARYX"]);
+  assert.ok(members[0].skills.length > 50);
+  assert.ok(members[1].links.some((l) => l.url.includes("ShadowRootX9")));
+});
+
+t("member add + delete on real markup", () => {
+  const added = L.addMember(indexHtml, {
+    name: "NEW MEMBER", role: "Security Learner", photo: "new-member.jpg",
+    skills: ["Python", "OSINT"],
+    links: [{ label: "@newmember", url: "https://t.me/newmember" },
+            { label: "GitHub", url: "https://github.com/newmember" }]
+  });
+  let members = L.parseMembers(added.html);
+  assert.strictEqual(members.length, 5);
+  assert.strictEqual(members[4].name, "NEW MEMBER");
+  assert.deepStrictEqual(members[4].skills, ["Python", "OSINT"]);
+  assert.ok(added.html.includes('src="new-member.jpg"'));
+  assert.ok(added.html.includes("google-site-verification"));
+  assert.ok(added.html.includes("61594039323174"));
+  const removed = L.deleteMember(added.html, "NEW MEMBER");
+  members = L.parseMembers(removed.html);
+  assert.strictEqual(members.length, 4);
+  assert.ok(!removed.html.includes("NEW MEMBER"));
+});
+
+t("member edit keeps raw skill groups when skills unchanged", () => {
+  const khalid = L.parseMembers(indexHtml)[1];
+  const r = L.updateMember(indexHtml, "KHALID BIN WALID", {
+    name: "KHALID BIN WALID", role: "Developer",
+    photo: khalid.photo, skills: khalid.skills, links: khalid.links
+  });
+  assert.ok(r.html.includes("Developer"));
+  assert.strictEqual(L.parseMembers(r.html)[1].skills.length,
+    khalid.skills.length);
+  const re = L.reorderMember(indexHtml, "BLACK ZER0", -1);
+  assert.strictEqual(L.parseMembers(re.html)[1].name, "BLACK ZER0");
+});
+
+t("FAQ add/edit/delete/reorder", () => {
+  assert.strictEqual(L.parseFaqs(indexHtml).length, 8);
+  const added = L.addFaq(indexHtml,
+    { question: "New question?", answer: "New answer." });
+  assert.strictEqual(L.parseFaqs(added.html).length, 9);
+  const edited = L.updateFaq(added.html, 8,
+    { question: "Edited?", answer: "Edited answer." });
+  assert.strictEqual(L.parseFaqs(edited.html)[8].question, "Edited?");
+  const removed = L.deleteFaq(edited.html, 8);
+  assert.strictEqual(L.parseFaqs(removed.html).length, 8);
+  const re = L.reorderFaq(indexHtml, 1, -1);
+  assert.strictEqual(L.parseFaqs(re.html)[0].question,
+    L.parseFaqs(indexHtml)[1].question);
+  assert.ok(removed.html.includes("google-site-verification"));
+});
+
+t("about + connect cards + telegram", () => {
+  assert.strictEqual(L.parseAbout(indexHtml).length, 3);
+  const about = L.updateAbout(indexHtml, ["Hello <b>world</b>", "Second"]);
+  assert.ok(about.html.includes("Hello &lt;b&gt;world&lt;/b&gt;"));
+  const cards = L.parseConnectCards(indexHtml);
+  assert.strictEqual(cards.length, 4);
+  const added = L.addConnectCard(indexHtml,
+    { label: "LinkedIn", sub: "Md Ibrahim",
+      url: "https://www.linkedin.com/in/example" });
+  assert.strictEqual(L.parseConnectCards(added.html).length, 5);
+  const edited = L.updateConnectCard(added.html, 4,
+    { label: "Email", sub: "mail", url: "mailto:a@b.com" });
+  assert.strictEqual(L.parseConnectCards(edited.html)[4].label, "Email");
+  const removed = L.deleteConnectCard(edited.html, 4);
+  assert.strictEqual(L.parseConnectCards(removed.html).length, 4);
+  assert.ok(removed.html.includes("61594039323174"));
+  const tg = L.replaceMainTelegram(indexHtml, "https://t.me/NewHandle");
+  assert.ok(tg.hits >= 4);
+  assert.ok(tg.html.includes("https://t.me/DrakHex"));
+});
+
+t("file validation + accent + safe names", () => {
+  assert.strictEqual(L.validateImageFile("a.jpg", 1000, "image/jpeg"), "");
+  assert.ok(L.validateImageFile("a.gif", 1000, "image/gif"));
+  assert.ok(L.validateImageFile("a.jpg", 3 * 1024 * 1024, "image/jpeg"));
+  assert.strictEqual(L.validatePdfFile("a.pdf", 1000), "");
+  assert.ok(L.validatePdfFile("a.exe", 1000));
+  assert.strictEqual(L.safeFileName("My Guide!.PDF"), "my-guide.pdf");
+  assert.strictEqual(L.validateAccent("#38bdf8"), "");
+  assert.ok(L.validateAccent("red;evil"));
+  assert.ok(!L.validateHttpsUrl("javascript:alert(1)").ok);
+  assert.ok(L.validateHttpsUrl("mailto:a@b.com", true).ok);
+});
+
+t("site.json texts/design defaults", () => {
+  assert.strictEqual(siteJson.design.accent, "#e8a33d");
+  assert.strictEqual(siteJson.texts.projectsHeading, "All Projects");
+  assert.ok(indexHtml.includes('id="projectsHeading"'));
+  assert.ok(indexHtml.includes('id="footerMotto"'));
+});
+
+t("validateYouTubeUrl video forms only", () => {
+  assert.strictEqual(L.validateYouTubeUrl("").url, "");
+  assert.ok(L.validateYouTubeUrl(
+    "https://www.youtube.com/watch?v=abcDEF123_-").ok);
+  assert.ok(L.validateYouTubeUrl(
+    "https://www.youtube.com/watch?v=abcDEF123_-&t=42s").ok);
+  assert.ok(L.validateYouTubeUrl("https://youtu.be/abcDEF123_-").ok);
+  assert.ok(L.validateYouTubeUrl(
+    "https://www.youtube.com/shorts/abcDEF123_-").ok);
+  assert.ok(!L.validateYouTubeUrl(
+    "https://www.youtube.com/@VenomSoftwarePro").ok);
+  assert.ok(!L.validateYouTubeUrl("http://youtu.be/abcDEF123_-").ok);
+  assert.ok(!L.validateYouTubeUrl("https://evil.com/watch?v=abcDEF123").ok);
+  assert.ok(!L.validateYouTubeUrl("javascript:alert(1)").ok);
+  assert.ok(L.validateYouTubeUrl("https://example.com").error
+    .includes("YouTube"));
+  // channel links are fine for member/connect fields
+  assert.ok(L.validateYouTubeLink(
+    "https://www.youtube.com/@VenomSoftwarePro").ok);
+  assert.ok(!L.validateYouTubeLink("https://example.com/@x").ok);
+});
+
+t("tool add with YouTube video + other owner + credit", () => {
+  const r = L.insertTool(indexHtml, {
+    name: "RONI-TOOL", version: "v1.0.0", category: "utilities",
+    description: "A tool by Roni.", developer: "RONE HASEN",
+    tags: ["CLI"], language: "Python", isNew: true,
+    repoUrl: "https://github.com/some-owner/roni-tool",
+    youtubeUrl: "https://youtu.be/abcDEF123_-",
+    pdfPath: "", pdfDescription: ""
+  });
+  assert.strictEqual(L.parseToolCount(r.html), 34);
+  assert.ok(r.html.includes(
+    '<a class="project-link youtube-link" ' +
+    'href="https://youtu.be/abcDEF123_-"'));
+  assert.ok(r.html.includes("▶ YouTube</a>"));
+  assert.ok(r.summary.some((s) => s.includes("YouTube")));
+  const parsed = L.parseTools(r.html).find((x) => x.name === "RONI-TOOL");
+  assert.strictEqual(parsed.youtubeUrl, "https://youtu.be/abcDEF123_-");
+  assert.strictEqual(parsed.developer, "RONE HASEN");
+  assert.ok(r.html.includes("google-site-verification"));
+  assert.ok(r.html.includes("61594039323174"));
+  assert.ok(r.html.includes("801"));
+  assert.ok(!r.html.includes("61594594448616"));
+});
+
+t("tool edit YouTube round-trip add/change/remove", () => {
+  const iot = L.parseTools(indexHtml).find(
+    (x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  assert.strictEqual(iot.youtubeUrl, "");
+  const base = {
+    name: iot.name, version: iot.version, category: iot.category,
+    description: iot.description, developer: iot.developer,
+    tags: iot.tags, language: iot.language, repoUrl: iot.repoUrl,
+    pdfPath: iot.pdfPath, pdfDescription: "Guide.", isNew: iot.isNew
+  };
+  const added = L.updateTool(indexHtml, iot.repoUrl, Object.assign({},
+    base, { youtubeUrl:
+      "https://www.youtube.com/watch?v=abcDEF123_-&t=5s" }));
+  let parsed = L.parseTools(added.html).find(
+    (x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  assert.strictEqual(parsed.youtubeUrl,
+    "https://www.youtube.com/watch?v=abcDEF123_-&t=5s");
+  assert.strictEqual(L.parseToolCount(added.html), 33);
+  const removed = L.updateTool(added.html, iot.repoUrl, Object.assign({},
+    base, { youtubeUrl: "" }));
+  parsed = L.parseTools(removed.html).find(
+    (x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  assert.strictEqual(parsed.youtubeUrl, "");
+  assert.ok(!removed.html.includes("youtube-link"));
+  assert.ok(removed.html.includes("google-site-verification"));
+  assert.ok(removed.html.includes("61594039323174"));
+});
+
+t("no-YouTube card unchanged (no button)", () => {
+  const card = L.buildToolCard({
+    name: "PLAIN", version: "v1", category: "web",
+    description: "Plain.", repoUrl: "https://github.com/o/plain",
+    pdfPath: "", tags: [], language: "Python", isNew: false
+  });
+  assert.ok(!card.includes("youtube"));
+  assert.ok(!indexHtml.includes("youtube-link"));
+});
+
+t("member YouTube link + connect YouTube card icon", () => {
+  const added = L.addMember(indexHtml, {
+    name: "RONE HASEN", role: "Software Developer", photo: "logo.jpg",
+    skills: ["Software Development"],
+    links: [{ label: "YouTube",
+      url: "https://www.youtube.com/@VenomSoftwarePro" }]
+  });
+  const member = L.parseMembers(added.html).find(
+    (m) => m.name === "RONE HASEN");
+  assert.deepStrictEqual(member.links, [{ label: "YouTube",
+    url: "https://www.youtube.com/@VenomSoftwarePro" }]);
+  assert.ok(added.html.includes("61594039323174"));
+  const cards = L.addConnectCard(indexHtml, {
+    label: "YouTube", sub: "@VenomSoftwarePro",
+    url: "https://www.youtube.com/@VenomSoftwarePro" });
+  const parsed = L.parseConnectCards(cards.html);
+  assert.strictEqual(parsed.length, 5);
+  assert.strictEqual(parsed[4].label, "YouTube");
+  assert.ok(parsed[4].raw.includes("9.75 15.02"), "play icon");
+  const plain = L.buildConnectCard({ label: "Site", sub: "x",
+    url: "https://example.com" });
+  assert.ok(!plain.includes("9.75 15.02"));
+});
+
+t("promo codes: validate/upsert/duplicate/delete", () => {
+  const promo = { code: " dark20 ", appliesTo: "both",
+    discountType: "percent", discountValue: 20,
+    description: "Community offer.", expiry: "2027-01-31",
+    note: "", active: true };
+  assert.strictEqual(L.validatePromo(promo), "");
+  assert.ok(L.validatePromo(Object.assign({}, promo, { code: "x" })));
+  assert.ok(L.validatePromo(Object.assign({}, promo,
+    { discountValue: 150 })));
+  assert.ok(L.validatePromo(Object.assign({}, promo,
+    { discountValue: 0 })));
+  assert.ok(L.validatePromo(Object.assign({}, promo,
+    { appliesTo: "everything" })));
+  const added = L.upsertPromo([], promo, null);
+  assert.strictEqual(added.promo.code, "DARK20");
+  assert.strictEqual(added.list.length, 1);
+  assert.throws(() => L.upsertPromo(added.list,
+    Object.assign({}, promo, { code: "DARK20" }), null), /আগেই আছে/);
+  const edited = L.upsertPromo(added.list,
+    Object.assign({}, promo, { code: "DARK25", discountValue: 25 }),
+    "DARK20");
+  assert.strictEqual(edited.list.length, 1);
+  assert.strictEqual(edited.list[0].code, "DARK25");
+  const bdt = L.upsertPromo(edited.list, { code: "TOOL500",
+    appliesTo: "tool", discountType: "bdt", discountValue: 500,
+    description: "", expiry: "", note: "", active: false }, null);
+  assert.strictEqual(L.promoDiscountText(bdt.promo), "500 BDT off");
+  const removed = L.deletePromo(bdt.list, "dark25");
+  assert.deepStrictEqual(removed.list.map((p) => p.code), ["TOOL500"]);
+  assert.throws(() => L.deletePromo(removed.list, "NOPE99"));
+});
+
+t("promo check: active/expired/inactive/wrong/case", () => {
+  const list = [
+    { code: "DARK20", appliesTo: "both", discountType: "percent",
+      discountValue: 20, description: "Offer.", expiry: "2027-01-31",
+      note: "", active: true },
+    { code: "OLD10", appliesTo: "course", discountType: "percent",
+      discountValue: 10, description: "", expiry: "2026-01-01",
+      note: "", active: true },
+    { code: "OFF15", appliesTo: "tool", discountType: "percent",
+      discountValue: 15, description: "", expiry: "",
+      note: "", active: false }
+  ];
+  const ok = L.checkPromo(list, " dark20 ", "2026-12-09");
+  assert.ok(ok.ok);
+  assert.strictEqual(ok.discount, "20% off");
+  assert.strictEqual(ok.applies, "Course & Tools");
+  assert.ok(ok.claimUrl.startsWith("https://t.me/Hunter_1B4H14?text="));
+  assert.ok(decodeURIComponent(ok.claimUrl).includes("DARK20"));
+  assert.strictEqual(L.checkPromo(list, "OLD10", "2026-12-09").reason,
+    "expired");
+  assert.ok(L.checkPromo(list, "OLD10", "2026-01-01").ok,
+    "expiry day included");
+  assert.strictEqual(L.checkPromo(list, "OFF15", "2026-12-09").reason,
+    "inactive");
+  assert.strictEqual(L.checkPromo(list, "WRONG1", "2026-12-09").reason,
+    "wrong");
+  assert.deepStrictEqual(
+    L.activePromos(list, "2026-12-09").map((p) => p.code), ["DARK20"]);
+});
+
+t("promo launch state: empty default, section hidden", () => {
+  assert.deepStrictEqual(siteJson.promoCodes, []);
+  assert.ok(indexHtml.includes('id="promo"'));
+  assert.ok(indexHtml.includes('id="promo" aria-label="Promo code" ' +
+    'style="display:none"'));
+  assert.ok(!indexHtml.includes("DARK20"), "no public code listing");
+  assert.ok(scriptJs.includes("applyPromo(data.promoCodes)"));
+  assert.ok(indexHtml.includes("google-site-verification"));
+  assert.ok(indexHtml.includes("61594039323174"));
+  assert.ok(indexHtml.includes("801"));
+  assert.strictEqual(L.parseToolCount(indexHtml), 33);
+});
+
+t("validateTelegramUrl / validateFacebookUrl forms", () => {
+  assert.strictEqual(L.validateTelegramUrl("").url, "");
+  assert.ok(L.validateTelegramUrl("https://t.me/RoneHasen").ok);
+  assert.ok(L.validateTelegramUrl("https://t.me/+AbCdEf123_-").ok);
+  assert.ok(L.validateTelegramUrl(
+    "https://t.me/joinchat/AbCdEf123").ok);
+  assert.ok(L.validateTelegramUrl("https://t.me/DarkSovereign1/42").ok);
+  assert.ok(!L.validateTelegramUrl("http://t.me/RoneHasen").ok);
+  assert.ok(!L.validateTelegramUrl("https://evil.com/RoneHasen").ok);
+  assert.ok(!L.validateTelegramUrl("https://t.me/").ok);
+  assert.ok(!L.validateTelegramUrl("javascript:alert(1)").ok);
+  assert.ok(L.validateTelegramUrl("https://example.com").error
+    .includes("Telegram"));
+  assert.strictEqual(L.validateFacebookUrl("").url, "");
+  assert.ok(L.validateFacebookUrl(
+    "https://www.facebook.com/rone.hasen").ok);
+  assert.ok(L.validateFacebookUrl(
+    "https://www.facebook.com/profile.php?id=123456789").ok);
+  assert.ok(L.validateFacebookUrl("https://m.facebook.com/rone").ok);
+  assert.ok(!L.validateFacebookUrl("http://www.facebook.com/rone").ok);
+  assert.ok(!L.validateFacebookUrl("https://evil.com/rone").ok);
+  assert.ok(!L.validateFacebookUrl("https://www.facebook.com/").ok);
+  assert.ok(L.validateFacebookUrl("https://example.com").error
+    .includes("Facebook"));
+});
+
+t("tool add with Telegram + Facebook contact buttons", () => {
+  const r = L.insertTool(indexHtml, {
+    name: "RONI-TOOL-2", version: "v2.0.0", category: "utilities",
+    description: "A tool by Roni.", developer: "RONE HASEN",
+    tags: ["CLI"], language: "Python", isNew: true,
+    repoUrl: "https://github.com/some-owner/roni-tool-2",
+    youtubeUrl: "https://youtu.be/abcDEF123_-",
+    telegramUrl: "https://t.me/RoneHasen",
+    facebookUrl: "https://www.facebook.com/profile.php?id=123456789",
+    pdfPath: "", pdfDescription: ""
+  });
+  assert.strictEqual(L.parseToolCount(r.html), 34);
+  assert.ok(r.html.includes(
+    '<a class="project-link telegram-link" ' +
+    'href="https://t.me/RoneHasen"'));
+  assert.ok(r.html.includes("✈ Telegram</a>"));
+  assert.ok(r.html.includes(
+    '<a class="project-link facebook-link" ' +
+    'href="https://www.facebook.com/profile.php?id=123456789"'));
+  assert.ok(r.html.includes(">Facebook</a>"));
+  assert.ok(r.summary.some((s) => s.includes("Telegram")));
+  assert.ok(r.summary.some((s) => s.includes("Facebook")));
+  const parsed = L.parseTools(r.html).find(
+    (x) => x.name === "RONI-TOOL-2");
+  assert.strictEqual(parsed.telegramUrl, "https://t.me/RoneHasen");
+  assert.strictEqual(parsed.facebookUrl,
+    "https://www.facebook.com/profile.php?id=123456789");
+  assert.strictEqual(parsed.developer, "RONE HASEN");
+  assert.ok(r.html.includes("google-site-verification"));
+  assert.ok(r.html.includes("61594039323174"));
+  assert.ok(r.html.includes("801"));
+  assert.ok(!r.html.includes("61594594448616"));
+});
+
+t("tool edit Telegram/Facebook round-trip add/change/remove", () => {
+  const iot = L.parseTools(indexHtml).find(
+    (x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  assert.strictEqual(iot.telegramUrl, "");
+  assert.strictEqual(iot.facebookUrl, "");
+  const base = {
+    name: iot.name, version: iot.version, category: iot.category,
+    description: iot.description, developer: iot.developer,
+    tags: iot.tags, language: iot.language, repoUrl: iot.repoUrl,
+    youtubeUrl: iot.youtubeUrl,
+    pdfPath: iot.pdfPath, pdfDescription: "Guide.", isNew: iot.isNew
+  };
+  const added = L.updateTool(indexHtml, iot.repoUrl, Object.assign({},
+    base, { telegramUrl: "https://t.me/+AbCdEf123",
+      facebookUrl: "https://www.facebook.com/rone.hasen" }));
+  let parsed = L.parseTools(added.html).find(
+    (x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  assert.strictEqual(parsed.telegramUrl, "https://t.me/+AbCdEf123");
+  assert.strictEqual(parsed.facebookUrl,
+    "https://www.facebook.com/rone.hasen");
+  assert.strictEqual(L.parseToolCount(added.html), 33);
+  const removed = L.updateTool(added.html, iot.repoUrl, Object.assign({},
+    base, { telegramUrl: "", facebookUrl: "" }));
+  parsed = L.parseTools(removed.html).find(
+    (x) => x.name === "IoT-CAMERA-LEAK-FINDER");
+  assert.strictEqual(parsed.telegramUrl, "");
+  assert.strictEqual(parsed.facebookUrl, "");
+  assert.ok(!removed.html.includes("telegram-link"));
+  assert.ok(!removed.html.includes("facebook-link"));
+  assert.ok(removed.html.includes("google-site-verification"));
+  assert.ok(removed.html.includes("61594039323174"));
+  assert.ok(removed.html.includes("801"));
+});
+
+t("no-contact-link card unchanged (no buttons)", () => {
+  const card = L.buildToolCard({
+    name: "PLAIN2", version: "v1", category: "web",
+    description: "Plain.", repoUrl: "https://github.com/o/plain2",
+    pdfPath: "", tags: [], language: "Python", isNew: false
+  });
+  assert.ok(!card.includes("telegram-link"));
+  assert.ok(!card.includes("facebook-link"));
+  assert.ok(!indexHtml.includes("telegram-link"));
+  assert.ok(!indexHtml.includes("facebook-link"));
+  assert.strictEqual(L.parseToolCount(indexHtml), 33);
+});
+
+console.log("\n" + passed + " tests passed");
