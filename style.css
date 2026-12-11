@@ -1007,6 +1007,13 @@ footer {
 .star-btn:hover:not(:disabled), .star-btn.is-filled { color: var(--amber); }
 .star-btn:hover:not(:disabled) { transform: scale(1.18); }
 .star-btn:disabled { cursor: default; }
+.star-count {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--amber);
+  white-space: nowrap;
+}
 .star-label {
   font-family: var(--mono);
   font-size: 0.76rem;

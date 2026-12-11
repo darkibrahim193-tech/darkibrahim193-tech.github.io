@@ -434,9 +434,13 @@
      the free Abacus counter API (no account, no cookies).
      Views: one count per browser session, split by the
      Asia/Dhaka date so "Today" resets at Bangladesh midnight.
-     Ratings: one 1-5 star vote per tool/PDF per device
-     (localStorage), stored as one counter per star value.
-     A tool and its PDF share the same rating pool.
+     Ratings: one 1-5 star vote per tool and per PDF per
+     device (localStorage), stored as one counter per star
+     value. A tool and its PDF have SEPARATE rating pools:
+     the tool keeps the original <slug> pool (historical
+     votes stay with the tool) and the PDF uses <slug>-pdf.
+     Each card shows its own average + rating count beside
+     its stars; every vote also feeds the footer total.
      Downloads are never blocked: the rating popup only
      appears after a PDF download has already started,
      and only once per session if dismissed.
@@ -714,6 +718,71 @@
       });
     }
 
+    /* Per-card average + count, shown beside the stars.
+       Loaded lazily when a card nears the viewport and
+       cached per pool for 6h (like the footer), so opening
+       the page never bursts ~680 counter reads for all
+       34 tool + 34 PDF pools against the per-IP rate limit.
+       In-flight loads are deduped per slug (card + popup). */
+    var poolStats = {};
+    function poolState(slug) {
+      if (!poolStats[slug]) {
+        poolStats[slug] = { count: null, sum: 0, loading: null };
+        try {
+          var cached = JSON.parse(
+            storageGet("localStorage", "di-rating-stats-" + slug));
+          if (cached && Date.now() - cached.ts < 6 * 60 * 60 * 1000) {
+            poolStats[slug].count = cached.count;
+            poolStats[slug].sum = cached.sum;
+            poolStats[slug].fresh = true;
+          }
+        } catch (e) { /* no usable cache */ }
+      }
+      return poolStats[slug];
+    }
+    function renderPoolCount(slug) {
+      var st = poolState(slug);
+      var text;
+      if (st.count === null) text = "\u2605 \u2014";
+      else if (!st.count) text = "No ratings yet";
+      else text = "\u2605 " + (st.sum / st.count).toFixed(1) +
+        " \u00b7 " + fmt(st.count) +
+        (st.count === 1 ? " rating" : " ratings");
+      (widgetsBySlug[slug] || []).forEach(function (w) {
+        if (w.countEl) w.countEl.textContent = text;
+      });
+    }
+    function savePoolCache(slug) {
+      var st = poolState(slug);
+      if (st.count === null) return;
+      storageSet("localStorage", "di-rating-stats-" + slug,
+        JSON.stringify({ count: st.count, sum: st.sum, ts: Date.now() }));
+    }
+    function loadPool(slug) {
+      var st = poolState(slug);
+      renderPoolCount(slug);
+      if (st.fresh || st.loading || !isLive) return st.loading;
+      st.loading = fetchAverage(slug).then(function (r) {
+        st.count = r.count; st.sum = r.sum; st.fresh = true;
+        st.loading = null;
+        savePoolCache(slug);
+        renderPoolCount(slug);
+      }).catch(function () {
+        st.loading = null; /* keep placeholder, stars still work */
+      });
+      return st.loading;
+    }
+    var poolObserver = ("IntersectionObserver" in window)
+      ? new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              poolObserver.unobserve(en.target);
+              loadPool(en.target.getAttribute("data-rating-slug"));
+            }
+          });
+        }, { rootMargin: "300px" })
+      : null;
+
     /* One tap saves the rating; tapping a different star
        afterwards changes it (old value is cancelled, new
        value added), so all five stars always keep working.
@@ -721,6 +790,7 @@
        moves the vote, it never adds a second one. */
     function rate(slug, value) {
       var old = storedRating(slug);
+      var wasLoaded = poolState(slug).count !== null;
       if (old === value) {
         setSlugLabel(slug, "Your rating " + value +
           "★ is already saved — tap another star to change");
@@ -747,6 +817,13 @@
         });
         setSlugLabel(slug, "Thanks! You rated " + value +
           "★ — tap another star to change");
+        if (wasLoaded) {
+          var st = poolState(slug);
+          if (!old) st.count += 1;
+          st.sum += value - (old || 0);
+          savePoolCache(slug);
+          renderPoolCount(slug);
+        }
         updateFooterLocal(old, value);
         if (currentPopupSlug === slug) {
           currentPopupSlug = null;
@@ -779,10 +856,14 @@
       stars.setAttribute("role", "group");
       stars.setAttribute("aria-label", "Rate " + title);
 
+      var countEl = document.createElement("span");
+      countEl.className = "star-count";
+
       var label = document.createElement("span");
       label.className = "star-label";
 
-      var widget = { wrap: wrap, label: label, buttons: [] };
+      var widget = { wrap: wrap, label: label, countEl: countEl,
+        buttons: [] };
       var mine = storedRating(slug);
 
       [1, 2, 3, 4, 5].forEach(function (value) {
@@ -804,13 +885,18 @@
       });
 
       label.textContent = mine
-        ? "Your rating: " + mine + "★ — tap another star to change"
-        : (kind === "pdf" ? "Rate this PDF (optional)" : "Rate this tool (optional)");
+        ? "Your rating: " + mine + "★"
+        : (kind === "tool" ? "Rate this tool" : "Rate this PDF");
       paintWidget(widget, mine);
 
       wrap.appendChild(stars);
+      wrap.appendChild(countEl);
       wrap.appendChild(label);
       (widgetsBySlug[slug] = widgetsBySlug[slug] || []).push(widget);
+      renderPoolCount(slug);
+      if (kind === "popup") loadPool(slug);
+      else if (poolObserver) poolObserver.observe(wrap);
+      else setTimeout(function () { loadPool(slug); }, 2000);
       return wrap;
     }
 
@@ -837,7 +923,10 @@
             var info = rowSlugAndTitle(row);
             var main = row.querySelector(".project-main");
             if (!info || !main) return;
-            main.appendChild(createWidget(info.slug, info.title, pair[1]));
+            /* Separate pools: tool = <slug> (historical votes),
+               PDF = <slug>-pdf (fresh pool). */
+            var poolSlug = pair[1] === "pdf" ? info.slug + "-pdf" : info.slug;
+            main.appendChild(createWidget(poolSlug, info.title, pair[1]));
           });
       });
 
@@ -876,7 +965,7 @@
       popup.querySelector(".rating-popup-title").textContent = title;
       var holder = popup.querySelector(".rating-popup-stars");
       holder.innerHTML = "";
-      holder.appendChild(createWidget(slug, title, "pdf"));
+      holder.appendChild(createWidget(slug, title, "popup"));
       popup.classList.add("is-open");
       popupTimer = setTimeout(closePopup, 15000);
     }
@@ -894,8 +983,11 @@
       if (!row) return;
       var info = rowSlugAndTitle(row);
       if (!info) return;
-      /* Download proceeds untouched; popup follows shortly. */
-      setTimeout(function () { showPopup(info.slug, info.title); }, 700);
+      /* Download proceeds untouched; popup follows shortly.
+         The popup rates the PDF pool, not the tool pool. */
+      setTimeout(function () {
+        showPopup(info.slug + "-pdf", info.title);
+      }, 700);
     });
   })();
 })();

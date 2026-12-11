@@ -614,4 +614,15 @@ t("no-contact-link card unchanged (no buttons)", () => {
   assert.strictEqual(L.parseToolCount(indexHtml), 34);
 });
 
+t("tool and PDF ratings are separate pools with visible counts", () => {
+  assert.ok(scriptJs.includes('info.slug + "-pdf"'));
+  assert.ok(scriptJs.includes('showPopup(info.slug + "-pdf"'));
+  assert.ok(!scriptJs.includes("share the same rating pool"));
+  assert.ok(scriptJs.includes("star-count"));
+  assert.ok(scriptJs.includes("No ratings yet"));
+  assert.ok(scriptJs.includes('"rating-global-" + value'));
+  assert.ok(indexHtml.includes("script.js?v=20261211-1"));
+  assert.ok(indexHtml.includes("style.css?v=20261211-1"));
+});
+
 console.log("\n" + passed + " tests passed");
