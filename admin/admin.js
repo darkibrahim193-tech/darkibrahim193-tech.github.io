@@ -14,13 +14,15 @@
     web: "Web and API",
     recon: "Recon and OSINT",
     network: "Network",
-    utilities: "Utilities"
+    utilities: "Utilities",
+    other: "Other Tools"
   };
   var ICONS = {
     web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
     recon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
     network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>',
     utilities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>',
+    other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>'
   };
 
@@ -182,6 +184,11 @@
 
   function buildToolCard(tool) {
     tool = withDeveloper(tool);
+    var cat = normalizeCategory(tool);
+    tool.category = cat.category;
+    tool.categoryLabel = cat.categoryLabel;
+    var catLabelAttr = CATEGORIES[cat.category] === cat.categoryLabel
+      ? "" : ' data-category-label="' + escapeHtml(cat.categoryLabel) + '"';
     var badge = (tool.flagship
         ? ' <span class="flagship-badge">Flagship</span>' : "") +
       (tool.isNew ? ' <span class="new-badge">New</span>' : "");
@@ -209,9 +216,9 @@
       : "";
     return [
       '          <article class="project-row" data-category="' +
-        escapeHtml(tool.category) + '">',
+        escapeHtml(tool.category) + '"' + catLabelAttr + ">",
       '            <span class="project-icon" aria-hidden="true">' +
-        (tool.iconHtml || ICONS[tool.category] || ICONS.utilities) + "</span>",
+        (tool.iconHtml || ICONS[tool.category] || ICONS.other) + "</span>",
       '            <div class="project-main">',
       "              <h3>" + escapeHtml(tool.name) +
         ' <span class="version">' + escapeHtml(tool.version) + "</span>" +
@@ -283,6 +290,7 @@
       "\n" + buildToolCard(tool) + "\n" + PROJECTS_END);
     summary.push("নতুন tool card যোগ হবে: " + tool.name + " " +
       tool.version);
+    summary.push("Category: " + normalizeCategory(tool).categoryLabel);
     if (tool.youtubeUrl) {
       summary.push("YouTube video button যোগ হবে: " + tool.youtubeUrl);
     }
@@ -319,6 +327,93 @@
     }
     if (n.linkLabel && n.text.indexOf(n.linkLabel) < 0) {
       return "Link-এর লেখাটা notice-এর লেখার ভেতরে থাকতে হবে।";
+    }
+    return "";
+  }
+
+  /* Category: a standard one (incl. "Other Tools"), or MD's own
+     custom category name typed in the panel. A custom name gets
+     its own slug + label so the website filter can show it. */
+  function normalizeCategory(tool) {
+    tool = tool || {};
+    var custom = String(tool.customCategory || "").trim();
+    if (custom) {
+      var standard = Object.keys(CATEGORIES).filter(function (c) {
+        return CATEGORIES[c].toLowerCase() === custom.toLowerCase();
+      })[0];
+      if (standard) {
+        return { category: standard, categoryLabel: CATEGORIES[standard] };
+      }
+      var slug = slugify(custom);
+      if (CATEGORIES[slug] || slug === "all") slug = "cat-" + slug;
+      return { category: slug, categoryLabel: custom };
+    }
+    var cat = String(tool.category || "").trim();
+    if (CATEGORIES[cat]) {
+      return { category: cat, categoryLabel: CATEGORIES[cat] };
+    }
+    var label = String(tool.categoryLabel || "").trim();
+    if (cat && label) return { category: cat, categoryLabel: label };
+    return { category: "utilities", categoryLabel: CATEGORIES.utilities };
+  }
+
+  /* Telegram username for a contact button. Accepts the plain
+     username, @username, t.me/username or the full link. */
+  function normalizeTelegramUsername(input) {
+    var s = String(input || "").trim();
+    if (!s) return { ok: true, username: "", url: "" };
+    s = s.replace(/^https?:\/\//i, "").replace(/^(?:www\.)?t\.me\//i, "")
+      .replace(/^@/, "").replace(/\/$/, "");
+    if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(s)) {
+      return { ok: false, error: "Telegram username ঠিক নেই। " +
+        "শুধু username দাও, যেমন @Hunter_1B4H14 " +
+        "(খালি রাখলেও চলবে)" };
+    }
+    return { ok: true, username: s, url: "https://t.me/" + s };
+  }
+
+  /* Notice-এর নিচের card: tool-এর ছবি + নাম + Telegram contact
+     button (e.g. ISF paid version). Name comes from the chosen
+     tool, "Other Tools" + his own typed name, or a typed name
+     overriding the choice. */
+  function cleanNoticeCard(card) {
+    card = card || {};
+    var toolChoice = String(card.toolChoice || "").trim();
+    var customName = String(card.customName || "").trim();
+    var name = customName ||
+      (toolChoice && toolChoice !== "Other Tools" ? toolChoice : "");
+    var tg = normalizeTelegramUsername(card.telegramUsername);
+    return {
+      badge: String(card.badge || "").trim(),
+      contactLabel: String(card.contactLabel || "").trim() ||
+        "Contact on Telegram",
+      customName: customName,
+      description: String(card.description || "").trim(),
+      enabled: card.enabled === true,
+      image: String(card.image || "").trim(),
+      name: name,
+      telegramUsername: tg.ok ? tg.username :
+        String(card.telegramUsername || "").trim(),
+      toolChoice: toolChoice
+    };
+  }
+  function validateNoticeCard(card) {
+    var clean = cleanNoticeCard(card);
+    if (clean.toolChoice === "Other Tools" && !clean.customName) {
+      return "Other Tools বেছে নিয়েছো — নিজের tool-এর নামটা লেখো।";
+    }
+    if (clean.enabled && !clean.name) {
+      return "Card চালু রাখলে tool-এর নাম দিতেই হবে।";
+    }
+    var tg = normalizeTelegramUsername(clean.telegramUsername);
+    if (!tg.ok) return tg.error;
+    if (clean.enabled && !tg.username) {
+      return "Card চালু রাখলে Telegram username দাও, " +
+        "contact button-এর জন্য।";
+    }
+    if (clean.image &&
+        !/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(clean.image)) {
+      return "Card-এর ছবি হতে হবে JPG, PNG বা WebP।";
     }
     return "";
   }
@@ -392,6 +487,9 @@
   }
   function parseToolCard(raw) {
     var cat = (raw.match(/data-category="([^"]+)"/) || [])[1] || "utilities";
+    var catLabel = decodeHtml((raw.match(
+      /data-category-label="([^"]+)"/) || [])[1] || "") ||
+      CATEGORIES[cat] || cat;
     var h3 = (raw.match(/<h3>([\s\S]*?)<\/h3>/) || [])[1] || "";
     var version = stripTags((h3.match(
       /<span class="version">([\s\S]*?)<\/span>/) || [])[1] || "");
@@ -425,6 +523,7 @@
     var icon = (raw.match(
       /<span class="project-icon"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || "";
     return { name: name, version: version, category: cat,
+      categoryLabel: catLabel,
       description: desc, developer: dev.trim(), tags: tags,
       language: lang || "Python", repoUrl: repoUrl, pdfPath: pdfPath,
       youtubeUrl: youtubeUrl, telegramUrl: telegramUrl,
@@ -978,6 +1077,10 @@
     incrementScriptCounts: incrementScriptCounts,
     buildToolCard: buildToolCard, buildPdfCard: buildPdfCard,
     insertTool: insertTool, validateNotice: validateNotice,
+    normalizeCategory: normalizeCategory,
+    normalizeTelegramUsername: normalizeTelegramUsername,
+    cleanNoticeCard: cleanNoticeCard,
+    validateNoticeCard: validateNoticeCard,
     decodeHtml: decodeHtml, stripTags: stripTags, slugify: slugify,
     validateHttpsUrl: validateHttpsUrl,
     validateImageFile: validateImageFile,
@@ -1017,6 +1120,7 @@
   var token = "";
   try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
   var siteData = null;
+  var noticeCardImageData = null; /* {name, base64, type} */
   var pending = null; /* {title, summary, previewHtml, run} */
 
   function show(id, on) { $(id).style.display = on ? "" : "none"; }
@@ -1246,6 +1350,51 @@
     }).catch(function (e) { msg("globalMsg", friendlyError(e)); });
   }
 
+  /* Notice card tool choices: ISF paid version first, then his
+     own tools, then "Other Tools" (type the name himself). */
+  function renderNoticeCardTools() {
+    var select = $("noticeCardTool");
+    if (!select) return;
+    var wanted = select.value ||
+      ((siteData && siteData.noticeCard) || {}).toolChoice ||
+      "ISF — Paid Version";
+    var names = ["ISF — Paid Version"];
+    try {
+      parseTools(indexCache || "").forEach(function (tool) {
+        if (names.indexOf(tool.name) < 0) names.push(tool.name);
+      });
+    } catch (e) { /* tool list not loaded yet */ }
+    names.push("Other Tools");
+    if (wanted && names.indexOf(wanted) < 0) names.push(wanted);
+    select.innerHTML = names.map(function (name) {
+      return '<option value="' + escapeHtml(name) + '"' +
+        (name === wanted ? " selected" : "") + ">" +
+        escapeHtml(name) + "</option>";
+    }).join("");
+  }
+  function renderNoticeCard() {
+    var card = cleanNoticeCard((siteData && siteData.noticeCard) || {
+      toolChoice: "ISF — Paid Version", badge: "Paid Version",
+      telegramUsername: "Hunter_1B4H14"
+    });
+    $("noticeCardEnabled").checked = card.enabled;
+    renderNoticeCardTools();
+    $("noticeCardTool").value = card.toolChoice || "ISF — Paid Version";
+    $("noticeCardCustomName").value = card.customName;
+    $("noticeCardBadge").value = card.badge;
+    $("noticeCardDesc").value = card.description;
+    $("noticeCardTelegram").value = card.telegramUsername
+      ? "@" + card.telegramUsername : "";
+    $("noticeCardContactLabel").value = card.contactLabel;
+    if (!noticeCardImageData) {
+      $("noticeCardImagePreview").innerHTML = card.image
+        ? '<img class="img-preview" src="../' + escapeHtml(card.image) +
+          '" alt=""><p class="hint">এখনকার ছবি: ' +
+          escapeHtml(card.image) + "</p>"
+        : '<p class="hint">এখনো কোনো ছবি দেওয়া হয়নি।</p>';
+    }
+  }
+
   function loadSiteData() {
     getFile("data/site.json").then(function (f) {
       siteData = JSON.parse(f.text);
@@ -1262,6 +1411,7 @@
       $("heroMotto").value = h.motto || "";
       $("heroMottoSmall").value = h.mottoSmall || "";
       $("heroLead").value = h.lead || "";
+      renderNoticeCard();
       renderTexts();
       renderPromos();
     }).catch(function (e) { msg("globalMsg", friendlyError(e)); });
@@ -1294,6 +1444,86 @@
       ["Notice " + (notice.enabled ? "চালু" : "বন্ধ") + " থাকবে",
        "Tag: " + (notice.tag || "(খালি)"),
        "লেখা: " + notice.strong + notice.text]);
+  });
+
+  $("noticeCardImageFile").addEventListener("change", function () {
+    var file = this.files[0];
+    noticeCardImageData = null;
+    if (!file) { renderNoticeCard(); return; }
+    var err = validateImageFile(file.name, file.size, file.type);
+    if (err) { msg("globalMsg", err); this.value = ""; return; }
+    fileToBase64(file).then(function (b64) {
+      noticeCardImageData = { name: file.name, base64: b64,
+        type: file.type };
+      $("noticeCardImagePreview").innerHTML =
+        '<img class="img-preview" src="data:' + file.type +
+        ";base64," + b64 + '" alt="">' +
+        '<p class="hint">নতুন ছবি বেছে নিয়েছো — সেভ করলেই ' +
+        "ওয়েবসাইটে উঠবে।</p>";
+      msg("globalMsg", "");
+    }).catch(function () {
+      msg("globalMsg", "ছবিটা পড়া যায়নি, আবার বেছে নাও।");
+    });
+  });
+
+  $("noticeCardSaveBtn").addEventListener("click", function () {
+    var existing = cleanNoticeCard(
+      (siteData && siteData.noticeCard) || {});
+    var imagePath = existing.image;
+    if (noticeCardImageData) {
+      var ext = noticeCardImageData.name.split(".").pop().toLowerCase();
+      imagePath = "notice-card." + (ext === "jpeg" ? "jpg" : ext);
+    }
+    var card = cleanNoticeCard({
+      enabled: $("noticeCardEnabled").checked,
+      toolChoice: $("noticeCardTool").value,
+      customName: $("noticeCardCustomName").value,
+      badge: $("noticeCardBadge").value,
+      description: $("noticeCardDesc").value,
+      image: imagePath,
+      telegramUsername: $("noticeCardTelegram").value,
+      contactLabel: $("noticeCardContactLabel").value
+    });
+    var err = validateNoticeCard(card);
+    if (err) { msg("globalMsg", err); return; }
+    var imageData = noticeCardImageData;
+    var preview = '<div class="preview-card">' +
+      (imageData
+        ? '<img class="img-preview" src="data:' + imageData.type +
+          ";base64," + imageData.base64 + '" alt="">'
+        : card.image
+          ? '<img class="img-preview" src="../' +
+            escapeHtml(card.image) + '" alt="">' : "") +
+      "<h3>" + escapeHtml(card.name || "(নাম নেই)") + "</h3>" +
+      (card.description
+        ? "<p>" + escapeHtml(card.description) + "</p>" : "") +
+      "<p>✈ " + escapeHtml(card.contactLabel) + " — @" +
+      escapeHtml(card.telegramUsername) + "</p></div>";
+    askConfirm("Notice-এর নিচের card সেভ করবে?", [
+      "Card " + (card.enabled
+        ? "চালু থাকবে — notice-এর নিচে দেখাবে"
+        : "বন্ধ থাকবে — ওয়েবসাইটে দেখাবে না"),
+      "Tool: " + (card.name || "(নাম নেই)"),
+      card.badge ? "Badge: " + card.badge : "Badge থাকবে না",
+      imageData ? "নতুন ছবি upload হবে: " + imagePath
+        : card.image ? "ছবি: " + card.image : "ছবি থাকবে না",
+      "Contact button: " + card.contactLabel + " → https://t.me/" +
+        card.telegramUsername
+    ], preview, function () {
+      return commitFiles(["data/site.json"], function (files) {
+        var data = JSON.parse(files["data/site.json"]);
+        data.noticeCard = card;
+        siteData = data;
+        var out = { "data/site.json":
+          JSON.stringify(data, null, 2) + "\n" };
+        if (imageData) out[imagePath] = { base64: imageData.base64 };
+        return out;
+      }, "Admin panel: update notice card").then(function (commit) {
+        noticeCardImageData = null;
+        $("noticeCardImageFile").value = "";
+        return commit;
+      });
+    });
   });
 
   $("heroSaveBtn").addEventListener("click", function () {
@@ -1329,6 +1559,7 @@
       name: $("toolName").value.trim(),
       version: normalizeVersion($("toolVersion").value),
       category: $("toolCategory").value,
+      customCategory: $("toolCustomCategory").value.trim(),
       description: $("toolDesc").value.trim(),
       developer: $("toolDeveloper").value.trim(),
       repoUrl: repo.url,
@@ -1347,7 +1578,7 @@
       msg("globalMsg", "Tool-এর নাম, version আর বর্ণনা দিতেই হবে।");
       return;
     }
-    if (!CATEGORIES[tool.category]) {
+    if (!tool.customCategory && !CATEGORIES[tool.category]) {
       msg("globalMsg", "Category ঠিক নেই।");
       return;
     }
@@ -1451,6 +1682,7 @@
   function refreshAll() {
     return getFile("index.html").then(function (f) {
       indexCache = f.text;
+      renderNoticeCardTools();
       renderTools(); renderMembers(); renderFaqs(); renderConnect();
       renderAbout(); loadDashboard(); loadPdfs(); loadHistory();
     });
@@ -1503,6 +1735,12 @@
         (tool.category === c ? " selected" : "") + ">" +
         CATEGORIES[c] + "</option>";
     }).join("");
+    var isCustomCat = !CATEGORIES[tool.category];
+    if (isCustomCat) {
+      cats += '<option value="' + escapeHtml(tool.category) +
+        '" selected>' +
+        escapeHtml(tool.categoryLabel || tool.category) + "</option>";
+    }
     return '<div class="item"><h4>✏️ ' + escapeHtml(tool.name) + "</h4>" +
       '<label>নাম<input id="' + prefix + 'Name" value="' +
         escapeHtml(tool.name) + '"></label>' +
@@ -1513,6 +1751,11 @@
         '" placeholder="অন্যের tool হলে নাম"></label>' +
       '<label>Category<select id="' + prefix + 'Category">' + cats +
         "</select></label>" +
+      '<label>নিজের category নাম (লিখলে এই নামেই হবে, ' +
+        'খালি রাখলে উপরের Category)<input id="' + prefix +
+        'CustomCategory" value="' +
+        escapeHtml(isCustomCat ? (tool.categoryLabel || "") : "") +
+        '" placeholder="যেমন: Paid Tools"></label>' +
       '<label>বর্ণনা<textarea id="' + prefix + 'Desc" rows="4">' +
         escapeHtml(tool.description) + "</textarea></label>" +
       '<label>GitHub link<input id="' + prefix + 'Repo" value="' +
@@ -1550,7 +1793,8 @@
       var item = el('<div class="item"><h4>' + escapeHtml(tool.name) +
         ' <small>' + escapeHtml(tool.version) + "</small>" +
         (tool.isNew ? " 🆕" : "") + "</h4><p>" +
-        escapeHtml(CATEGORIES[tool.category] || tool.category) +
+        escapeHtml(tool.categoryLabel ||
+          CATEGORIES[tool.category] || tool.category) +
         (tool.developer ? " · Developer: " +
           escapeHtml(tool.developer) : "") + "</p><p>" +
         escapeHtml(tool.repoUrl) + '</p><div class="row">' +
@@ -1581,6 +1825,8 @@
             version: normalizeVersion($("teVersion").value),
             developer: $("teDeveloper").value.trim(),
             category: $("teCategory").value,
+            customCategory: $("teCustomCategory").value.trim(),
+            categoryLabel: tool.categoryLabel,
             description: $("teDesc").value.trim(),
             repoUrl: repo.url, youtubeUrl: youtube.url,
             telegramUrl: telegram.url, facebookUrl: facebook.url,

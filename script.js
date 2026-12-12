@@ -104,6 +104,52 @@
         p.appendChild(document.createTextNode(notice.text));
       }
     }
+    /* Tool card under the notice (admin panel): picture, name
+       and a Telegram contact button. Hidden unless switched on
+       there with a name. */
+    function applyNoticeCard(card) {
+      var el = document.getElementById("noticeCard");
+      if (!el || !card || typeof card !== "object") return;
+      var name = typeof card.name === "string" ? card.name.trim() : "";
+      if (card.enabled !== true || !name) {
+        el.hidden = true;
+        return;
+      }
+      document.getElementById("noticeCardName").textContent = name;
+      var badge = document.getElementById("noticeCardBadge");
+      badge.textContent = typeof card.badge === "string"
+        ? card.badge.trim() : "";
+      badge.hidden = !badge.textContent;
+      var desc = document.getElementById("noticeCardDesc");
+      desc.textContent = typeof card.description === "string"
+        ? card.description.trim() : "";
+      desc.hidden = !desc.textContent;
+      var img = document.getElementById("noticeCardImage");
+      var image = typeof card.image === "string" ? card.image.trim() : "";
+      if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(image)) {
+        img.src = image;
+        img.alt = name;
+        img.hidden = false;
+      } else {
+        img.hidden = true;
+        img.removeAttribute("src");
+      }
+      var contact = document.getElementById("noticeCardContact");
+      var username = typeof card.telegramUsername === "string"
+        ? card.telegramUsername.trim().replace(/^@/, "") : "";
+      if (/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)) {
+        contact.href = "https://t.me/" + username + "?text=" +
+          encodeURIComponent("Assalamu alaikum, I want to know " +
+            "about " + name + ".");
+        contact.textContent = (typeof card.contactLabel === "string" &&
+          card.contactLabel.trim()
+          ? card.contactLabel.trim() : "Contact on Telegram") + " ↗";
+        contact.hidden = false;
+      } else {
+        contact.hidden = true;
+      }
+      el.hidden = false;
+    }
     /* Promo codes: section stays hidden unless at least one
        code is active and unexpired. Codes are never listed —
        the visitor types a code and claims on Telegram. */
@@ -193,6 +239,7 @@
           if (!data) return;
           applyHero(data.hero);
           applyNotice(data.notice);
+          applyNoticeCard(data.noticeCard);
           applyPromo(data.promoCodes);
           if (data.texts && typeof data.texts === "object") {
             Object.keys(data.texts).forEach(function (key) {
@@ -361,22 +408,40 @@
 
   /* ---- Project filter ---- */
   (function filter() {
-    var buttons = Array.prototype.slice.call(
-      document.querySelectorAll(".filter-btn")
-    );
     var rows = Array.prototype.slice.call(
       document.querySelectorAll("#projectList .project-row")
     );
     var status = document.getElementById("filterStatus");
-    if (!buttons.length || !rows.length) return;
+    var bar = document.querySelector(".filter-bar");
+    if (!bar || !rows.length) return;
 
     var labels = {
       all: "all",
       web: "Web and API",
       recon: "Recon and OSINT",
       network: "Network",
-      utilities: "Utilities"
+      utilities: "Utilities",
+      other: "Other Tools"
     };
+    /* Custom categories named in the admin panel get their own
+       filter button, labelled with the name he typed. */
+    rows.forEach(function (row) {
+      var cat = row.getAttribute("data-category");
+      if (!cat || labels[cat]) return;
+      var label = row.getAttribute("data-category-label") || cat;
+      labels[cat] = label;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn";
+      btn.setAttribute("data-filter", cat);
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = label;
+      bar.appendChild(btn);
+    });
+    var buttons = Array.prototype.slice.call(
+      document.querySelectorAll(".filter-btn")
+    );
+    if (!buttons.length) return;
 
     function apply(filter) {
       var shown = 0;
@@ -399,7 +464,8 @@
       if (status) {
         status.textContent = filter === "all"
           ? "Showing all " + rows.length + " tools"
-          : "Showing " + shown + " of " + rows.length + " tools — " + labels[filter];
+          : "Showing " + shown + " of " + rows.length + " tools — " +
+            (labels[filter] || filter);
       }
     }
 

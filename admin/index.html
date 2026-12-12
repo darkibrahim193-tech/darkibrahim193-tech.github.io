@@ -111,6 +111,52 @@
     </section>
 
     <section class="card" data-panel="texts">
+      <h2>🃏 Notice-এর নিচের Card — Tool-এর ছবি + Contact</h2>
+      <p class="hint">ISF paid version-এর মতো কোনো tool-এর ছবি,
+      নাম আর Telegram contact button notice-এর ঠিক নিচে দেখাবে।
+      বন্ধ রাখলে ওয়েবসাইটে কিছুই দেখাবে না — আগে ছবি দিয়ে
+      সাজিয়ে রাখো, পরে চালু করো।</p>
+      <label class="check">
+        <input id="noticeCardEnabled" type="checkbox">
+        Card চালু রাখো (ওয়েবসাইটে দেখাবে)
+      </label>
+      <label>Tool বেছে নাও
+        <select id="noticeCardTool">
+          <option value="ISF — Paid Version">ISF — Paid Version</option>
+          <option value="Other Tools">Other Tools</option>
+        </select>
+      </label>
+      <label>নিজের tool-এর নাম (Other Tools হলে লিখতেই হবে;
+        লিখলে এই নামটাই card-এ দেখাবে)
+        <input id="noticeCardCustomName" type="text"
+          placeholder="যেমন: ISF Premium">
+      </label>
+      <label>Badge (ছোট লেবেল)
+        <input id="noticeCardBadge" type="text"
+          placeholder="Paid Version / Coming Soon">
+      </label>
+      <label>বর্ণনা (ওয়েবসাইটে English-এ দেখাবে)
+        <textarea id="noticeCardDesc" rows="3"
+          placeholder="What this tool offers, in simple English."></textarea>
+      </label>
+      <label>Tool-এর ছবি upload (JPG/PNG/WebP, সর্বোচ্চ 2MB)
+        <input id="noticeCardImageFile" type="file"
+          accept="image/jpeg,image/png,image/webp">
+      </label>
+      <div id="noticeCardImagePreview"></div>
+      <label>Telegram username — contact button-এর জন্য
+        (শুধু username দিলেই হবে)
+        <input id="noticeCardTelegram" type="text"
+          placeholder="@Hunter_1B4H14">
+      </label>
+      <label>Contact button-এর লেখা
+        <input id="noticeCardContactLabel" type="text"
+          placeholder="Contact on Telegram">
+      </label>
+      <button id="noticeCardSaveBtn" class="btn primary" type="button">Card সেভ করো</button>
+    </section>
+
+    <section class="card" data-panel="texts">
       <h2>✏️ Hero লেখা (নামের নিচের পরিচিতি)</h2>
       <label>Availability লেখা
         <input id="heroAvailability" type="text">
@@ -146,7 +192,13 @@
           <option value="recon">Recon and OSINT</option>
           <option value="network">Network</option>
           <option value="utilities">Utilities</option>
+          <option value="other">Other Tools</option>
         </select>
+      </label>
+      <label>নিজের category নাম (লিখলে এই নামেই category হবে,
+        খালি রাখলে উপরের Category)
+        <input id="toolCustomCategory" type="text"
+          placeholder="যেমন: Paid Tools">
       </label>
       <label>Developer / Author credit (অন্যের tool হলে)
         <input id="toolDeveloper" type="text" placeholder="BLACK ZER0">

@@ -623,8 +623,87 @@ t("tool and PDF ratings are separate pools with visible counts", () => {
   assert.ok(scriptJs.includes("star-count"));
   assert.ok(scriptJs.includes("No ratings yet"));
   assert.ok(scriptJs.includes('"rating-global-" + value'));
-  assert.ok(indexHtml.includes("script.js?v=20261211-1"));
-  assert.ok(indexHtml.includes("style.css?v=20261211-1"));
+  assert.ok(indexHtml.includes("script.js?v=20261212-2"));
+  assert.ok(indexHtml.includes("style.css?v=20261212-2"));
+});
+
+t("category: Other Tools + custom category name", () => {
+  assert.strictEqual(L.CATEGORIES.other, "Other Tools");
+  assert.deepStrictEqual(L.normalizeCategory({ category: "other" }),
+    { category: "other", categoryLabel: "Other Tools" });
+  assert.deepStrictEqual(
+    L.normalizeCategory({ category: "other",
+      customCategory: "Paid Tools" }),
+    { category: "paid-tools", categoryLabel: "Paid Tools" });
+  // a typed standard name maps back to the standard category
+  assert.deepStrictEqual(
+    L.normalizeCategory({ customCategory: "other tools" }),
+    { category: "other", categoryLabel: "Other Tools" });
+  const card = L.buildToolCard({
+    name: "PAID-ONE", version: "v1", category: "other",
+    customCategory: "Paid Tools", description: "Paid.",
+    repoUrl: "https://github.com/o/paid-one",
+    pdfPath: "", tags: [], language: "Python", isNew: false
+  });
+  assert.ok(card.includes('data-category="paid-tools"'));
+  assert.ok(card.includes('data-category-label="Paid Tools"'));
+  const parsed = L.parseTools(indexHtml.replace(
+    '<div class="wip-strip">', card + '\n        <div class="wip-strip">'))
+    .find((x) => x.name === "PAID-ONE");
+  assert.strictEqual(parsed.category, "paid-tools");
+  assert.strictEqual(parsed.categoryLabel, "Paid Tools");
+  assert.ok(indexHtml.includes('data-filter="other"'));
+  assert.ok(indexHtml.includes(">Other Tools</button>"));
+  assert.ok(scriptJs.includes('other: "Other Tools"'));
+  assert.ok(scriptJs.includes("data-category-label"));
+});
+
+t("notice card: clean/validate/telegram username", () => {
+  assert.strictEqual(
+    L.normalizeTelegramUsername("@Hunter_1B4H14").username,
+    "Hunter_1B4H14");
+  assert.strictEqual(
+    L.normalizeTelegramUsername("https://t.me/Hunter_1B4H14").url,
+    "https://t.me/Hunter_1B4H14");
+  assert.strictEqual(L.normalizeTelegramUsername("Hunter_1B4H14").ok, true);
+  assert.ok(!L.normalizeTelegramUsername("bad name!").ok);
+  assert.ok(!L.normalizeTelegramUsername("@ab").ok);
+  const isf = L.cleanNoticeCard({
+    enabled: true, toolChoice: "ISF — Paid Version",
+    telegramUsername: "@Hunter_1B4H14", image: "notice-card.jpg"
+  });
+  assert.strictEqual(isf.name, "ISF — Paid Version");
+  assert.strictEqual(isf.contactLabel, "Contact on Telegram");
+  assert.strictEqual(L.validateNoticeCard(isf), "");
+  const other = L.cleanNoticeCard({
+    enabled: true, toolChoice: "Other Tools",
+    customName: "MY PAID TOOL", telegramUsername: "Hunter_1B4H14"
+  });
+  assert.strictEqual(other.name, "MY PAID TOOL");
+  assert.strictEqual(L.validateNoticeCard(other), "");
+  assert.ok(L.validateNoticeCard({ enabled: true,
+    toolChoice: "Other Tools", telegramUsername: "Hunter_1B4H14" }));
+  assert.ok(L.validateNoticeCard({ enabled: true,
+    toolChoice: "ISF — Paid Version", telegramUsername: "" }));
+  assert.ok(L.validateNoticeCard({ enabled: true,
+    toolChoice: "ISF — Paid Version",
+    telegramUsername: "Hunter_1B4H14", image: "evil.php" }));
+  // launch state: card off, hidden on the site, nothing shown yet
+  assert.strictEqual(siteJson.noticeCard.enabled, false);
+  assert.strictEqual(L.validateNoticeCard(siteJson.noticeCard), "");
+  assert.ok(indexHtml.includes('id="noticeCard" hidden'));
+  assert.ok(scriptJs.includes("applyNoticeCard(data.noticeCard)"));
+  const adminHtml = fs.readFileSync(
+    path.join(__dirname, "index.html"), "utf8");
+  assert.ok(adminHtml.includes('id="noticeCardImageFile"'));
+  assert.ok(adminHtml.includes('id="noticeCardTelegram"'));
+  assert.ok(adminHtml.includes('value="other">Other Tools'));
+  assert.ok(adminHtml.includes('id="toolCustomCategory"'));
+  // card sits under the notice banner, before the mentor section
+  assert.ok(indexHtml.indexOf('id="noticeBanner"') <
+    indexHtml.indexOf('id="noticeCard"'));
+  assert.ok(indexHtml.indexOf('id="noticeCard"') <
+    indexHtml.indexOf('id="mentor"'));
 });
 
 console.log("\n" + passed + " tests passed");

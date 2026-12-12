@@ -17,6 +17,17 @@
     "tag": "Account Update",
     "text": " on 28 November 2026 — so I rebuilt everything from scratch. Nothing was lost: all 35 tools are now live on my new account, darkibrahim193-tech. If you followed the old account, please follow the new one."
   },
+  "noticeCard": {
+    "badge": "Paid Version",
+    "contactLabel": "Contact on Telegram",
+    "customName": "",
+    "description": "",
+    "enabled": false,
+    "image": "",
+    "name": "ISF — Paid Version",
+    "telegramUsername": "Hunter_1B4H14",
+    "toolChoice": "ISF — Paid Version"
+  },
   "promoCodes": [],
   "texts": {
     "aboutHeading": "About & Philosophy",
