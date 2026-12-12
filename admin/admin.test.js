@@ -93,10 +93,10 @@ t("insertTool: card position, badge move, counts 34->35", () => {
     assert.ok(!r.html.includes(stale), "stale: " + stale);
   }
   assert.ok(r.html.includes("35 open-source security tools"));
-  // untouched: verification meta, mentor FB, ISF 1185
+  // untouched: verification meta, mentor FB, ISF 1530
   assert.ok(r.html.includes("google-site-verification"));
   assert.ok(r.html.includes("61594039323174"));
-  assert.ok(r.html.includes("1185"));
+  assert.ok(r.html.includes("1530"));
   assert.ok(!r.html.includes("61594594448616"));
 });
 
@@ -196,7 +196,7 @@ t("updateTool edit + developer + pdf card sync", () => {
   assert.strictEqual(L.parseToolCount(r.html), 34);
   assert.ok(r.html.includes("google-site-verification"));
   assert.ok(r.html.includes("61594039323174"));
-  assert.ok(r.html.includes("1185"));
+  assert.ok(r.html.includes("1530"));
 });
 
 t("deleteTool counts 34->33 + pdf card removed", () => {
@@ -366,7 +366,7 @@ t("tool add with YouTube video + other owner + credit", () => {
   assert.strictEqual(parsed.developer, "RONE HASEN");
   assert.ok(r.html.includes("google-site-verification"));
   assert.ok(r.html.includes("61594039323174"));
-  assert.ok(r.html.includes("1185"));
+  assert.ok(r.html.includes("1530"));
   assert.ok(!r.html.includes("61594594448616"));
 });
 
@@ -503,7 +503,7 @@ t("promo launch state: empty default, section hidden", () => {
   assert.ok(scriptJs.includes("applyPromo(data.promoCodes)"));
   assert.ok(indexHtml.includes("google-site-verification"));
   assert.ok(indexHtml.includes("61594039323174"));
-  assert.ok(indexHtml.includes("1185"));
+  assert.ok(indexHtml.includes("1530"));
   assert.strictEqual(L.parseToolCount(indexHtml), 34);
 });
 
@@ -563,7 +563,7 @@ t("tool add with Telegram + Facebook contact buttons", () => {
   assert.strictEqual(parsed.developer, "RONE HASEN");
   assert.ok(r.html.includes("google-site-verification"));
   assert.ok(r.html.includes("61594039323174"));
-  assert.ok(r.html.includes("1185"));
+  assert.ok(r.html.includes("1530"));
   assert.ok(!r.html.includes("61594594448616"));
 });
 
@@ -598,7 +598,7 @@ t("tool edit Telegram/Facebook round-trip add/change/remove", () => {
   assert.ok(!removed.html.includes("facebook-link"));
   assert.ok(removed.html.includes("google-site-verification"));
   assert.ok(removed.html.includes("61594039323174"));
-  assert.ok(removed.html.includes("1185"));
+  assert.ok(removed.html.includes("1530"));
 });
 
 t("no-contact-link card unchanged (no buttons)", () => {
