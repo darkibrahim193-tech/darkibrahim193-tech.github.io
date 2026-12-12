@@ -916,7 +916,7 @@
       return { slug: slug, title: title };
     }
 
-    [["#projects .project-row", "tool"], ["#pdf-guides .project-row", "pdf"]]
+    [["#projects .project-row", "tool"], ["#pdf-guides .project-row", "pdf"], ["#resources .project-row", "pdf"]]
       .forEach(function (pair) {
         Array.prototype.slice.call(document.querySelectorAll(pair[0]))
           .forEach(function (row) {
