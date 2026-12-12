@@ -706,4 +706,27 @@ t("notice card: clean/validate/telegram username", () => {
     indexHtml.indexOf('id="mentor"'));
 });
 
+t("language optional: blank means no language badge", () => {
+  const card = L.buildToolCard({
+    name: "NO-LANG", version: "v1", category: "other",
+    description: "No language.", language: "",
+    repoUrl: "https://github.com/o/no-lang",
+    pdfPath: "", tags: [], isNew: false
+  });
+  assert.ok(!card.includes('class="lang"'));
+  assert.ok(!card.includes("Python"));
+  const parsed = L.parseTools(indexHtml.replace(
+    '<div class="wip-strip">', card + '\n        <div class="wip-strip">'))
+    .find((x) => x.name === "NO-LANG");
+  assert.strictEqual(parsed.language, "");
+  const withLang = L.buildToolCard({
+    name: "WITH-LANG", version: "v1", category: "web",
+    description: "Has language.", language: "Rust",
+    repoUrl: "https://github.com/o/with-lang",
+    pdfPath: "", tags: [], isNew: false
+  });
+  assert.ok(withLang.includes('class="lang"'));
+  assert.ok(withLang.includes("Rust"));
+});
+
 console.log("\n" + passed + " tests passed");

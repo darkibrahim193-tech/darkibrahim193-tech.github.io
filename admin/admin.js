@@ -209,6 +209,12 @@
         escapeHtml(tool.telegramUrl) +
         '" target="_blank" rel="noopener">✈ Telegram</a>'
       : "";
+    var language = String(tool.language || "").trim();
+    var langHtml = language
+      ? '\n              <span class="lang"><span class="dot" ' +
+        'style="background:#3572A5"></span>' +
+        escapeHtml(language) + "</span>"
+      : "";
     var facebook = tool.facebookUrl
       ? '\n              <a class="project-link facebook-link" href="' +
         escapeHtml(tool.facebookUrl) +
@@ -226,10 +232,7 @@
       "              <p>" + escapeHtml(tool.description) + "</p>",
       '              <div class="tags">' + tags + "</div>",
       "            </div>",
-      '            <div class="project-side">',
-      '              <span class="lang"><span class="dot" ' +
-        'style="background:#3572A5"></span>' +
-        escapeHtml(tool.language || "Python") + "</span>",
+      '            <div class="project-side">' + langHtml,
       '              <a class="project-link" href="' +
         escapeHtml(tool.repoUrl) +
         '" target="_blank" rel="noopener">GitHub →</a>' + youtube +
@@ -525,7 +528,7 @@
     return { name: name, version: version, category: cat,
       categoryLabel: catLabel,
       description: desc, developer: dev.trim(), tags: tags,
-      language: lang || "Python", repoUrl: repoUrl, pdfPath: pdfPath,
+      language: lang, repoUrl: repoUrl, pdfPath: pdfPath,
       youtubeUrl: youtubeUrl, telegramUrl: telegramUrl,
       facebookUrl: facebookUrl,
       isNew: raw.indexOf('class="new-badge"') >= 0,
@@ -1568,7 +1571,7 @@
       facebookUrl: facebook.url,
       pdfPath: pdf.path,
       pdfDescription: $("toolPdfDesc").value.trim(),
-      language: $("toolLang").value.trim() || "Python",
+      language: $("toolLang").value.trim(),
       tags: $("toolTags").value.split(",").map(function (t) {
         return t.trim();
       }).filter(Boolean),
@@ -1775,8 +1778,10 @@
         escapeHtml(tool.pdfPath || "") + '" placeholder="pdfs/name.pdf"></label>' +
       '<label>Tags (কমা দিয়ে)<input id="' + prefix + 'Tags" value="' +
         escapeHtml((tool.tags || []).join(", ")) + '"></label>' +
-      '<label>Language<input id="' + prefix + 'Lang" value="' +
-        escapeHtml(tool.language || "Python") + '"></label>' +
+      '<label>Language (optional — খালি রাখলেও চলবে)<input id="' +
+        prefix + 'Lang" value="' +
+        escapeHtml(tool.language || "") +
+        '" placeholder="Python"></label>' +
       '<label class="check"><input type="checkbox" id="' + prefix +
         'New"' + (tool.isNew ? " checked" : "") + "> New badge</label>" +
       '<div class="row"><button class="btn primary small" id="' +
@@ -1835,7 +1840,7 @@
             tags: $("teTags").value.split(",").map(function (t) {
               return t.trim();
             }).filter(Boolean),
-            language: $("teLang").value.trim() || "Python",
+            language: $("teLang").value.trim(),
             isNew: $("teNew").checked
           };
           if (!updated.name || !updated.version || !updated.description) {
