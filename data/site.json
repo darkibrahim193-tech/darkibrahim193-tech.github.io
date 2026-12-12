@@ -20,13 +20,13 @@
   "noticeCard": {
     "badge": "Paid Version",
     "contactLabel": "Contact on Telegram",
-    "customName": "",
-    "description": "",
-    "enabled": false,
-    "image": "",
-    "name": "ISF — Paid Version",
+    "customName": "X-worm",
+    "description": "Core Capabilities:\n- Remote access to systems\n- User surveillance tools\n- Credential and  Data theft\n- Financial manipulation (crypto theft)\n-  Security evasion\n\nConnection Settings\n- Host Configuration\nDefines where the infected device connects.\nEnables attacker communication with victims.\n- Port Setup (e.g., 7004)\nCommunication channel for data transfer.\n- Connection Key\nUsed to identify and control victims.- Victim Grouping\nOrganizes infected systems for easier control.\n\nSurveillance & Monitoring\n- Webcam Access\nTurns on camera remotely\nUsed for spying and recording users\n- Microphone Recording\nCaptures surrounding audio\nRecords private conversations\n- System Audio Capture\nRecords internal device sound\nIncludes calls, media, and playback\n- Keylogger\nRecords all keystrokes\nSteals passwords, OTPs, and messages\n- Active Window Tracking\nMonitors active apps and tabs\nDetects sensitive activities\n- Location Tracking\nEstimates user location via IP\nHelps identify target region",
+    "enabled": true,
+    "image": "notice-card.jpg",
+    "name": "X-worm",
     "telegramUsername": "Hunter_1B4H14",
-    "toolChoice": "ISF — Paid Version"
+    "toolChoice": "Other Tools"
   },
   "promoCodes": [],
   "texts": {
