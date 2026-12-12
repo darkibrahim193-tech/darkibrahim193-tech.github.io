@@ -225,7 +225,7 @@
         { t: "cmd", s: "$ ls ~/tools" },
         { t: "out", s: "ssl-inspector  dark-jwt-inspector  isf" },
         { t: "out", s: "phish-guard  base64-toolkit  recon-suite  …" },
-        { t: "out", s: "34 tools — all on GitHub" },
+        { t: "out", s: "35 tools — all on GitHub" },
         { t: "cmd", s: "$ ./run --ethical-only" },
         { t: "hl",  s: "Authorized testing only. Stay safe." }
       ],
@@ -241,7 +241,7 @@
         { t: "out", s: "1530 passed" },
         { t: "cmd", s: "$ git clone https://github.com/darkibrahim193-tech/ssl-inspector.git" },
         { t: "out", s: "Cloning into 'ssl-inspector'..." },
-        { t: "hl",  s: "34 tools — all on GitHub" }
+        { t: "hl",  s: "35 tools — all on GitHub" }
       ]
     ];
     var body = document.getElementById("termBody");
@@ -722,7 +722,7 @@
        Loaded lazily when a card nears the viewport and
        cached per pool for 6h (like the footer), so opening
        the page never bursts ~680 counter reads for all
-       34 tool + 34 PDF pools against the per-IP rate limit.
+       35 tool + 35 PDF pools against the per-IP rate limit.
        In-flight loads are deduped per slug (card + popup). */
     var poolStats = {};
     function poolState(slug) {
