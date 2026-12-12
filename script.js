@@ -406,6 +406,25 @@
     });
   })();
 
+  /* ---- Tool details toggle (tap Details, like Skills) ---- */
+  (function detailsToggles() {
+    var buttons = Array.prototype.slice.call(
+      document.querySelectorAll(".details-toggle")
+    );
+    buttons.forEach(function (btn) {
+      var target = document.getElementById(btn.getAttribute("data-target"));
+      if (!target) return;
+      target.classList.add("is-hidden");
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "Details";
+      btn.addEventListener("click", function () {
+        var hidden = target.classList.toggle("is-hidden");
+        btn.setAttribute("aria-expanded", hidden ? "false" : "true");
+        btn.textContent = hidden ? "Details" : "Hide Details";
+      });
+    });
+  })();
+
   /* ---- Project filter ---- */
   (function filter() {
     var rows = Array.prototype.slice.call(

@@ -182,6 +182,32 @@
       .join('"' + to + ' tools — all on GitHub"'), hits: hits };
   }
 
+  /* Tool details: one point per line, shown when the visitor
+     taps the Details button (like the mentor Skills toggle). */
+  function normalizeDetails(input) {
+    var lines = Array.isArray(input) ? input
+      : String(input || "").split(/\r?\n/);
+    return lines.map(function (l) { return String(l).trim(); })
+      .filter(Boolean);
+  }
+  function validToolImage(image) {
+    return /^[A-Za-z0-9._/-]+\.(jpe?g|png|webp)$/i.test(
+      String(image || "")) &&
+      String(image).indexOf("..") < 0;
+  }
+  /* A paid tool may have no public GitHub repo; then its name
+     is its identity for edit/delete/reorder. */
+  function findTool(tools, repoUrl, name) {
+    if (repoUrl) {
+      return tools.filter(function (t) {
+        return t.repoUrl === repoUrl;
+      })[0];
+    }
+    return tools.filter(function (t) {
+      return !t.repoUrl && t.name === name;
+    })[0];
+  }
+
   function buildToolCard(tool) {
     tool = withDeveloper(tool);
     var cat = normalizeCategory(tool);
@@ -215,6 +241,28 @@
         'style="background:#3572A5"></span>' +
         escapeHtml(language) + "</span>"
       : "";
+    var imageHtml = validToolImage(tool.image)
+      ? '\n              <img class="project-thumb" src="' +
+        escapeHtml(tool.image) + '" alt="' + escapeHtml(tool.name) +
+        '" loading="lazy">'
+      : "";
+    var details = normalizeDetails(tool.details);
+    var detailsId = "details-" + slugify(tool.name);
+    var detailsHtml = details.length
+      ? '\n              <button class="btn btn-ghost btn-small ' +
+        'details-toggle" type="button" data-target="' + detailsId +
+        '" aria-expanded="false" aria-controls="' + detailsId +
+        '">Details</button>' +
+        '\n              <div class="project-details" id="' + detailsId +
+        '"><ul>' + details.map(function (d) {
+          return "<li>" + escapeHtml(d) + "</li>";
+        }).join("") + "</ul></div>"
+      : "";
+    var github = tool.repoUrl
+      ? '\n              <a class="project-link" href="' +
+        escapeHtml(tool.repoUrl) +
+        '" target="_blank" rel="noopener">GitHub \u2192</a>'
+      : "";
     var facebook = tool.facebookUrl
       ? '\n              <a class="project-link facebook-link" href="' +
         escapeHtml(tool.facebookUrl) +
@@ -225,17 +273,14 @@
         escapeHtml(tool.category) + '"' + catLabelAttr + ">",
       '            <span class="project-icon" aria-hidden="true">' +
         (tool.iconHtml || ICONS[tool.category] || ICONS.other) + "</span>",
-      '            <div class="project-main">',
+      '            <div class="project-main">' + imageHtml,
       "              <h3>" + escapeHtml(tool.name) +
         ' <span class="version">' + escapeHtml(tool.version) + "</span>" +
         badge + "</h3>",
       "              <p>" + escapeHtml(tool.description) + "</p>",
-      '              <div class="tags">' + tags + "</div>",
+      '              <div class="tags">' + tags + "</div>" + detailsHtml,
       "            </div>",
-      '            <div class="project-side">' + langHtml,
-      '              <a class="project-link" href="' +
-        escapeHtml(tool.repoUrl) +
-        '" target="_blank" rel="noopener">GitHub →</a>' + youtube +
+      '            <div class="project-side">' + langHtml + github + youtube +
         telegram + facebook + pdf,
       "            </div>",
       "          </article>"
@@ -273,8 +318,13 @@
 
   function insertTool(html, tool) {
     html = String(html);
-    if (html.indexOf('href="' + tool.repoUrl + '"') >= 0) {
+    if (tool.repoUrl && html.indexOf('href="' + tool.repoUrl + '"') >= 0) {
       throw new Error("এই GitHub link-এর tool আগেই ওয়েবসাইটে আছে।");
+    }
+    if (!tool.repoUrl && parseTools(html).some(function (t) {
+      return t.name === tool.name;
+    })) {
+      throw new Error("এই নামের tool আগেই ওয়েবসাইটে আছে।");
     }
     var from = parseToolCount(html);
     if (!from) throw new Error("Tool count খুঁজে পাওয়া যায়নি।");
@@ -294,6 +344,16 @@
     summary.push("নতুন tool card যোগ হবে: " + tool.name + " " +
       tool.version);
     summary.push("Category: " + normalizeCategory(tool).categoryLabel);
+    if (validToolImage(tool.image)) {
+      summary.push("Tool-এর ছবি যোগ হবে: " + tool.image);
+    }
+    if (normalizeDetails(tool.details).length) {
+      summary.push("বিস্তারিত (Details) যোগ হবে: " +
+        normalizeDetails(tool.details).length + "টি point");
+    }
+    if (!tool.repoUrl) {
+      summary.push("GitHub button থাকবে না (paid tool)");
+    }
     if (tool.youtubeUrl) {
       summary.push("YouTube video button যোগ হবে: " + tool.youtubeUrl);
     }
@@ -448,15 +508,16 @@
     }
     return { ok: true, url: s };
   }
-  function validateImageFile(name, size, type) {
+  function validateImageFile(name, size, type, maxMB) {
     if (!/\.(jpe?g|png|webp)$/i.test(String(name || ""))) {
       return "ছবি হতে হবে JPG, PNG বা WebP।";
     }
     if (type && !/^image\/(jpeg|png|webp)$/.test(type)) {
       return "ছবির ধরন ঠিক নেই (JPG/PNG/WebP)।";
     }
-    if (!size || size > 2 * 1024 * 1024) {
-      return "ছবি সর্বোচ্চ 2MB হতে পারবে।";
+    var limit = (maxMB || 2) * 1024 * 1024;
+    if (!size || size > limit) {
+      return "ছবি সর্বোচ্চ " + (maxMB || 2) + "MB হতে পারবে।";
     }
     return "";
   }
@@ -523,6 +584,16 @@
       /<a class="project-link facebook-link" href="([^"]+)"/) ||
       raw.match(/href="(https:\/\/(?:www\.|m\.|web\.)?facebook\.com\/[^"]+)"/) ||
       [])[1] || "");
+    var image = decodeHtml((raw.match(
+      /<img class="project-thumb" src="([^"]+)"/) || [])[1] || "");
+    var details = [];
+    var detailsBlock = (raw.match(
+      /<div class="project-details"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || "";
+    var dm, dre = /<li>([\s\S]*?)<\/li>/g;
+    while ((dm = dre.exec(detailsBlock))) {
+      var line = stripTags(dm[1]);
+      if (line) details.push(line);
+    }
     var icon = (raw.match(
       /<span class="project-icon"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || "";
     return { name: name, version: version, category: cat,
@@ -530,7 +601,7 @@
       description: desc, developer: dev.trim(), tags: tags,
       language: lang, repoUrl: repoUrl, pdfPath: pdfPath,
       youtubeUrl: youtubeUrl, telegramUrl: telegramUrl,
-      facebookUrl: facebookUrl,
+      facebookUrl: facebookUrl, image: image, details: details,
       isNew: raw.indexOf('class="new-badge"') >= 0,
       flagship: raw.indexOf('class="flagship-badge"') >= 0,
       iconHtml: icon, raw: raw };
@@ -575,21 +646,22 @@
   function removeBadge(html) {
     return html.split(' <span class="new-badge">New</span>').join("");
   }
-  function updateTool(html, oldRepoUrl, tool) {
+  function updateTool(html, oldRepoUrl, tool, oldName) {
     html = String(html);
     var tools = parseTools(html);
-    var cur = tools.filter(function (t) {
-      return t.repoUrl === oldRepoUrl;
-    })[0];
+    var cur = findTool(tools, oldRepoUrl, oldName || tool.name);
     if (!cur) throw new Error("Tool খুঁজে পাওয়া যায়নি।");
-    if (tool.repoUrl !== oldRepoUrl && tools.some(function (t) {
-      return t.repoUrl === tool.repoUrl;
-    })) throw new Error("এই GitHub link-এর tool আগেই আছে।");
+    if (tool.repoUrl && tool.repoUrl !== oldRepoUrl &&
+        tools.some(function (t) {
+          return t.repoUrl === tool.repoUrl;
+        })) throw new Error("এই GitHub link-এর tool আগেই আছে।");
     var merged = withDeveloper(Object.assign({}, tool, {
-      iconHtml: cur.iconHtml, flagship: cur.flagship }));
+      iconHtml: cur.iconHtml, flagship: cur.flagship,
+      image: tool.image !== undefined ? tool.image : cur.image,
+      details: tool.details !== undefined ? tool.details : cur.details }));
     if (merged.isNew) html = removeBadge(html);
     tools = parseTools(html);
-    cur = tools.filter(function (t) { return t.repoUrl === oldRepoUrl; })[0];
+    cur = findTool(tools, oldRepoUrl, oldName || tool.name);
     html = html.slice(0, cur.start) + buildToolCard(merged) +
       html.slice(cur.end);
     /* PDF card: update / add / remove to match */
@@ -610,10 +682,10 @@
     return { html: html, summary: ["Tool আপডেট হবে: " + merged.name +
       " " + merged.version] };
   }
-  function deleteTool(html, repoUrl) {
+  function deleteTool(html, repoUrl, name) {
     html = String(html);
     var tools = parseTools(html);
-    var cur = tools.filter(function (t) { return t.repoUrl === repoUrl; })[0];
+    var cur = findTool(tools, repoUrl, name);
     if (!cur) throw new Error("Tool খুঁজে পাওয়া যায়নি।");
     var from = parseToolCount(html);
     if (!from || from < 2) throw new Error("Tool count ঠিক নেই।");
@@ -629,10 +701,11 @@
         "Tool count: " + from + " → " + (from - 1),
         pdfCard ? "PDF card-ও মুছে যাবে" : "PDF card ছিল না"] };
   }
-  function reorderTool(html, repoUrl, dir) {
+  function reorderTool(html, repoUrl, dir, name) {
     html = String(html);
     var tools = parseTools(html);
-    var i = tools.findIndex(function (t) { return t.repoUrl === repoUrl; });
+    var cur = findTool(tools, repoUrl, name);
+    var i = cur ? tools.indexOf(cur) : -1;
     var j = i + (dir < 0 ? -1 : 1);
     if (i < 0 || j < 0 || j >= tools.length) {
       throw new Error("আর সরানো যাবে না।");
@@ -1081,6 +1154,8 @@
     buildToolCard: buildToolCard, buildPdfCard: buildPdfCard,
     insertTool: insertTool, validateNotice: validateNotice,
     normalizeCategory: normalizeCategory,
+    normalizeDetails: normalizeDetails,
+    validToolImage: validToolImage,
     normalizeTelegramUsername: normalizeTelegramUsername,
     cleanNoticeCard: cleanNoticeCard,
     validateNoticeCard: validateNoticeCard,
@@ -1450,22 +1525,11 @@
   });
 
   $("noticeCardImageFile").addEventListener("change", function () {
-    var file = this.files[0];
     noticeCardImageData = null;
-    if (!file) { renderNoticeCard(); return; }
-    var err = validateImageFile(file.name, file.size, file.type);
-    if (err) { msg("globalMsg", err); this.value = ""; return; }
-    fileToBase64(file).then(function (b64) {
-      noticeCardImageData = { name: file.name, base64: b64,
-        type: file.type };
-      $("noticeCardImagePreview").innerHTML =
-        '<img class="img-preview" src="data:' + file.type +
-        ";base64," + b64 + '" alt="">' +
-        '<p class="hint">নতুন ছবি বেছে নিয়েছো — সেভ করলেই ' +
-        "ওয়েবসাইটে উঠবে।</p>";
-      msg("globalMsg", "");
-    }).catch(function () {
-      msg("globalMsg", "ছবিটা পড়া যায়নি, আবার বেছে নাও।");
+    if (!this.files[0]) { renderNoticeCard(); return; }
+    pickImage(this, "noticeCardImagePreview", function (data) {
+      noticeCardImageData = data;
+      if (!data) renderNoticeCard();
     });
   });
 
@@ -1547,8 +1611,20 @@
   });
 
   /* ----- add tool ----- */
+  var toolImageData = null;
+  $("toolImageFile").addEventListener("change", function () {
+    toolImageData = null;
+    if (!this.files[0]) {
+      $("toolImagePreview").innerHTML = "";
+      return;
+    }
+    pickImage(this, "toolImagePreview", function (data) {
+      toolImageData = data;
+    });
+  });
   $("toolPreviewBtn").addEventListener("click", function () {
-    var repo = validateRepoUrl($("toolRepo").value);
+    var repo = $("toolRepo").value.trim()
+      ? validateRepoUrl($("toolRepo").value) : { ok: true, url: "" };
     if (!repo.ok) { msg("globalMsg", repo.error); return; }
     var pdf = normalizePdfPath($("toolPdf").value);
     if (!pdf.ok) { msg("globalMsg", pdf.error); return; }
@@ -1572,6 +1648,12 @@
       pdfPath: pdf.path,
       pdfDescription: $("toolPdfDesc").value.trim(),
       language: $("toolLang").value.trim(),
+      details: normalizeDetails($("toolDetails").value),
+      image: toolImageData
+        ? "tools/" + slugify($("toolName").value) + "." +
+          toolImageData.name.split(".").pop().toLowerCase()
+            .replace("jpeg", "jpg")
+        : "",
       tags: $("toolTags").value.split(",").map(function (t) {
         return t.trim();
       }).filter(Boolean),
@@ -1602,10 +1684,19 @@
                   res.from, res.to);
                 var data = updateNoticeCount(
                   JSON.parse(files["data/site.json"]), res.from, res.to);
-                return { "index.html": res.html, "script.js": scr.js,
+                var out = { "index.html": res.html, "script.js": scr.js,
                   "data/site.json": JSON.stringify(data, null, 2) + "\n" };
+                if (toolImageData && tool.image) {
+                  out[tool.image] = { base64: toolImageData.base64 };
+                }
+                return out;
               }, "Admin panel: add tool " + tool.name + " " +
-                tool.version);
+                tool.version).then(function (commit) {
+                toolImageData = null;
+                $("toolImageFile").value = "";
+                $("toolImagePreview").innerHTML = "";
+                return commit;
+              });
           });
         msg("globalMsg", "");
       }).catch(function (e) {
@@ -1680,6 +1771,69 @@
       };
       r.onerror = reject;
       r.readAsDataURL(file);
+    });
+  }
+  /* Big picture? Shrink it in the browser (max 1600px, JPEG)
+     so a phone photo of any size uploads fast and the website
+     stays light. Small pictures keep their original quality. */
+  function fileToImageData(file) {
+    if (file.size <= 2 * 1024 * 1024) {
+      return fileToBase64(file).then(function (b64) {
+        return { name: file.name, base64: b64, type: file.type,
+          compressed: false };
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, 1600 /
+            Math.max(img.naturalWidth, img.naturalHeight));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1,
+            Math.round(img.naturalWidth * scale));
+          canvas.height = Math.max(1,
+            Math.round(img.naturalHeight * scale));
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#0d1522";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          URL.revokeObjectURL(url);
+          resolve({
+            name: file.name.replace(/\.[^.]+$/, "") + ".jpg",
+            base64: dataUrl.split(",")[1] || "",
+            type: "image/jpeg", compressed: true
+          });
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("image load failed"));
+      };
+      img.src = url;
+    });
+  }
+  function pickImage(input, previewId, done) {
+    var file = input.files[0];
+    if (!file) { done(null); return; }
+    var err = validateImageFile(file.name, file.size, file.type, 15);
+    if (err) {
+      msg("globalMsg", err); input.value = ""; done(null); return;
+    }
+    fileToImageData(file).then(function (data) {
+      $(previewId).innerHTML =
+        '<img class="img-preview" src="data:' + data.type +
+        ";base64," + data.base64 + '" alt="">' +
+        '<p class="hint">' + (data.compressed
+          ? "বড় ছবি ছিল — panel নিজে ছোট করে নিয়েছে। "
+          : "") + "সেভ করলেই ওয়েবসাইটে উঠবে।</p>";
+      msg("globalMsg", "");
+      done(data);
+    }).catch(function () {
+      msg("globalMsg", "ছবিটা পড়া যায়নি, আবার বেছে নাও।");
+      done(null);
     });
   }
   function refreshAll() {
@@ -1761,7 +1915,29 @@
         '" placeholder="যেমন: Paid Tools"></label>' +
       '<label>বর্ণনা<textarea id="' + prefix + 'Desc" rows="4">' +
         escapeHtml(tool.description) + "</textarea></label>" +
-      '<label>GitHub link<input id="' + prefix + 'Repo" value="' +
+      '<label>বিস্তারিত / Details (প্রতি লাইনে একটা point — ' +
+        'Details button-এ tap করলে দেখাবে)<textarea id="' + prefix +
+        'Details" rows="5" placeholder="Feature one\nFeature two">' +
+        escapeHtml((tool.details || []).join("\n")) +
+        "</textarea></label>" +
+      '<label>Tool-এর ছবি (paid tool-এর pic — বড় ছবিও চলবে, ' +
+        'panel নিজে ছোট করে নেবে)<input id="' + prefix +
+        'ImageFile" type="file" ' +
+        'accept="image/jpeg,image/png,image/webp"></label>' +
+      '<div id="' + prefix + 'ImagePreview">' +
+        (tool.image
+          ? '<img class="img-preview" src="../' +
+            escapeHtml(tool.image) + '" alt="">' +
+            '<p class="hint">এখনকার ছবি: ' + escapeHtml(tool.image) +
+            "</p>"
+          : '<p class="hint">এখনো কোনো ছবি দেওয়া হয়নি।</p>') +
+        "</div>" +
+      (tool.image
+        ? '<label class="check"><input type="checkbox" id="' + prefix +
+          'RemoveImage"> ছবিটা মুছে ফেলো</label>'
+        : "") +
+      '<label>GitHub link (paid tool হলে খালি রাখো)<input id="' +
+        prefix + 'Repo" value="' +
         escapeHtml(tool.repoUrl) + '"></label>' +
       '<label>YouTube video link<input id="' + prefix +
         'Youtube" value="' + escapeHtml(tool.youtubeUrl || "") +
@@ -1802,7 +1978,8 @@
           CATEGORIES[tool.category] || tool.category) +
         (tool.developer ? " · Developer: " +
           escapeHtml(tool.developer) : "") + "</p><p>" +
-        escapeHtml(tool.repoUrl) + '</p><div class="row">' +
+        escapeHtml(tool.repoUrl || "Paid tool — GitHub link নেই") +
+        '</p><div class="row">' +
         '<button class="btn cyan small" data-act="edit">Edit</button>' +
         '<button class="btn ghost small" data-act="up">⬆ উপরে</button>' +
         '<button class="btn ghost small" data-act="down">⬇ নিচে</button>' +
@@ -1814,8 +1991,17 @@
         $("teCancel").onclick = function () {
           $("toolEditBox").innerHTML = "";
         };
+        var editImageData = null;
+        $("teImageFile").addEventListener("change", function () {
+          editImageData = null;
+          if (!this.files[0]) return;
+          pickImage(this, "teImagePreview", function (data) {
+            editImageData = data;
+          });
+        });
         $("teSave").onclick = function () {
-          var repo = validateRepoUrl($("teRepo").value);
+          var repo = $("teRepo").value.trim()
+            ? validateRepoUrl($("teRepo").value) : { ok: true, url: "" };
           if (!repo.ok) { msg("globalMsg", repo.error); return; }
           var pdf = normalizePdfPath($("tePdf").value);
           if (!pdf.ok) { msg("globalMsg", pdf.error); return; }
@@ -1841,18 +2027,36 @@
               return t.trim();
             }).filter(Boolean),
             language: $("teLang").value.trim(),
+            details: normalizeDetails($("teDetails").value),
+            image: ($("teRemoveImage") && $("teRemoveImage").checked)
+              ? ""
+              : editImageData
+                ? "tools/" + slugify($("teName").value) + "." +
+                  editImageData.name.split(".").pop().toLowerCase()
+                    .replace("jpeg", "jpg")
+                : (tool.image || ""),
             isNew: $("teNew").checked
           };
+          var extraFiles = {};
+          if (editImageData && updated.image) {
+            extraFiles[updated.image] =
+              { base64: editImageData.base64 };
+          }
           if (!updated.name || !updated.version || !updated.description) {
             msg("globalMsg", "নাম, version, বর্ণনা লাগবেই।"); return;
           }
           saveIndex(function (html) {
             if (updated.isNew) html = removeBadge(html);
-            return updateTool(html, tool.repoUrl, updated);
+            return updateTool(html, tool.repoUrl, updated, tool.name);
           }, "Admin panel: update tool " + updated.name,
             "Tool আপডেট করবে?",
             [updated.name + " " + updated.version,
-             "GitHub: " + updated.repoUrl,
+             updated.repoUrl ? "GitHub: " + updated.repoUrl
+               : "GitHub button থাকবে না (paid tool)",
+             updated.image ? "ছবি: " + updated.image : "ছবি থাকবে না",
+             updated.details.length
+               ? "বিস্তারিত: " + updated.details.length + "টি point"
+               : "বিস্তারিত থাকবে না",
              updated.youtubeUrl
                ? "YouTube: " + updated.youtubeUrl
                : "YouTube button থাকবে না",
@@ -1863,11 +2067,14 @@
                ? "Facebook: " + updated.facebookUrl
                : "Facebook button থাকবে না"],
             '<div class="preview-card">' +
-              buildToolCard(updated) + "</div>");
+              buildToolCard(updated) + "</div>", "",
+            Object.keys(extraFiles).length ? extraFiles : null);
         };
       };
       item.querySelector('[data-act="del"]').onclick = function () {
-        saveIndex(function (html) { return deleteTool(html, tool.repoUrl); },
+        saveIndex(function (html) {
+            return deleteTool(html, tool.repoUrl, tool.name);
+          },
           "Admin panel: delete tool " + tool.name,
           "⚠️ Tool delete করবে?",
           [tool.name + " ওয়েবসাইট থেকে মুছে যাবে",
@@ -1877,7 +2084,8 @@
       ["up", "down"].forEach(function (act) {
         item.querySelector('[data-act="' + act + '"]').onclick = function () {
           saveIndex(function (html) {
-            return reorderTool(html, tool.repoUrl, act === "up" ? -1 : 1);
+            return reorderTool(html, tool.repoUrl,
+              act === "up" ? -1 : 1, tool.name);
           }, "Admin panel: reorder tool " + tool.name,
             "Tool সরাবে?", [tool.name + (act === "up" ? " উপরে" : " নিচে") +
               " সরবে"]);

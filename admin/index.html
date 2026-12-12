@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>DARK IBRAHIM Admin Panel</title>
 <link rel="icon" href="../logo.jpg">
-<link rel="stylesheet" href="admin.css?v=20261212-4">
+<link rel="stylesheet" href="admin.css?v=20261212-5">
 </head>
 <body>
 <header class="top">
@@ -139,7 +139,8 @@
         <textarea id="noticeCardDesc" rows="3"
           placeholder="What this tool offers, in simple English."></textarea>
       </label>
-      <label>Tool-এর ছবি upload (JPG/PNG/WebP, সর্বোচ্চ 2MB)
+      <label>Tool-এর ছবি upload (JPG/PNG/WebP — বড় ছবিও চলবে,
+        panel নিজে ছোট করে নেবে)
         <input id="noticeCardImageFile" type="file"
           accept="image/jpeg,image/png,image/webp">
       </label>
@@ -178,8 +179,9 @@
 
     <section class="card" data-panel="tools">
       <h2>🛠️ নতুন tool যোগ করো</h2>
-      <p class="hint">আগে GitHub-এ tool-এর repo থাকতে হবে। সেভ করলে
-      card যোগ হবে আর tool count নিজে নিজে বেড়ে যাবে।</p>
+      <p class="hint">সেভ করলে card যোগ হবে আর tool count নিজে নিজে
+      বেড়ে যাবে। Paid tool হলে GitHub link খালি রাখো — ছবি,
+      বিস্তারিত আর Telegram contact দিলেই হবে।</p>
       <label>Tool-এর নাম *
         <input id="toolName" type="text" placeholder="MY-NEW-TOOL">
       </label>
@@ -207,7 +209,18 @@
         <textarea id="toolDesc" rows="4"
           placeholder="What this tool does, in simple English."></textarea>
       </label>
-      <label>GitHub repo link *
+      <label>বিস্তারিত / Details (প্রতি লাইনে একটা point —
+        ওয়েবসাইটে Details button-এ tap করলে দেখাবে)
+        <textarea id="toolDetails" rows="5"
+          placeholder="Feature one&#10;Feature two&#10;Feature three"></textarea>
+      </label>
+      <label>Tool-এর ছবি / pic (paid tool-এর জন্য — বড় ছবিও
+        চলবে, panel নিজে ছোট করে নেবে)
+        <input id="toolImageFile" type="file"
+          accept="image/jpeg,image/png,image/webp">
+      </label>
+      <div id="toolImagePreview"></div>
+      <label>GitHub repo link (paid tool হলে খালি রাখো)
         <input id="toolRepo" type="url"
           placeholder="https://github.com/OWNER/my-new-tool (যেকোনো owner)">
       </label>
@@ -415,6 +428,6 @@
 </main>
 
 <footer>DARK IBRAHIM · শুধু নিজের জন্য · Token এই browser-এর বাইরে যায় না</footer>
-<script src="admin.js?v=20261212-4"></script>
+<script src="admin.js?v=20261212-5"></script>
 </body>
 </html>

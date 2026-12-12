@@ -623,8 +623,8 @@ t("tool and PDF ratings are separate pools with visible counts", () => {
   assert.ok(scriptJs.includes("star-count"));
   assert.ok(scriptJs.includes("No ratings yet"));
   assert.ok(scriptJs.includes('"rating-global-" + value'));
-  assert.ok(indexHtml.includes("script.js?v=20261212-2"));
-  assert.ok(indexHtml.includes("style.css?v=20261212-2"));
+  assert.ok(indexHtml.includes("script.js?v=20261212-3"));
+  assert.ok(indexHtml.includes("style.css?v=20261212-3"));
 });
 
 t("category: Other Tools + custom category name", () => {
@@ -727,6 +727,70 @@ t("language optional: blank means no language badge", () => {
   });
   assert.ok(withLang.includes('class="lang"'));
   assert.ok(withLang.includes("Rust"));
+});
+
+t("paid tool: picture + details toggle + no GitHub repo", () => {
+  const tool = {
+    name: "ISF PREMIUM", version: "v1.0.0", category: "other",
+    customCategory: "Paid Tools",
+    description: "Premium edition.",
+    details: "60+ tools\nPriority support\n\nPrivate group",
+    image: "tools/isf-premium.jpg",
+    repoUrl: "", telegramUrl: "https://t.me/Hunter_1B4H14",
+    pdfPath: "", tags: ["Paid"], language: "", isNew: true
+  };
+  const card = L.buildToolCard(tool);
+  assert.ok(card.includes(
+    '<img class="project-thumb" src="tools/isf-premium.jpg"'));
+  assert.ok(card.includes('class="btn btn-ghost btn-small details-toggle"'));
+  assert.ok(card.includes('data-target="details-isf-premium"'));
+  assert.ok(card.includes("<li>60+ tools</li>"));
+  assert.ok(card.includes("<li>Private group</li>"));
+  assert.ok(!card.includes("GitHub →"), "no GitHub button for paid tool");
+  assert.ok(card.includes("telegram-link"));
+  const added = L.insertTool(indexHtml, tool);
+  assert.strictEqual(L.parseToolCount(added.html), 36);
+  const parsed = L.parseTools(added.html)
+    .find((x) => x.name === "ISF PREMIUM");
+  assert.strictEqual(parsed.image, "tools/isf-premium.jpg");
+  assert.deepStrictEqual(parsed.details,
+    ["60+ tools", "Priority support", "Private group"]);
+  assert.strictEqual(parsed.repoUrl, "");
+  assert.strictEqual(parsed.categoryLabel, "Paid Tools");
+  // edit + delete + reorder find it by name (no repo)
+  const edited = L.updateTool(added.html, "",
+    Object.assign({}, tool, { version: "v1.1.0",
+      details: ["New point"] }), "ISF PREMIUM");
+  const reparsed = L.parseTools(edited.html)
+    .find((x) => x.name === "ISF PREMIUM");
+  assert.strictEqual(reparsed.version, "v1.1.0");
+  assert.deepStrictEqual(reparsed.details, ["New point"]);
+  assert.strictEqual(reparsed.image, "tools/isf-premium.jpg");
+  const removed = L.deleteTool(edited.html, "", "ISF PREMIUM");
+  assert.strictEqual(L.parseToolCount(removed.html), 35);
+  assert.throws(() => L.insertTool(added.html, tool), /আগেই/);
+  // website side: toggle script + styles + admin fields
+  assert.ok(scriptJs.includes('querySelectorAll(".details-toggle")'));
+  const styleCss = fs.readFileSync(
+    path.join(__dirname, "..", "style.css"), "utf8");
+  assert.ok(styleCss.includes(".project-thumb"));
+  assert.ok(styleCss.includes(".project-details.is-hidden"));
+  const adminHtml = fs.readFileSync(
+    path.join(__dirname, "index.html"), "utf8");
+  assert.ok(adminHtml.includes('id="toolImageFile"'));
+  assert.ok(adminHtml.includes('id="toolDetails"'));
+});
+
+t("big pictures: 15MB accepted for card/tool, compressed in panel", () => {
+  assert.strictEqual(
+    L.validateImageFile("pic.jpg", 8 * 1024 * 1024, "image/jpeg", 15), "");
+  assert.ok(L.validateImageFile(
+    "pic.jpg", 20 * 1024 * 1024, "image/jpeg", 15));
+  assert.ok(L.validateImageFile("pic.jpg", 3 * 1024 * 1024, "image/jpeg"));
+  const adminJs = fs.readFileSync(
+    path.join(__dirname, "admin.js"), "utf8");
+  assert.ok(adminJs.includes("fileToImageData"));
+  assert.ok(adminJs.includes('toDataURL("image/jpeg", 0.85)'));
 });
 
 console.log("\n" + passed + " tests passed");
