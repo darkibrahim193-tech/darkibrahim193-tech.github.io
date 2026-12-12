@@ -1206,6 +1206,9 @@
     var el = $(id);
     el.textContent = text || "";
     el.className = "msg" + (text ? (ok ? " ok" : " err") : "");
+    if (text) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   }
   function busy(btn, on, label) {
     btn.disabled = on;
