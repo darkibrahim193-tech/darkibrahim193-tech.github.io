@@ -1208,6 +1208,9 @@
     el.className = "msg" + (text ? (ok ? " ok" : " err") : "");
     if (text) {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (id === "globalMsg" && !ok) {
+        showPopup(false, "সেভ হয়নি ⚠️", text);
+      }
     }
   }
   function busy(btn, on, label) {
@@ -1352,10 +1355,30 @@
     $("confirmBox").scrollIntoView({ behavior: "smooth" });
   }
 
+  function showPopup(ok, title, text) {
+    $("popupIcon").textContent = ok ? "✅" : "⚠️";
+    $("popupTitle").textContent = title;
+    $("popupText").textContent = text;
+    $("popupSiteBtn").style.display = ok ? "" : "none";
+    show("popupOverlay", true);
+    $("popupCloseBtn").focus();
+  }
+  function hidePopup() { show("popupOverlay", false); }
+  $("popupCloseBtn").addEventListener("click", hidePopup);
+  $("popupOverlay").addEventListener("click", function (e) {
+    if (e.target === this) hidePopup();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") hidePopup();
+  });
+
   function done(commit) {
     show("confirmBox", false);
     msg("globalMsg", "সেভ হয়েছে ✅ Live হতে ১–২ মিনিট লাগতে পারে। " +
       "Commit: " + commit.html_url, true);
+    showPopup(true, "সেভ হয়েছে ✅",
+      "তোমার পরিবর্তন GitHub-এ সেভ হয়ে গেছে। " +
+      "ওয়েবসাইটে live হতে ১–২ মিনিট লাগতে পারে।");
     loadDashboard();
     loadSiteData();
     refreshAll().catch(function () {});

@@ -299,3 +299,32 @@ footer { color: #6e819c; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+
+/* Save confirmation popup */
+.popup-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(3, 6, 11, .72);
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+}
+.popup-card {
+  width: 100%; max-width: 400px; text-align: center;
+  background: linear-gradient(180deg, #14213a, #0d1522);
+  border: 1px solid rgba(240,170,60,.55); border-radius: 20px;
+  padding: 28px 22px 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  animation: popup-in .18s ease-out;
+}
+@keyframes popup-in {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+.popup-icon { font-size: 3rem; line-height: 1.15; }
+.popup-card h2 { margin: 8px 0 6px; font-size: 1.35rem; }
+.popup-card p { color: var(--muted); margin: 0 0 8px; }
+.popup-actions { justify-content: center; margin-top: 14px; }
+.popup-actions .btn { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .popup-card { animation: none; }
+}
