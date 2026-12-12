@@ -623,8 +623,8 @@ t("tool and PDF ratings are separate pools with visible counts", () => {
   assert.ok(scriptJs.includes("star-count"));
   assert.ok(scriptJs.includes("No ratings yet"));
   assert.ok(scriptJs.includes('"rating-global-" + value'));
-  assert.ok(indexHtml.includes("script.js?v=20261212-3"));
-  assert.ok(indexHtml.includes("style.css?v=20261212-3"));
+  assert.ok(indexHtml.includes("script.js?v=20261212-4"));
+  assert.ok(indexHtml.includes("style.css?v=20261212-4"));
 });
 
 t("category: Other Tools + custom category name", () => {
@@ -691,8 +691,8 @@ t("notice card: clean/validate/telegram username", () => {
   // launch state: card off, hidden on the site, nothing shown yet
   assert.strictEqual(siteJson.noticeCard.enabled, false);
   assert.strictEqual(L.validateNoticeCard(siteJson.noticeCard), "");
-  assert.ok(indexHtml.includes('id="noticeCard" hidden'));
-  assert.ok(scriptJs.includes("applyNoticeCard(data.noticeCard)"));
+  assert.ok(indexHtml.includes('id="noticeCards"'));
+  assert.ok(scriptJs.includes("applyNoticeCards(data)"));
   const adminHtml = fs.readFileSync(
     path.join(__dirname, "index.html"), "utf8");
   assert.ok(adminHtml.includes('id="noticeCardImageFile"'));
@@ -701,8 +701,8 @@ t("notice card: clean/validate/telegram username", () => {
   assert.ok(adminHtml.includes('id="toolCustomCategory"'));
   // card sits under the notice banner, before the mentor section
   assert.ok(indexHtml.indexOf('id="noticeBanner"') <
-    indexHtml.indexOf('id="noticeCard"'));
-  assert.ok(indexHtml.indexOf('id="noticeCard"') <
+    indexHtml.indexOf('id="noticeCards"'));
+  assert.ok(indexHtml.indexOf('id="noticeCards"') <
     indexHtml.indexOf('id="mentor"'));
 });
 
@@ -793,4 +793,21 @@ t("big pictures: 15MB accepted for card/tool, compressed in panel", () => {
   assert.ok(adminJs.includes('toDataURL("image/jpeg", 0.85)'));
 });
 
+t("notice cards: more than one tool card under the notice", () => {
+  const adminJs = fs.readFileSync(
+    path.join(__dirname, "admin.js"), "utf8");
+  assert.ok(indexHtml.includes('id="noticeCards"'));
+  assert.ok(scriptJs.includes("applyNoticeCards(data)"));
+  assert.ok(scriptJs.includes("data.noticeCards"));
+  const adminHtml = fs.readFileSync(
+    path.join(__dirname, "index.html"), "utf8");
+  assert.ok(adminHtml.includes('id="noticeCardList"'));
+  assert.ok(adminHtml.includes('id="noticeCardNewBtn"'));
+  assert.ok(adminJs.includes("data.noticeCards = list"));
+  assert.ok(adminJs.includes("list.push(card)"));
+  assert.ok(adminJs.includes("data-nc-edit"));
+  assert.ok(adminJs.includes("data-nc-del"));
+});
+
 console.log("\n" + passed + " tests passed");
+

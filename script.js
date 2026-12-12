@@ -104,51 +104,70 @@
         p.appendChild(document.createTextNode(notice.text));
       }
     }
-    /* Tool card under the notice (admin panel): picture, name
-       and a Telegram contact button. Hidden unless switched on
-       there with a name. */
-    function applyNoticeCard(card) {
-      var el = document.getElementById("noticeCard");
-      if (!el || !card || typeof card !== "object") return;
-      var name = typeof card.name === "string" ? card.name.trim() : "";
-      if (card.enabled !== true || !name) {
-        el.hidden = true;
-        return;
-      }
-      document.getElementById("noticeCardName").textContent = name;
-      var badge = document.getElementById("noticeCardBadge");
-      badge.textContent = typeof card.badge === "string"
-        ? card.badge.trim() : "";
-      badge.hidden = !badge.textContent;
-      var desc = document.getElementById("noticeCardDesc");
-      desc.textContent = typeof card.description === "string"
-        ? card.description.trim() : "";
-      desc.hidden = !desc.textContent;
-      var img = document.getElementById("noticeCardImage");
-      var image = typeof card.image === "string" ? card.image.trim() : "";
-      if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(image)) {
-        img.src = image;
-        img.alt = name;
-        img.hidden = false;
-      } else {
-        img.hidden = true;
-        img.removeAttribute("src");
-      }
-      var contact = document.getElementById("noticeCardContact");
-      var username = typeof card.telegramUsername === "string"
-        ? card.telegramUsername.trim().replace(/^@/, "") : "";
-      if (/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)) {
-        contact.href = "https://t.me/" + username + "?text=" +
-          encodeURIComponent("Assalamu alaikum, I want to know " +
-            "about " + name + ".");
-        contact.textContent = (typeof card.contactLabel === "string" &&
-          card.contactLabel.trim()
-          ? card.contactLabel.trim() : "Contact on Telegram") + " ↗";
-        contact.hidden = false;
-      } else {
-        contact.hidden = true;
-      }
-      el.hidden = false;
+    /* Tool cards under the notice (admin panel): picture, name
+       and a Telegram contact button each. As many cards as he
+       adds there; each hidden unless switched on with a name. */
+    function applyNoticeCards(data) {
+      var wrap = document.getElementById("noticeCards");
+      if (!wrap || !data) return;
+      var cards = Array.isArray(data.noticeCards) &&
+          data.noticeCards.length
+        ? data.noticeCards
+        : (data.noticeCard ? [data.noticeCard] : []);
+      wrap.textContent = "";
+      cards.forEach(function (card) {
+        if (!card || typeof card !== "object") return;
+        var name = typeof card.name === "string" ? card.name.trim() : "";
+        if (card.enabled !== true || !name) return;
+        var el = document.createElement("article");
+        el.className = "notice-card";
+        var image = typeof card.image === "string"
+          ? card.image.trim() : "";
+        if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(image)) {
+          var img = document.createElement("img");
+          img.className = "notice-card-image";
+          img.src = image;
+          img.alt = name;
+          el.appendChild(img);
+        }
+        var body = document.createElement("div");
+        body.className = "notice-card-body";
+        var badgeText = typeof card.badge === "string"
+          ? card.badge.trim() : "";
+        if (badgeText) {
+          var badge = document.createElement("span");
+          badge.className = "notice-tag";
+          badge.textContent = badgeText;
+          body.appendChild(badge);
+        }
+        var h = document.createElement("h3");
+        h.textContent = name;
+        body.appendChild(h);
+        var descText = typeof card.description === "string"
+          ? card.description.trim() : "";
+        if (descText) {
+          var desc = document.createElement("p");
+          desc.textContent = descText;
+          body.appendChild(desc);
+        }
+        var username = typeof card.telegramUsername === "string"
+          ? card.telegramUsername.trim().replace(/^@/, "") : "";
+        if (/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)) {
+          var contact = document.createElement("a");
+          contact.className = "btn btn-amber";
+          contact.href = "https://t.me/" + username + "?text=" +
+            encodeURIComponent("Assalamu alaikum, I want to know " +
+              "about " + name + ".");
+          contact.target = "_blank";
+          contact.rel = "noopener";
+          contact.textContent = (typeof card.contactLabel ===
+            "string" && card.contactLabel.trim()
+            ? card.contactLabel.trim() : "Contact on Telegram") + " ↗";
+          body.appendChild(contact);
+        }
+        el.appendChild(body);
+        wrap.appendChild(el);
+      });
     }
     /* Promo codes: section stays hidden unless at least one
        code is active and unexpired. Codes are never listed —
@@ -239,7 +258,7 @@
           if (!data) return;
           applyHero(data.hero);
           applyNotice(data.notice);
-          applyNoticeCard(data.noticeCard);
+          applyNoticeCards(data);
           applyPromo(data.promoCodes);
           if (data.texts && typeof data.texts === "object") {
             Object.keys(data.texts).forEach(function (key) {

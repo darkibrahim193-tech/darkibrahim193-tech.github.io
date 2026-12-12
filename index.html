@@ -148,7 +148,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261212-3">
+  <link rel="stylesheet" href="style.css?v=20261212-4">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -241,18 +241,10 @@
           <p id="noticeText"><strong>My previous GitHub account (@darkibrahim) was suspended</strong> on 28 November 2026 — so I rebuilt everything from scratch. Nothing was lost: all 35 tools are now live on my new account, <a href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener">darkibrahim193-tech</a>. If you followed the old account, please follow the new one.</p>
         </div>
 
-        <!-- Tool card under the notice (admin panel: ছবি + নাম +
-             Telegram contact). Hidden until switched on there. -->
-        <article class="notice-card" id="noticeCard" hidden>
-          <img class="notice-card-image" id="noticeCardImage" alt="" hidden>
-          <div class="notice-card-body">
-            <span class="notice-tag" id="noticeCardBadge" hidden></span>
-            <h3 id="noticeCardName"></h3>
-            <p id="noticeCardDesc" hidden></p>
-            <a class="btn btn-amber" id="noticeCardContact" href="#"
-              target="_blank" rel="noopener" hidden>Contact on Telegram ↗</a>
-          </div>
-        </article>
+        <!-- Tool cards under the notice (admin panel: ছবি + নাম +
+             Telegram contact). As many as he adds there; hidden
+             until switched on. -->
+        <div class="notice-cards" id="noticeCards"></div>
 
       </div>
     </section>
@@ -2263,6 +2255,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261212-3" defer></script>
+  <script src="script.js?v=20261212-4" defer></script>
 </body>
 </html>

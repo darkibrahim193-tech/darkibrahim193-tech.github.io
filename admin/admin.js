@@ -1199,6 +1199,7 @@
   try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
   var siteData = null;
   var noticeCardImageData = null; /* {name, base64, type} */
+  var editingNoticeCard = -1; /* -1 = new card, else index */
   var pending = null; /* {title, summary, previewHtml, run} */
 
   function show(id, on) { $(id).style.display = on ? "" : "none"; }
@@ -1504,11 +1505,92 @@
         escapeHtml(name) + "</option>";
     }).join("");
   }
+  function noticeCards() {
+    if (siteData && Array.isArray(siteData.noticeCards) &&
+        siteData.noticeCards.length) {
+      return siteData.noticeCards.map(cleanNoticeCard);
+    }
+    if (siteData && siteData.noticeCard) {
+      return [cleanNoticeCard(siteData.noticeCard)];
+    }
+    return [];
+  }
+  function renderNoticeCardList() {
+    var cards = noticeCards();
+    var box = $("noticeCardList");
+    if (!cards.length) {
+      box.innerHTML = '<p class="hint">এখনো কোনো card নেই। ' +
+        "নিচের form দিয়ে প্রথম card-টা বানাও।</p>";
+      return;
+    }
+    box.innerHTML = cards.map(function (card, i) {
+      return '<div class="list-item"><div><b>' +
+        escapeHtml(card.name || "(নাম নেই)") + "</b>" +
+        (card.badge ? " · " + escapeHtml(card.badge) : "") +
+        "<br><small>" + (card.enabled
+          ? "🟢 চালু — ওয়েবসাইটে দেখাচ্ছে"
+          : "⚪ বন্ধ — ওয়েবসাইটে দেখাচ্ছে না") +
+        "</small></div>" +
+        '<div class="row">' +
+        '<button class="btn ghost" type="button" ' +
+        'data-nc-edit="' + i + '">Edit</button>' +
+        '<button class="btn ghost" type="button" ' +
+        'data-nc-del="' + i + '">Delete</button>' +
+        "</div></div>";
+    }).join("");
+    Array.prototype.forEach.call(
+      box.querySelectorAll("[data-nc-edit]"), function (btn) {
+        btn.addEventListener("click", function () {
+          editingNoticeCard = Number(btn.getAttribute("data-nc-edit"));
+          noticeCardImageData = null;
+          $("noticeCardImageFile").value = "";
+          renderNoticeCard();
+          $("noticeCardEnabled").scrollIntoView(
+            { behavior: "smooth", block: "center" });
+        });
+      });
+    Array.prototype.forEach.call(
+      box.querySelectorAll("[data-nc-del]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var i = Number(btn.getAttribute("data-nc-del"));
+          var cardsNow = noticeCards();
+          var name = (cardsNow[i] || {}).name || "card";
+          askConfirm("Card delete করবে?", [
+            "Delete হবে: " + name,
+            "ওয়েবসাইট থেকে এই card-টা চলে যাবে"
+          ], "", function () {
+            return commitFiles(["data/site.json"], function (files) {
+              var data = JSON.parse(files["data/site.json"]);
+              var list = Array.isArray(data.noticeCards) &&
+                  data.noticeCards.length
+                ? data.noticeCards.map(cleanNoticeCard)
+                : data.noticeCard
+                  ? [cleanNoticeCard(data.noticeCard)] : [];
+              list.splice(i, 1);
+              data.noticeCards = list;
+              data.noticeCard = list[0] || cleanNoticeCard({});
+              siteData = data;
+              return { "data/site.json":
+                JSON.stringify(data, null, 2) + "\n" };
+            }, "Admin panel: delete notice card " + name);
+          }, name);
+        });
+      });
+  }
   function renderNoticeCard() {
-    var card = cleanNoticeCard((siteData && siteData.noticeCard) || {
+    renderNoticeCardList();
+    var cards = noticeCards();
+    var current = editingNoticeCard >= 0
+      ? cards[editingNoticeCard] : null;
+    var card = cleanNoticeCard(current || {
       toolChoice: "ISF — Paid Version", badge: "Paid Version",
       telegramUsername: "Hunter_1B4H14"
     });
+    $("noticeCardFormHint").textContent = current
+      ? "✏️ Edit করছো: " + (card.name || "card")
+      : "➕ নতুন card বানাচ্ছো";
+    $("noticeCardSaveBtn").textContent = current
+      ? "Card সেভ করো" : "নতুন card যোগ করো";
     $("noticeCardEnabled").checked = card.enabled;
     renderNoticeCardTools();
     $("noticeCardTool").value = card.toolChoice || "ISF — Paid Version";
@@ -1587,14 +1669,30 @@
     });
   });
 
+  $("noticeCardNewBtn").addEventListener("click", function () {
+    editingNoticeCard = -1;
+    noticeCardImageData = null;
+    $("noticeCardImageFile").value = "";
+    renderNoticeCard();
+    $("noticeCardEnabled").scrollIntoView(
+      { behavior: "smooth", block: "center" });
+  });
+
   $("noticeCardSaveBtn").addEventListener("click", function () {
-    var existing = cleanNoticeCard(
-      (siteData && siteData.noticeCard) || {});
+    var cardsBefore = noticeCards();
+    var existing = editingNoticeCard >= 0
+      ? cleanNoticeCard(cardsBefore[editingNoticeCard] || {})
+      : cleanNoticeCard({});
     var imagePath = existing.image;
     if (noticeCardImageData) {
       var ext = noticeCardImageData.name.split(".").pop().toLowerCase();
-      imagePath = "notice-card." + (ext === "jpeg" ? "jpg" : ext);
+      var slug = slugify($("noticeCardCustomName").value ||
+        $("noticeCardTool").value) || "tool";
+      imagePath = "notice-card-" + slug + "-" +
+        Date.now().toString(36) + "." +
+        (ext === "jpeg" ? "jpg" : ext);
     }
+    var editIndex = editingNoticeCard;
     var card = cleanNoticeCard({
       enabled: $("noticeCardEnabled").checked,
       toolChoice: $("noticeCardTool").value,
@@ -1620,7 +1718,9 @@
         ? "<p>" + escapeHtml(card.description) + "</p>" : "") +
       "<p>✈ " + escapeHtml(card.contactLabel) + " — @" +
       escapeHtml(card.telegramUsername) + "</p></div>";
-    askConfirm("Notice-এর নিচের card সেভ করবে?", [
+    askConfirm(editIndex >= 0
+      ? "Notice-এর নিচের card সেভ করবে?"
+      : "নতুন card যোগ করবে?", [
       "Card " + (card.enabled
         ? "চালু থাকবে — notice-এর নিচে দেখাবে"
         : "বন্ধ থাকবে — ওয়েবসাইটে দেখাবে না"),
@@ -1633,15 +1733,29 @@
     ], preview, function () {
       return commitFiles(["data/site.json"], function (files) {
         var data = JSON.parse(files["data/site.json"]);
-        data.noticeCard = card;
+        var list = Array.isArray(data.noticeCards) &&
+            data.noticeCards.length
+          ? data.noticeCards.map(cleanNoticeCard)
+          : data.noticeCard
+            ? [cleanNoticeCard(data.noticeCard)] : [];
+        if (editIndex >= 0 && editIndex < list.length) {
+          list[editIndex] = card;
+        } else {
+          list.push(card);
+        }
+        data.noticeCards = list;
+        data.noticeCard = list[0];
         siteData = data;
         var out = { "data/site.json":
           JSON.stringify(data, null, 2) + "\n" };
         if (imageData) out[imagePath] = { base64: imageData.base64 };
         return out;
-      }, "Admin panel: update notice card").then(function (commit) {
+      }, "Admin panel: " + (editIndex >= 0
+        ? "update" : "add") + " notice card " + card.name)
+      .then(function (commit) {
         noticeCardImageData = null;
         $("noticeCardImageFile").value = "";
+        editingNoticeCard = -1;
         return commit;
       });
     });

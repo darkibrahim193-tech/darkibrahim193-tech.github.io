@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>DARK IBRAHIM Admin Panel</title>
 <link rel="icon" href="../logo.jpg">
-<link rel="stylesheet" href="admin.css?v=20261212-8">
+<link rel="stylesheet" href="admin.css?v=20261212-9">
 </head>
 <body>
 <header class="top">
@@ -112,10 +112,14 @@
 
     <section class="card" data-panel="texts">
       <h2>🃏 Notice-এর নিচের Card — Tool-এর ছবি + Contact</h2>
-      <p class="hint">ISF paid version-এর মতো কোনো tool-এর ছবি,
+      <p class="hint">ISF paid version-এর মতো tool-এর ছবি,
       নাম আর Telegram contact button notice-এর ঠিক নিচে দেখাবে।
-      বন্ধ রাখলে ওয়েবসাইটে কিছুই দেখাবে না — আগে ছবি দিয়ে
-      সাজিয়ে রাখো, পরে চালু করো।</p>
+      <b>একটার বেশি card-ও যোগ করা যাবে</b> — প্রতিটা tool-এর
+      জন্য আলাদা card। বন্ধ রাখলে ওয়েবসাইটে দেখাবে না।</p>
+      <div id="noticeCardList"></div>
+      <button id="noticeCardNewBtn" class="btn ghost" type="button">
+        ➕ নতুন card যোগ করো</button>
+      <p class="hint" id="noticeCardFormHint"></p>
       <label class="check">
         <input id="noticeCardEnabled" type="checkbox">
         Card চালু রাখো (ওয়েবসাইটে দেখাবে)
@@ -444,6 +448,6 @@
 </div>
 
 <footer>DARK IBRAHIM · শুধু নিজের জন্য · Token এই browser-এর বাইরে যায় না</footer>
-<script src="admin.js?v=20261212-8"></script>
+<script src="admin.js?v=20261212-9"></script>
 </body>
 </html>

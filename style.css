@@ -679,6 +679,8 @@ section { padding: 7rem 0; }
 }
 
 /* Tool card under the notice (admin panel) */
+.notice-cards { display: grid; gap: 1rem; }
+.notice-cards:empty { display: none; }
 .notice-card {
   margin-top: 1rem;
   display: flex;
