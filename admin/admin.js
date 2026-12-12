@@ -1225,6 +1225,7 @@
       "X-GitHub-Api-Version": "2022-11-28"
     };
     if (token) headers.Authorization = "Bearer " + token;
+    if (options.body) headers["Content-Type"] = "application/json";
     return fetch(API + path, {
       method: options.method || "GET",
       headers: headers,
@@ -1243,18 +1244,22 @@
   }
 
   function friendlyError(e) {
+    var detail = e && e.status
+      ? " (GitHub: HTTP " + e.status + " — " + e.message + ")" : "";
     if (e && (e.status === 401 || e.status === 403)) {
-      return "Token কাজ করছে না — মেয়াদ শেষ বা permission কম। " +
-        "নতুন token বানিয়ে আবার login করো।";
+      return "Token দিয়ে লেখা যাচ্ছে না — token-এ Contents " +
+        "Read and write permission নেই, বা মেয়াদ শেষ। " +
+        "নতুন token বানিয়ে আবার login করো।" + detail;
     }
     if (e && e.status === 404) {
       return "GitHub-এ খুঁজে পাওয়া যায়নি। Token-এ এই repo-র " +
-        "access দেওয়া আছে কিনা দেখো।";
+        "access দেওয়া আছে কিনা দেখো।" + detail;
     }
     if (e && e.status === 409) {
-      return "ওয়েবসাইট অন্য জায়গা থেকে বদলে গেছে। আবার চেষ্টা করো।";
+      return "ওয়েবসাইট অন্য জায়গা থেকে বদলে গেছে। আবার চেষ্টা করো।" +
+        detail;
     }
-    return "সমস্যা হয়েছে: " + ((e && e.message) || e);
+    return "সমস্যা হয়েছে: " + ((e && e.message) || e) + detail;
   }
 
   function b64decodeUtf8(b64) {
@@ -1399,9 +1404,32 @@
     });
   }
 
+  var writeChecked = false;
+  function checkWritePermission() {
+    if (writeChecked || !token) return;
+    writeChecked = true;
+    api("/repos/" + OWNER + "/" + REPO + "/git/blobs", {
+      method: "POST",
+      body: { content: b64encodeUtf8(
+        "DARK IBRAHIM admin panel permission check"),
+        encoding: "base64" }
+    }).catch(function (e) {
+      if (e && (e.status === 401 || e.status === 403 ||
+          e.status === 404)) {
+        msg("globalMsg", "⚠️ তোমার token দিয়ে শুধু পড়া যায়, " +
+          "সেভ করা যাবে না। GitHub-এ নতুন fine-grained token " +
+          "বানাও: শুধু এই repo, Contents = Read and write। " +
+          "তারপর panel থেকে Logout করে নতুন token দিয়ে " +
+          "login করো।" + " (GitHub: HTTP " + e.status + " — " +
+          e.message + ")");
+      }
+    });
+  }
+
   function enterPanel() {
     show("loginBox", false);
     show("panelBox", true);
+    checkWritePermission();
     loadDashboard();
     loadSiteData();
     refreshAll().catch(function (e) {
