@@ -749,9 +749,14 @@
       avgEl.textContent = footerRating.count
         ? (footerRating.sum / footerRating.count).toFixed(1) + " / 5" : "—";
       countEl.textContent = fmt(footerRating.count);
-      storageSet("localStorage", "di-footer-rating", JSON.stringify({
-        count: footerRating.count, sum: footerRating.sum, ts: Date.now()
-      }));
+      /* Never cache a zero: a slow/rate-limited counter read
+         resolves missing buckets as 0, and caching that zero
+         hid the real total for six hours. */
+      if (footerRating.count > 0) {
+        storageSet("localStorage", "di-footer-rating", JSON.stringify({
+          count: footerRating.count, sum: footerRating.sum, ts: Date.now()
+        }));
+      }
     }
     function paintFooterRating() {
       /* Reuse a cached footer rating for hours instead of
@@ -761,7 +766,7 @@
          fail. Fresh reads wait until the footer is seen. */
       try {
         var cached = JSON.parse(storageGet("localStorage", "di-footer-rating"));
-        if (cached && Date.now() - cached.ts < 6 * 60 * 60 * 1000) {
+        if (cached && cached.count > 0 && Date.now() - cached.ts < 6 * 60 * 60 * 1000) {
           footerRating = { count: cached.count, sum: cached.sum };
           renderFooterRating();
           return;
@@ -774,7 +779,11 @@
         fetchAverage("global").then(function (r) {
           footerRating = { count: r.count, sum: r.sum };
           renderFooterRating();
-        }).catch(function () { /* keep placeholders */ });
+          if (!r.count) { loaded = false; setTimeout(load, 15000); }
+        }).catch(function () {
+          loaded = false;
+          setTimeout(load, 15000);
+        });
       }
       var avgEl = document.getElementById("ratingAverage");
       if (avgEl && "IntersectionObserver" in window) {
@@ -835,7 +844,7 @@
         try {
           var cached = JSON.parse(
             storageGet("localStorage", "di-rating-stats-" + slug));
-          if (cached && Date.now() - cached.ts < 6 * 60 * 60 * 1000) {
+          if (cached && cached.count > 0 && Date.now() - cached.ts < 6 * 60 * 60 * 1000) {
             poolStats[slug].count = cached.count;
             poolStats[slug].sum = cached.sum;
             poolStats[slug].fresh = true;
