@@ -24,6 +24,8 @@ function applyTools(){
   });
   status.textContent='Showing '+shown+' of '+matched+' matching tools (35 total)';
   moreBtn.hidden=expanded||!!q||filter!=='all';
+  const empty=document.getElementById('toolEmpty');if(empty)empty.hidden=matched!==0;
+  const reset=document.getElementById('toolReset');if(reset)reset.hidden=!q&&filter==='all';
 }
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed','false'));
@@ -31,6 +33,12 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
 }));
 search.addEventListener('input',applyTools);
 moreBtn.addEventListener('click',()=>{expanded=true;applyTools();});
+document.getElementById('toolReset').addEventListener('click',()=>{
+  search.value='';filter='all';expanded=false;
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter==='all')));
+  applyTools();search.focus();
+});
+search.addEventListener('keydown',e=>{if(e.key==='Escape'&&search.value){search.value='';applyTools();}});
 applyTools();
 /* Reveal on scroll (content stays visible without JS) */
 if('IntersectionObserver' in window){
@@ -41,7 +49,8 @@ document.getElementById('year').textContent=new Date().getFullYear();
 /* Inquiry form: validate, copy with fallback, never sends data */
 function inquiryText(){
   const s=document.getElementById('fService').value,n=document.getElementById('fName').value.trim(),m=document.getElementById('fMsg').value.trim();
-  return 'Hello DARK IBRAHIM,\n\nService: '+s+(n?'\nName: '+n:'')+(m?'\n\n'+m:'');
+  const em=document.getElementById('fEmail').value.trim(),sub=document.getElementById('fSubject').value.trim();
+  return 'Hello DARK IBRAHIM,\n\nService: '+s+(sub?'\nSubject: '+sub:'')+(n?'\nName: '+n:'')+(em?'\nEmail: '+em:'')+(m?'\n\n'+m:'');
 }
 async function copyText(text){
   if(navigator.clipboard&&window.isSecureContext){try{await Promise.race([navigator.clipboard.writeText(text),new Promise((_,rej)=>setTimeout(()=>rej(new Error('clipboard timeout')),900))]);return;}catch(e){/* fall through to legacy copy */}}
@@ -55,6 +64,9 @@ document.getElementById('copyInquiry').addEventListener('click',async()=>{
   const note=document.getElementById('formNote'),err=document.getElementById('fMsgError'),msg=document.getElementById('fMsg');
   if(!msg.value.trim()){err.hidden=false;msg.focus();note.textContent='';return;}
   err.hidden=true;
+  const emEl=document.getElementById('fEmail'),emErr=document.getElementById('fEmailError');
+  if(emEl.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emEl.value.trim())){emErr.hidden=false;emEl.focus();note.textContent='';return;}
+  emErr.hidden=true;
   try{await copyText(inquiryText());note.textContent='Message copied. Now tap “Send on Telegram” and paste it there.';}
   catch(e){note.textContent='Copy failed on this browser. Please copy your message manually, then open Telegram.';}
 });
@@ -184,7 +196,7 @@ document.getElementById('copyInquiry').addEventListener('click',async()=>{
       let idx=0;for(let i=0;i<queue.length;i++){if(queue[i].action==='hit'){idx=i;break;}}
       const item=queue.splice(idx,1)[0],now=Date.now();
       let wait=Math.max(0,nextSlot-now);if(item.action==='hit')wait=Math.min(wait,700);
-      nextSlot=Math.max(now,nextSlot)+350;
+      nextSlot=Math.max(now,nextSlot)+100;
       setTimeout(()=>{counterNow(item.action,item.key).then(item.resolve,item.reject);step();},wait);
     })();
   }
@@ -205,7 +217,7 @@ document.getElementById('copyInquiry').addEventListener('click',async()=>{
     const counted=sget('sessionStorage','di-view-counted')==='1';
     const action=(isLive&&!counted)?'hit':'get';
     Promise.all([counter(action,'views-'+dhakaDate()),counter(action,'views-total')])
-      .then(v=>{todayEl.textContent=fmt(v[0]);totalEl.textContent=fmt(v[1]);if(action==='hit')sset('sessionStorage','di-view-counted','1');})
+      .then(v=>{if(!v[0]&&!v[1])throw new Error('counter unavailable');todayEl.textContent=fmt(v[0]);totalEl.textContent=fmt(v[1]);if(action==='hit')sset('sessionStorage','di-view-counted','1');})
       .catch(()=>{todayEl.textContent='—';totalEl.textContent='—';});
   }
   function fetchAverage(slug){

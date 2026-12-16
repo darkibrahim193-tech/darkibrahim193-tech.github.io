@@ -9,6 +9,8 @@
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="ShA6HQS5kl-EIq1SA-rYmzr7g1JTNVBBQjPRrBClU3A">
 <meta name="theme-color" content="#0a0a0b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://abacus.jasoncameron.dev 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,11 +33,13 @@
 <meta name="twitter:description" content="Open-source security tools, website development and security research. 6 years in cyber security. WE DEFEND, NOT DESTROY.">
 <meta name="twitter:image" content="https://darkibrahim193-tech.github.io/assets/og-image.jpg">
 <link rel="icon" href="assets/logo.webp">
+<link rel="preload" as="image" href="assets/logo.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"DARK IBRAHIM","alternateName":"Md Ibrahim","jobTitle":"Bug Bounty Hunter & Cyber Security Expert","url":"https://darkibrahim193-tech.github.io/","sameAs":["https://github.com/darkibrahim193-tech","https://t.me/Hunter_1B4H14","https://t.me/Darkhunterhex"],"address":{"@type":"PostalAddress","addressCountry":"BD"}}</script>
-<link rel="stylesheet" href="style.css?v=20261215-rural-hospital">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"DARK IBRAHIM","alternateName":"Md Ibrahim","jobTitle":"Bug Bounty Hunter & Cyber Security Expert","url":"https://darkibrahim193-tech.github.io/","sameAs":["https://github.com/darkibrahim193-tech","https://t.me/Hunter_1B4H14","https://t.me/Darkhunterhex","https://www.facebook.com/profile.php?id=61597188071401"],"address":{"@type":"PostalAddress","addressCountry":"BD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DARK IBRAHIM", "url": "https://darkibrahim193-tech.github.io/", "inLanguage": "en"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are all the tools really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All 35 tools are free — clone them, run them, study the code and improve them. ISF is 100% free through v8.0.8 under the DARK IBRAHIM Free Use License: credit DARK IBRAHIM as original author; selling or rebranding is not allowed."}}, {"@type": "Question", "name": "Where do the tools run?", "acceptedAnswer": {"@type": "Answer", "text": "Most are Python and run on Kali Linux, Kali NetHunter, Arch Linux, Debian and Ubuntu — x86_64 and ARM64 where supported. Each tool's GitHub README lists its exact setup and run commands."}}, {"@type": "Question", "name": "I am a beginner. Where should I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the Ibrahim Security Framework (ISF) — 60 tools behind one clean menu — and read its free PDF guide in Bengali + English."}}, {"@type": "Question", "name": "Is it legal to use these tools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when used the right way: strictly for education and authorized penetration testing, only on systems you own or have written permission to test. Tools that contact an external target ask for authorization first."}}, {"@type": "Question", "name": "Can I hire you for a website or a security audit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I build professional business websites and take on responsible security research, bug bounty work and security auditing. Message me on Telegram with what you need and your authorization scope — I reply personally."}}]}</script>
+<link rel="stylesheet" href="style.css?v=20261216-phase07-optimize">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -45,12 +49,13 @@
     <a class="brand" href="#top" aria-label="DARK IBRAHIM home"><img src="assets/logo.webp" alt="" width="42" height="42">DARK&nbsp;<b>IBRAHIM</b></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#tools">Tools</a></li>
+      <li><a href="#portfolio">Projects</a></li>
+      <li><a href="#tools">Security Tools</a></li>
       <li><a href="#community">Community</a></li>
-      <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn btn-red nav-cta" href="#contact">Hire Me</a>
@@ -65,15 +70,17 @@
         <span class="eyebrow"><i></i>Available for Bug Bounty &amp; Security Research</span>
         <h1>DARK<span class="outline">IBRAHIM<span class="red">.</span></span></h1>
         <p class="headline">Bug Bounty Hunter &amp; Cyber Security Expert<br><span>Website Developer · Cyber Security Tool Developer · Bangladesh</span></p>
+        <p class="hero-support">Cybersecurity Research, Security Tool Development and Technology Solutions.</p>
         <p class="lead">I build free, open-source Python security tools that help defenders find weaknesses before attackers do — and professional websites for real businesses. Six years in cyber security, from TLS auditing and JWT analysis to OSINT and phishing defence.</p>
         <p class="motto">“<b>WE DEFEND, NOT DESTROY</b>” — THE RULE EVERY TOOL HERE LIVES BY</p>
         <div class="hero-cta">
-          <a class="btn btn-red" href="#portfolio">Explore My Work</a>
+          <a class="btn btn-red" href="#portfolio">Explore Projects</a>
+          <a class="btn btn-ghost" href="#tools">View Security Tools</a>
           <a class="btn btn-ghost" href="#contact">Contact Me</a>
         </div>
       </div>
       <div class="hero-photo">
-        <img src="assets/logo.webp" alt="DARK IBRAHIM portrait illustration" width="640" height="704" fetchpriority="high">
+        <img src="assets/logo.webp" alt="DARK IBRAHIM portrait illustration" width="640" height="640" fetchpriority="high">
         <div class="hero-tag"><b>Md Ibrahim</b>Known online as DARK IBRAHIM</div>
       </div>
     </div>
@@ -96,7 +103,7 @@
     <div class="sec-head reveal"><div><p class="sec-num">01 — MY MENTOR</p><h2 id="mentorH">The person who<br>taught me this craft</h2></div>
     <p class="sec-sub">Everything I build today stands on what he taught me. He holds the highest place of respect on this website.</p></div>
     <div class="mentor reveal">
-      <img src="assets/drak-hex.webp" alt="DRAK HEX" width="560" height="588" loading="lazy">
+      <img src="assets/drak-hex.webp" alt="DRAK HEX" width="560" height="554" loading="lazy">
       <div>
         <h3>DRAK HEX</h3>
         <p class="role">Black Hat Hacker · 12 Years of Experience</p>
@@ -158,10 +165,10 @@
     <div class="sec-head reveal"><div><p class="sec-num">04 — SERVICES</p><h2 id="svcH">Work with me</h2></div>
     <p class="sec-sub">Clear scope, honest reporting, personal reply on Telegram. Tell me what you need and I will tell you exactly what I can do.</p></div>
     <div class="grid2">
-      <article class="card reveal"><div class="ic" aria-hidden="true">⬡</div><h3>Professional Website Development</h3><p>A complete business website — services, profiles, gallery, FAQ, call and WhatsApp buttons, Google Map — designed mobile-first so your customers can reach you in one tap.</p><a class="go" href="#contact">Start an inquiry →</a></article>
-      <article class="card reveal"><div class="ic" aria-hidden="true">▭</div><h3>Landing Page Development</h3><p>One focused page for your product, service or campaign — fast, clean and built to turn visitors into calls and messages.</p><a class="go" href="#contact">Start an inquiry →</a></article>
-      <article class="card reveal"><div class="ic" aria-hidden="true">◎</div><h3>Website Security Assessment</h3><p>An authorized check of your website — security headers, TLS, exposed paths, common web flaws — with a clear report and exact fixes. Only on systems you own or have written permission to test.</p><a class="go" href="#contact">Start an inquiry →</a></article>
-      <article class="card reveal"><div class="ic" aria-hidden="true">⚒</div><h3>Security Tool Development</h3><p>A custom Python security tool for your workflow — scanners, auditors, OSINT utilities and report generators, tested and documented.</p><a class="go" href="#contact">Start an inquiry →</a></article>
+      <article class="card reveal"><div class="ic" aria-hidden="true">⬡</div><h3>Professional Website Development</h3><p>A complete business website — services, profiles, gallery, FAQ, call and WhatsApp buttons, Google Map — designed mobile-first so your customers can reach you in one tap.</p><ul class="svc-list"><li>Mobile-first responsive design</li><li>Call &amp; WhatsApp buttons</li><li>Gallery, FAQ &amp; Google Map</li></ul><p class="svc-ref"><a href="#portfolio">See live examples →</a></p><a class="go" href="#contact">Start an inquiry →</a></article>
+      <article class="card reveal"><div class="ic" aria-hidden="true">▭</div><h3>Landing Page Development</h3><p>One focused page for your product, service or campaign — fast, clean and built to turn visitors into calls and messages.</p><ul class="svc-list"><li>One focused, fast page</li><li>Clear call / message action</li><li>Mobile-first layout</li></ul><p class="svc-ref"><a href="#portfolio">See live examples →</a></p><a class="go" href="#contact">Start an inquiry →</a></article>
+      <article class="card reveal"><div class="ic" aria-hidden="true">◎</div><h3>Website Security Assessment</h3><p>An authorized check of your website — security headers, TLS, exposed paths, common web flaws — with a clear report and exact fixes. Only on systems you own or have written permission to test.</p><ul class="svc-list"><li>Security headers &amp; TLS check</li><li>Clear findings report</li><li>Exact fixes, step by step</li></ul><p class="svc-ref"><a href="#tools">Tools I build for this →</a></p><a class="go" href="#contact">Start an inquiry →</a></article>
+      <article class="card reveal"><div class="ic" aria-hidden="true">⚒</div><h3>Security Tool Development</h3><p>A custom Python security tool for your workflow — scanners, auditors, OSINT utilities and report generators, tested and documented.</p><ul class="svc-list"><li>Custom Python tool</li><li>Tested, working code</li><li>Setup &amp; usage documentation</li></ul><p class="svc-ref"><a href="#tools">See 35 published tools →</a></p><a class="go" href="#contact">Start an inquiry →</a></article>
     </div>
   </div>
 </section>
@@ -174,11 +181,11 @@
       <article class="project reveal">
         <img src="assets/featured-profitpilot.webp" alt="ProfitPilot BD dashboard showing the business overview" width="960" height="600" loading="lazy">
         <div class="project-body">
-          <p class="kicker">Business Management Web Application · v4.5.0</p>
+          <p class="kicker">Business Management Web Application · v4.5.0</p><p class="project-meta"><span class="badge badge-red"><span class="status-dot" aria-hidden="true"></span>Active</span><span class="badge">Web Development</span></p>
           <h3>PROFITPILOT BD</h3>
           <p>A smart business management platform designed to help Bangladeshi online sellers manage their business operations efficiently — profit, orders, inventory and courier costs in one place.</p>
           <ul class="feat"><li>Business Dashboard</li><li>Profit Calculator</li><li>Order Management</li><li>Inventory Management</li><li>Courier Calculator</li><li>Facebook Ads Calculator</li><li>Expense Management</li><li>Reports &amp; Data</li></ul>
-          <p class="tech">React · TypeScript · Vite · Tailwind CSS · IndexedDB</p>
+          <p class="tech">React · TypeScript · Vite · Tailwind CSS · IndexedDB</p><details class="project-details"><summary>Project details</summary><dl><div><dt>Status</dt><dd>Active · v4.5.0</dd></div><div><dt>Category</dt><dd>Web Development</dd></div><div><dt>Stack</dt><dd>React · TypeScript · Vite · Tailwind CSS · IndexedDB</dd></div><div><dt>Hosting</dt><dd>GitHub Pages</dd></div></dl></details>
           <div class="project-links">
             <a class="btn btn-red" href="https://darkibrahim193-tech.github.io/profitpilot-bd/" target="_blank" rel="noopener">Live Website ↗</a>
             <a class="btn btn-ghost" href="https://github.com/darkibrahim193-tech/profitpilot-bd" target="_blank" rel="noopener">Visit GitHub ↗</a>
@@ -188,11 +195,11 @@
       <article class="project reveal">
         <img src="assets/featured-hospital.webp" alt="Fatikchhari Eye Hospital homepage with hospital information and contact buttons" width="960" height="600" loading="lazy">
         <div class="project-body">
-          <p class="kicker">Healthcare Website · Client Project</p>
+          <p class="kicker">Healthcare Website · Client Project</p><p class="project-meta"><span class="badge badge-red"><span class="status-dot" aria-hidden="true"></span>Active</span><span class="badge">Web Development</span></p>
           <h3>FATIKCHHARI EYE HOSPITAL</h3>
           <p>A professional healthcare website presenting hospital information, doctor chamber schedules, services and patient communication in an accessible, Bangla, mobile-friendly format.</p>
           <ul class="feat"><li>Doctor Profiles &amp; Schedules</li><li>Hospital Services</li><li>WhatsApp Appointment</li><li>Call &amp; WhatsApp Buttons</li><li>Photo Gallery</li><li>FAQ</li><li>Google Map &amp; Directions</li><li>Bangla Mobile Design</li></ul>
-          <p class="tech">HTML · CSS · JavaScript · GitHub Pages</p>
+          <p class="tech">HTML · CSS · JavaScript · GitHub Pages</p><details class="project-details"><summary>Project details</summary><dl><div><dt>Status</dt><dd>Active · live client website</dd></div><div><dt>Category</dt><dd>Web Development</dd></div><div><dt>Stack</dt><dd>HTML · CSS · JavaScript</dd></div><div><dt>Hosting</dt><dd>GitHub Pages</dd></div></dl></details>
           <div class="project-links">
             <a class="btn btn-red" href="https://darkibrahim193-tech.github.io/fatikchhari-eye-hospital/" target="_blank" rel="noopener">Live Website ↗</a>
             <a class="btn btn-ghost" href="https://github.com/darkibrahim193-tech/fatikchhari-eye-hospital" target="_blank" rel="noopener">Visit GitHub ↗</a>
@@ -202,11 +209,11 @@
       <article class="project reveal">
         <img src="assets/featured-rural-hospital.svg" alt="Chittagong Rural Eye Hospital and Phaco Center homepage with hospital information and appointment buttons" width="960" height="600" loading="lazy">
         <div class="project-body">
-          <p class="kicker">Healthcare Website · Client Project</p>
+          <p class="kicker">Healthcare Website · Client Project</p><p class="project-meta"><span class="badge badge-red"><span class="status-dot" aria-hidden="true"></span>Active</span><span class="badge">Web Development</span></p>
           <h3>CHITTAGONG RURAL EYE HOSPITAL &amp; PHACO CENTER</h3>
           <p>A complete Bangla healthcare website for an eye hospital and phaco center in Chattogram — specialist doctors, chamber schedules, services and patient appointment in one mobile-friendly place.</p>
           <ul class="feat"><li>Specialist Doctor Profiles</li><li>Chamber Schedules</li><li>Phaco Center &amp; Operations</li><li>WhatsApp Appointment</li><li>Call &amp; WhatsApp Buttons</li><li>Photo Gallery</li><li>FAQ</li><li>Google Map &amp; Directions</li></ul>
-          <p class="tech">HTML · CSS · JavaScript · GitHub Pages</p>
+          <p class="tech">HTML · CSS · JavaScript · GitHub Pages</p><details class="project-details"><summary>Project details</summary><dl><div><dt>Status</dt><dd>Active · live client website</dd></div><div><dt>Category</dt><dd>Web Development</dd></div><div><dt>Stack</dt><dd>HTML · CSS · JavaScript</dd></div><div><dt>Hosting</dt><dd>GitHub Pages</dd></div></dl></details>
           <div class="project-links">
             <a class="btn btn-red" href="https://darkibrahim193-tech.github.io/chittagong-rural-eye-hospital/" target="_blank" rel="noopener">Live Website ↗</a>
             <a class="btn btn-ghost" href="https://github.com/darkibrahim193-tech/chittagong-rural-eye-hospital" target="_blank" rel="noopener">Visit GitHub ↗</a>
@@ -250,6 +257,11 @@
         <button type="button" data-filter="network" aria-pressed="false">Network</button>
         <button type="button" data-filter="utilities" aria-pressed="false">Utilities</button>
       </div>
+      <button type="button" class="btn btn-ghost tools-reset" id="toolReset" hidden>Clear filters</button>
+    </div>
+    <div class="ds-empty tools-empty" id="toolEmpty" hidden>
+      <p><strong>No tools match your search.</strong></p>
+      <p>Try a different keyword, or clear the filters to see all 35 tools.</p>
     </div>
     <p class="tool-status" id="toolStatus" aria-live="polite"></p>
     <div class="tools-grid">
@@ -488,7 +500,7 @@
 
     <div class="sec-head reveal" style="margin-top:80px"><div><p class="sec-num">MEMBERS</p><h2>Community builders</h2></div></div>
     <div class="grid3">
-      <article class="card member reveal"><img src="assets/khalid-bin-walid.webp" alt="KHALID BIN WALID" width="360" height="360" loading="lazy"><h3>KHALID BIN WALID</h3><p>Developer of AI Agent Honeypot v3.0.0. Skills: web application security, OSINT, Python, Linux, penetration testing and malware analysis.</p></article>
+      <article class="card member reveal"><img src="assets/khalid-bin-walid.webp" alt="KHALID BIN WALID" width="360" height="240" loading="lazy"><h3>KHALID BIN WALID</h3><p>Developer of AI Agent Honeypot v3.0.0. Skills: web application security, OSINT, Python, Linux, penetration testing and malware analysis.</p></article>
       <article class="card member reveal"><img src="assets/black-zero.webp" alt="BLACK ZER0" width="360" height="360" loading="lazy"><h3>BLACK ZER0</h3><p>Developer of SBOM-Tracker v3.0.2. Skills: programming, machine learning, prompt engineering, malware development and web development.</p></article>
       <article class="card member reveal"><img src="assets/ordinaryx.webp" alt="HTTPS ORDINARYX" width="360" height="360" loading="lazy"><h3>HTTPS ORDINARYX</h3><p>Niloy Ahmed. Skills: network and web application security, HTTPS/TLS, DNS and Linux security, OWASP Top 10 and security auditing.</p></article>
     </div>
@@ -550,6 +562,7 @@
         <a class="contact-card" href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">✈</span><span><b>Telegram — Personal</b><span>@Hunter_1B4H14 · fastest reply for client inquiries</span></span></a>
         <a class="contact-card" href="https://t.me/Darkhunterhex" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">☰</span><span><b>Telegram — Channel</b><span>@Darkhunterhex · new tools and security news</span></span></a>
         <a class="contact-card" href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">⌥</span><span><b>GitHub</b><span>github.com/darkibrahim193-tech · all 35 open-source tools</span></span></a>
+          <a class="contact-card" href="https://www.facebook.com/profile.php?id=61597188071401" target="_blank" rel="noopener noreferrer"><span class="ic" aria-hidden="true">f</span><span><b>Facebook</b><span>DARK IBRAHIM · official profile</span></span></a>
       </div>
       <form class="reveal" id="inquiryForm" aria-label="Client inquiry form" novalidate>
         <h3>Client Inquiry</h3>
@@ -565,6 +578,11 @@
         </select>
         <label for="fName">Your name</label>
         <input type="text" id="fName" autocomplete="name" placeholder="Your name or business name">
+        <label for="fEmail">Your email <span class="opt">(optional)</span></label>
+        <input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com" aria-describedby="fEmailError">
+        <p class="field-error" id="fEmailError" hidden>That email does not look complete — check it, or leave it empty.</p>
+        <label for="fSubject">Subject <span class="opt">(optional)</span></label>
+        <input type="text" id="fSubject" placeholder="e.g. Website for my shop">
         <label for="fMsg">About your project</label>
         <textarea id="fMsg" required aria-describedby="fMsgError" placeholder="What should be built or tested? For security work, please mention your authorization scope."></textarea>
         <p class="field-error" id="fMsgError" hidden>Please write a short message about your project first.</p>
@@ -593,6 +611,11 @@
         <a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Telegram ↗</a>
       </nav>
     </div>
+    <div class="social-row" aria-label="Social profiles">
+      <a class="social-link" href="https://www.facebook.com/profile.php?id=61597188071401" target="_blank" rel="noopener noreferrer" aria-label="DARK IBRAHIM on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.5v3h2.3v7h3.7z"/></svg>Facebook</a>
+      <a class="social-link" href="https://t.me/Darkhunterhex" target="_blank" rel="noopener noreferrer" aria-label="DARK IBRAHIM on Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.3.8z"/></svg>Telegram</a>
+      <a class="social-link" href="https://github.com/darkibrahim193-tech" target="_blank" rel="noopener noreferrer" aria-label="DARK IBRAHIM on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+    </div>
     <div class="foot-stats">
       <span>👁 Views today: <strong id="viewsToday">—</strong></span>
       <span>Total views: <strong id="viewsTotal">—</strong></span>
@@ -605,6 +628,6 @@
     </div>
   </div>
 </footer>
-<script src="script.js?v=20261215-phase02" defer></script>
+<script src="script.js?v=20261216-phase07" defer></script>
 </body>
 </html>
