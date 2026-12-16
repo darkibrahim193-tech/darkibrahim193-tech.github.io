@@ -149,10 +149,31 @@ document.getElementById('copyInquiry').addEventListener('click',async()=>{
     document.getElementById('promoApplyBtn').addEventListener('click',check);
     input.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
   }
+  /* Phase 10 sync: admin hero lead, availability and accent now
+     apply live (textContent only, validated accent hex). Values in
+     data/site.json match the approved homepage, so this changes
+     nothing until the owner edits them in the admin panel. */
+  function applySyncedContent(data){
+    try{
+      const accent=data.design&&data.design.accent;
+      if(typeof accent==='string'&&/^#[0-9a-fA-F]{6}$/.test(accent))
+        document.documentElement.style.setProperty('--red',accent);
+      const hero=data.hero||{};
+      const lead=document.querySelector('.lead');
+      if(lead&&typeof hero.lead==='string'&&hero.lead.trim())lead.textContent=hero.lead.trim();
+      const eyebrow=document.querySelector('.eyebrow');
+      if(eyebrow&&typeof hero.availability==='string'&&hero.availability.trim()){
+        const dot=eyebrow.querySelector('i');
+        eyebrow.textContent='';
+        if(dot)eyebrow.appendChild(dot);
+        eyebrow.appendChild(document.createTextNode(hero.availability.trim()));
+      }
+    }catch(e){/* static homepage stays */}
+  }
   try{
     fetch('data/site.json',{cache:'no-store'})
       .then(r=>r.ok?r.json():null)
-      .then(data=>{if(!data)return;applyNotice(data.notice);applyNoticeCards(data);applyPromo(data.promoCodes);})
+      .then(data=>{if(!data)return;applyNotice(data.notice);applyNoticeCards(data);applyPromo(data.promoCodes);applySyncedContent(data);})
       .catch(()=>{/* static fallback stays */});
   }catch(e){/* static fallback stays */}
 })();

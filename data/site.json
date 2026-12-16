@@ -1,10 +1,10 @@
 {
   "design": {
-    "accent": "#e8a33d"
+    "accent": "#c8102e"
   },
   "hero": {
     "availability": "Available for Bug Bounty & Security Research",
-    "lead": "I build free, open-source Python security tools that help defenders find weaknesses before attackers do. Six years in cyber security — from TLS auditing and JWT analysis to OSINT and phishing defence.",
+    "lead": "I build free, open-source Python security tools that help defenders find weaknesses before attackers do — and professional websites for real businesses. Six years in cyber security, from TLS auditing and JWT analysis to OSINT and phishing defence.",
     "motto": "“WE DEFEND, NOT DESTROY”",
     "mottoSmall": "The rule every tool on this site lives by",
     "role": "Md Ibrahim — Cyber Security Expert · Bug Bounty Hunter · Open-Source Tool Developer · Bangladesh"
@@ -30,22 +30,22 @@
   },
   "promoCodes": [],
   "texts": {
-    "aboutHeading": "About & Philosophy",
+    "aboutHeading": "Security, built for defenders",
     "aboutSub": "Who I am, and the five rules I build by.",
     "connectHeading": "Have a system that needs securing?",
     "connectText": "I take on responsible security research and bug bounty work. Reach out on Telegram — I reply personally.",
-    "faqHeading": "Frequently Asked Questions",
+    "faqHeading": "Quick answers",
     "faqSub": "Quick answers about the tools, how to run them, and how to work with me.",
-    "featuredHeading": "The Flagship Toolkit",
-    "featuredSub": "The one project that holds the whole practice together.",
+    "featuredHeading": "Featured projects",
+    "featuredSub": "Real projects. Practical solutions. Professional web experiences — live right now.",
     "footerBrand": "Cyber Security Expert, Bug Bounty Hunter & Open-Source Tool Developer from Bangladesh. Building free security tools that help defenders stay ahead.",
     "footerMotto": "WE DEFEND, NOT DESTROY",
     "membersHeading": "Members",
     "membersSub": "Members of the community.",
     "pdfHeading": "PDF Guides",
     "pdfSub": "Free PDF guide for every tool — Bengali + English. Download and read offline. Star rating beside every PDF is optional — downloads are never blocked.",
-    "projectsHeading": "All Projects",
-    "servicesHeading": "Security, Built for Defenders",
+    "projectsHeading": "Open-source arsenal",
+    "servicesHeading": "Work with me",
     "servicesSub": "Three things I do every day — hunting flaws, building the tools to find them, and helping systems get stronger."
   },
   "noticeCards": []

@@ -1,6 +1,7 @@
 /* DARK IBRAHIM Admin Panel — no-code editor for his own website.
    Login: his own GitHub fine-grained token, kept only in this
-   browser's localStorage and sent only to api.github.com.
+   browser session (or this device only if he ticks "remember")
+   and sent only to api.github.com.
    Pure logic below is exported for node tests. */
 (function (global) {
   "use strict";
@@ -1196,7 +1197,8 @@
   /* ---------- browser UI ---------- */
   var $ = function (id) { return document.getElementById(id); };
   var token = "";
-  try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
+  try { token = sessionStorage.getItem(TOKEN_KEY) ||
+    localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
   var siteData = null;
   var noticeCardImageData = null; /* {name, base64, type} */
   var editingNoticeCard = -1; /* -1 = new card, else index */
@@ -1443,7 +1445,11 @@
     if (!candidate) { msg("loginMsg", "আগে token বসাও।"); return; }
     busy(this, true, "যাচাই হচ্ছে…");
     verifyToken(candidate).then(function () {
-      try { localStorage.setItem(TOKEN_KEY, candidate); } catch (e) {}
+      try {
+        var remember = $("rememberToken") && $("rememberToken").checked;
+        (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, candidate);
+        if (!remember) localStorage.removeItem(TOKEN_KEY);
+      } catch (e) {}
       $("tokenInput").value = "";
       msg("loginMsg", "");
       enterPanel();
@@ -1457,7 +1463,7 @@
 
   $("logoutBtn").addEventListener("click", function () {
     token = "";
-    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
     show("panelBox", false);
     show("loginBox", true);
     msg("globalMsg", "");
@@ -2450,7 +2456,7 @@
           escapeHtml(texts[f[0]] || "") + '">') + "</label>";
     }).join("");
     var accent = (siteData && siteData.design &&
-      siteData.design.accent) || "#e8a33d";
+      siteData.design.accent) || "#c8102e";
     $("accentColor").value = accent;
     document.querySelectorAll(".swatch").forEach(function (sw) {
       sw.classList.toggle("is-active",
@@ -2849,7 +2855,7 @@
   if (token) {
     verifyToken(token).then(enterPanel).catch(function () {
       token = "";
-      try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      try { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
       msg("loginMsg", "আগের token আর কাজ করছে না। নতুন token দিয়ে " +
         "login করো।");
     });

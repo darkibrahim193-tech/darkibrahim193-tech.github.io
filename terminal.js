@@ -540,7 +540,33 @@
     }
   });
 
-  termEl.addEventListener("click", function () {
+  termEl.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".term-actions")) return;
+    if (!inputEl.disabled) inputEl.focus();
+  });
+
+  /* Copy output + clear buttons (Phase 09) */
+  var copyBtn = document.getElementById("termCopy");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var text = outEl.innerText || "";
+    function done(ok) {
+      copyBtn.textContent = ok ? "Copied ✓" : "Copy failed";
+      setTimeout(function () { copyBtn.textContent = "Copy output"; }, 1600);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  });
+  var clearBtn = document.getElementById("termClear");
+  if (clearBtn) clearBtn.addEventListener("click", function () {
+    outEl.innerHTML = "";
     if (!inputEl.disabled) inputEl.focus();
   });
 
