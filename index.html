@@ -39,7 +39,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"DARK IBRAHIM","alternateName":"Md Ibrahim","jobTitle":"Bug Bounty Hunter & Cyber Security Expert","url":"https://darkibrahim193-tech.github.io/","sameAs":["https://github.com/darkibrahim193-tech","https://t.me/Hunter_1B4H14","https://t.me/Darkhunterhex","https://www.facebook.com/profile.php?id=61597188071401"],"address":{"@type":"PostalAddress","addressCountry":"BD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DARK IBRAHIM", "url": "https://darkibrahim193-tech.github.io/", "inLanguage": "en"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are all the tools really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All 35 tools are free — clone them, run them, study the code and improve them. ISF is 100% free through v8.0.8 under the DARK IBRAHIM Free Use License: credit DARK IBRAHIM as original author; selling or rebranding is not allowed."}}, {"@type": "Question", "name": "Where do the tools run?", "acceptedAnswer": {"@type": "Answer", "text": "Most are Python and run on Kali Linux, Kali NetHunter, Arch Linux, Debian and Ubuntu — x86_64 and ARM64 where supported. Each tool's GitHub README lists its exact setup and run commands."}}, {"@type": "Question", "name": "I am a beginner. Where should I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the Ibrahim Security Framework (ISF) — 60 tools behind one clean menu — and read its free PDF guide in Bengali + English."}}, {"@type": "Question", "name": "Is it legal to use these tools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when used the right way: strictly for education and authorized penetration testing, only on systems you own or have written permission to test. Tools that contact an external target ask for authorization first."}}, {"@type": "Question", "name": "Can I hire you for a website or a security audit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I build professional business websites and take on responsible security research, bug bounty work and security auditing. Message me on Telegram with what you need and your authorization scope — I reply personally."}}]}</script>
-<link rel="stylesheet" href="style.css?v=20261216-phase07-optimize">
+<link rel="stylesheet" href="style.css?v=20261217-telegram-inquiry">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -566,9 +566,10 @@
       </div>
       <form class="reveal" id="inquiryForm" aria-label="Client inquiry form" novalidate>
         <h3>Client Inquiry</h3>
-        <p>Fill this in, copy the message, and send it to me on Telegram. No account, no tracking — nothing is sent from this page.</p>
-        <label for="fService">What do you need?</label>
-        <select id="fService">
+        <p>Fill this in and tap <strong>Send Inquiry via Telegram</strong>. Telegram will open with your message ready — just press Send there. Nothing is sent from this page, and your details are never stored.</p>
+        <label for="fService">Service <span class="req" aria-hidden="true">*</span></label>
+        <select id="fService" required aria-describedby="fServiceError">
+          <option value="" selected>Select a service</option>
           <option>Professional Website Development</option>
           <option>Landing Page Development</option>
           <option>Website Security Assessment</option>
@@ -576,21 +577,26 @@
           <option>Bug Bounty / Security Research</option>
           <option>Something else</option>
         </select>
-        <label for="fName">Your name</label>
-        <input type="text" id="fName" autocomplete="name" placeholder="Your name or business name">
-        <label for="fEmail">Your email <span class="opt">(optional)</span></label>
-        <input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com" aria-describedby="fEmailError">
+        <p class="field-error" id="fServiceError" hidden>Please select the service you need.</p>
+        <label for="fName">Full name <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="fName" autocomplete="name" maxlength="100" required aria-describedby="fNameError" placeholder="Your name or business name">
+        <p class="field-error" id="fNameError" hidden>Please enter your full name.</p>
+        <label for="fEmail">Email <span class="opt">(optional)</span></label>
+        <input type="email" id="fEmail" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-describedby="fEmailError">
         <p class="field-error" id="fEmailError" hidden>That email does not look complete — check it, or leave it empty.</p>
-        <label for="fSubject">Subject <span class="opt">(optional)</span></label>
-        <input type="text" id="fSubject" placeholder="e.g. Website for my shop">
-        <label for="fMsg">About your project</label>
-        <textarea id="fMsg" required aria-describedby="fMsgError" placeholder="What should be built or tested? For security work, please mention your authorization scope."></textarea>
-        <p class="field-error" id="fMsgError" hidden>Please write a short message about your project first.</p>
+        <label for="fSubject">Subject <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="fSubject" maxlength="120" required aria-describedby="fSubjectError" placeholder="e.g. Website for my shop">
+        <p class="field-error" id="fSubjectError" hidden>Please add a short subject for your inquiry.</p>
+        <label for="fMsg">Project details <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="fMsg" required maxlength="3000" aria-describedby="fMsgError" placeholder="What should be built or tested? For security work, please mention your authorization scope."></textarea>
+        <p class="field-error" id="fMsgError" hidden>Please describe your project in a little more detail (at least 20 characters).</p>
         <div class="form-actions">
-          <button class="btn btn-red" type="button" id="copyInquiry">Copy Message</button>
-          <a class="btn btn-ghost" href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">Send on Telegram ↗</a>
+          <button class="btn btn-red" type="submit" id="sendInquiry">Send Inquiry via Telegram ↗</button>
+          <button class="btn btn-ghost" type="button" id="copyInquiry">Copy Message</button>
         </div>
-        <p class="form-note" id="formNote" aria-live="polite"></p>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        <p class="form-privacy">Your details stay in your browser until you press Send in Telegram. Direct contact: <a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">@Hunter_1B4H14</a></p>
+        <noscript><p class="form-note">This form needs JavaScript. You can message me directly on Telegram: <a href="https://t.me/Hunter_1B4H14" target="_blank" rel="noopener">@Hunter_1B4H14</a></p></noscript>
       </form>
     </div>
   </div>
@@ -628,6 +634,6 @@
     </div>
   </div>
 </footer>
-<script src="script.js?v=20261216-phase07" defer></script>
+<script src="script.js?v=20261217-telegram-inquiry" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
  --bg:#0a0a0b;--bg2:#101012;--surface:#141416;--surface2:#191a1d;
  --text:#f5f5f2;--silver:#c3c8d1;--muted:#9aa1ad;
  --red:#c8102e;--red-dark:#a50d26;--red-bright:#ff2e42;--red-soft:#ff8a94;
- --red-tint:var(--red-tint);--red-line:rgba(255,46,66,.45);
+ --red-tint:rgba(200,16,46,.14);--red-line:rgba(255,46,66,.45);
  --line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.28);
  --success:#34d399;--warning:#ffb020;--star:#ffb020;--star-empty:#828a96;
  --header-bg:rgba(10,10,11,.88);
@@ -405,3 +405,16 @@ footer{background:linear-gradient(180deg,var(--bg2),#080809)}
 label .opt{color:var(--muted);font-weight:400}
 input[type=email]{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-sm);color:#fff;padding:14px 16px;font-size:1rem;font-family:inherit;min-height:52px;min-width:0}
 input[type=email]:focus{outline:var(--focus-ring);outline-offset:2px;border-color:var(--red-line)}
+
+/* Telegram Direct Inquiry */
+#inquiryForm{border-color:var(--red-line);box-shadow:var(--shadow-card),inset 0 3px 0 var(--red)}
+#inquiryForm .req{color:var(--red-bright);font-weight:800}
+#inquiryForm .field-error{margin:8px 0 0}
+#inquiryForm [aria-invalid="true"]{border-color:var(--red-bright);box-shadow:0 0 0 3px var(--red-tint)}
+#inquiryForm .form-actions .btn{flex:1 1 210px;min-height:54px;text-align:center}
+#inquiryForm .form-note{margin:16px 0 0;min-height:1.4em}
+#inquiryForm .form-note.success{color:#7ee2a0;font-weight:600}
+#inquiryForm .form-note.error{color:var(--red-soft);font-weight:600}
+#inquiryForm .form-privacy{font-size:.85rem;margin:12px 0 0}
+#inquiryForm .form-privacy a{color:var(--silver);font-weight:700}
+@media(max-width:560px){#inquiryForm .form-actions .btn{flex-basis:100%}}

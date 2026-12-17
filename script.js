@@ -46,11 +46,63 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
 document.getElementById('year').textContent=new Date().getFullYear();
-/* Inquiry form: validate, copy with fallback, never sends data */
+/* Telegram inquiry form: validate locally, open Telegram with the message
+   prefilled (t.me/<username>?text=...), copy as fallback. Nothing is sent
+   from this page and no field value leaves the browser until the visitor
+   presses Send inside Telegram. */
+const TELEGRAM_INQUIRY_URL='https://t.me/Hunter_1B4H14';
+function inquiryFields(){
+  return{
+    service:document.getElementById('fService'),
+    name:document.getElementById('fName'),
+    email:document.getElementById('fEmail'),
+    subject:document.getElementById('fSubject'),
+    message:document.getElementById('fMsg')
+  };
+}
 function inquiryText(){
-  const s=document.getElementById('fService').value,n=document.getElementById('fName').value.trim(),m=document.getElementById('fMsg').value.trim();
-  const em=document.getElementById('fEmail').value.trim(),sub=document.getElementById('fSubject').value.trim();
-  return 'Hello DARK IBRAHIM,\n\nService: '+s+(sub?'\nSubject: '+sub:'')+(n?'\nName: '+n:'')+(em?'\nEmail: '+em:'')+(m?'\n\n'+m:'');
+  const f=inquiryFields();
+  const lines=[
+    'Hello DARK IBRAHIM,',
+    '',
+    'New Project Inquiry',
+    '-------------------',
+    'Service: '+f.service.value,
+    'Name: '+f.name.value.trim(),
+    'Email: '+(f.email.value.trim()||'Not provided'),
+    'Subject: '+f.subject.value.trim(),
+    '',
+    'Project Details:',
+    f.message.value.trim(),
+    '',
+    'Via darkibrahim193-tech.github.io'
+  ];
+  return lines.join('\n');
+}
+function setFieldError(field,errorId,invalid){
+  const err=document.getElementById(errorId);
+  if(err)err.hidden=!invalid;
+  if(invalid)field.setAttribute('aria-invalid','true');
+  else field.removeAttribute('aria-invalid');
+  return !invalid;
+}
+function validateInquiry(){
+  const f=inquiryFields();
+  const checks=[
+    setFieldError(f.service,'fServiceError',!f.service.value),
+    setFieldError(f.name,'fNameError',f.name.value.trim().length<2),
+    setFieldError(f.email,'fEmailError',!!f.email.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())),
+    setFieldError(f.subject,'fSubjectError',f.subject.value.trim().length<3),
+    setFieldError(f.message,'fMsgError',f.message.value.trim().length<20)
+  ];
+  const order=[f.service,f.name,f.email,f.subject,f.message];
+  const firstInvalid=order[checks.indexOf(false)];
+  return firstInvalid||null;
+}
+function formNote(text,kind){
+  const note=document.getElementById('formNote');
+  note.textContent=text;
+  note.className='form-note'+(kind?' '+kind:'');
 }
 async function copyText(text){
   if(navigator.clipboard&&window.isSecureContext){try{await Promise.race([navigator.clipboard.writeText(text),new Promise((_,rej)=>setTimeout(()=>rej(new Error('clipboard timeout')),900))]);return;}catch(e){/* fall through to legacy copy */}}
@@ -59,17 +111,48 @@ async function copyText(text){
   const ok=document.execCommand&&document.execCommand('copy');ta.remove();
   if(!ok)throw new Error('copy failed');
 }
-document.getElementById('inquiryForm').addEventListener('submit',e=>e.preventDefault());
-document.getElementById('copyInquiry').addEventListener('click',async()=>{
-  const note=document.getElementById('formNote'),err=document.getElementById('fMsgError'),msg=document.getElementById('fMsg');
-  if(!msg.value.trim()){err.hidden=false;msg.focus();note.textContent='';return;}
-  err.hidden=true;
-  const emEl=document.getElementById('fEmail'),emErr=document.getElementById('fEmailError');
-  if(emEl.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emEl.value.trim())){emErr.hidden=false;emEl.focus();note.textContent='';return;}
-  emErr.hidden=true;
-  try{await copyText(inquiryText());note.textContent='Message copied. Now tap “Send on Telegram” and paste it there.';}
-  catch(e){note.textContent='Copy failed on this browser. Please copy your message manually, then open Telegram.';}
-});
+(function initInquiryForm(){
+  const form=document.getElementById('inquiryForm');
+  if(!form)return;
+  const f=inquiryFields();
+  const errorIds={fService:'fServiceError',fName:'fNameError',fEmail:'fEmailError',fSubject:'fSubjectError',fMsg:'fMsgError'};
+  Object.values(f).forEach(field=>{
+    const clear=()=>{if(field.getAttribute('aria-invalid')==='true')setFieldError(field,errorIds[field.id],false);};
+    field.addEventListener('input',clear);
+    field.addEventListener('change',clear);
+  });
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const invalid=validateInquiry();
+    if(invalid){
+      formNote('Please complete the highlighted fields, then try again.','error');
+      invalid.focus();
+      return;
+    }
+    const url=TELEGRAM_INQUIRY_URL+'?text='+encodeURIComponent(inquiryText());
+    const opened=window.open(url,'_blank','noopener');
+    if(opened){
+      formNote('Telegram is opening with your message ready. Please press Send in Telegram to deliver it — nothing has been sent yet.','success');
+    }else{
+      formNote('Telegram could not open automatically in this browser. Tap “Copy Message”, then paste it into Telegram @Hunter_1B4H14 and press Send.','error');
+      document.getElementById('copyInquiry').focus();
+    }
+  });
+  document.getElementById('copyInquiry').addEventListener('click',async()=>{
+    const invalid=validateInquiry();
+    if(invalid){
+      formNote('Please complete the highlighted fields, then copy your message.','error');
+      invalid.focus();
+      return;
+    }
+    try{
+      await copyText(inquiryText());
+      formNote('Message copied. Open Telegram @Hunter_1B4H14, paste it there, and press Send.','success');
+    }catch(e){
+      formNote('Copy failed on this browser. Please use “Send Inquiry via Telegram” instead, or copy your message manually.','error');
+    }
+  });
+})();
 /* ---- Admin panel data (data/site.json): notice, notice cards, promo ----
    Hero/texts/accent are intentionally NOT auto-applied: the approved
    premium copy stays until the owner updates those admin values. */
