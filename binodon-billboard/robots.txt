@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /binodon-billboard/
+
+Sitemap: https://darkibrahim193-tech.github.io/binodon-billboard/sitemap.xml
