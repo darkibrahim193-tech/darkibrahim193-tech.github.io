@@ -3908,9 +3908,10 @@ footer{background:var(--emerald);color:#dce8d8;border-top:3px solid var(--amber)
        The live site's address must be an allowed redirect URL in
        Supabase Auth settings, otherwise the link falls back to the
        project's Site URL. */
-    /* No redirect param: Supabase Auth Site URL is the live address,
-       so the emailed link returns there. */
-    sbFetch("/auth/v1/otp", {
+    /* Explicit redirect_to: without it the emailed link falls back
+       to the project Site URL (portfolio root), where no session is
+       captured. The billboard address is an allowed redirect URL. */
+    sbFetch("/auth/v1/otp?redirect_to=" + encodeURIComponent("https://darkibrahim193-tech.github.io/binodon-billboard/"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: email, create_user: true })
@@ -5375,9 +5376,10 @@ footer{background:var(--emerald);color:#dce8d8;border-top:3px solid var(--amber)
     }
     btn.disabled = true;
     btn.textContent = "লিংক পাঠানো হচ্ছে…";
-    /* No redirect param: Supabase Auth Site URL is the live address,
-       so the emailed link returns there. */
-    sbFetch("/auth/v1/otp", {
+    /* Explicit redirect_to: without it the emailed link falls back
+       to the project Site URL (portfolio root), where no session is
+       captured. The billboard address is an allowed redirect URL. */
+    sbFetch("/auth/v1/otp?redirect_to=" + encodeURIComponent("https://darkibrahim193-tech.github.io/binodon-billboard/"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: email, create_user: true })
