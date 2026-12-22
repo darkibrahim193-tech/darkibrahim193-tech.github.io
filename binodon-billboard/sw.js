@@ -2,7 +2,7 @@
    Scope: only this folder (GitHub Pages subpath). Caches the page
    shell + own assets for offline fallback. Live price/orders always
    come from the network — API calls are never cached. */
-var CACHE = "binodon-billboard-v4";
+var CACHE = "binodon-billboard-v5";
 var SHELL = [
   "./",
   "./index.html",
