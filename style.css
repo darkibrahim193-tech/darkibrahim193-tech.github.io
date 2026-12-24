@@ -493,3 +493,9 @@ input[type=email]:focus{outline:var(--focus-ring);outline-offset:2px;border-colo
  .safephone-notice-icon{width:68px;height:68px}
  .safephone-actions .btn{flex-basis:100%}
 }
+
+/* SafePhone BD rating */
+.safephone-rating{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:rgba(255,255,255,.02)}
+.safephone-rating-title{font-weight:800;font-size:1.05rem;margin:0}
+.safephone-rating .star-rating{border-top:0;margin-top:6px;padding-top:0}
+.safephone-rating .star-btn{font-size:2rem;min-width:48px;min-height:52px}
