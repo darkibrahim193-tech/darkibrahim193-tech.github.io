@@ -417,7 +417,7 @@ async function copyText(text){
       stars.appendChild(btn);widget.buttons.push(btn);
     });
     const mine=stored(slug);
-    label.textContent=mine?'Your rating: '+mine+'★':(kind==='tool'?'Rate this tool':'Rate this PDF');
+    label.textContent=mine?'Your rating: '+mine+'★':(kind==='tool'?'Rate this tool':kind==='app'?'Rate this app':'Rate this PDF');
     paint(widget,mine);
     wrap.appendChild(stars);wrap.appendChild(countEl);wrap.appendChild(label);
     (widgets[slug]=widgets[slug]||[]).push(widget);
@@ -438,6 +438,8 @@ async function copyText(text){
     const h3=card.querySelector('h3');
     card.appendChild(createWidget(slug,h3?h3.textContent.trim():slug,'tool'));
   });
+  const safephoneMount=document.getElementById('safephoneRating');
+  if(safephoneMount)safephoneMount.appendChild(createWidget('safephone-bd','SafePhone BD','app'));
   /* Optional rating popup after a PDF download starts */
   const popup=document.createElement('div');
   popup.className='rating-popup';popup.setAttribute('role','dialog');popup.setAttribute('aria-label','Rate this PDF');
