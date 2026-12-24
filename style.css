@@ -418,3 +418,78 @@ input[type=email]:focus{outline:var(--focus-ring);outline-offset:2px;border-colo
 #inquiryForm .form-privacy{font-size:.85rem;margin:12px 0 0}
 #inquiryForm .form-privacy a{color:var(--silver);font-weight:700}
 @media(max-width:560px){#inquiryForm .form-actions .btn{flex-basis:100%}}
+
+/* SafePhone BD v2.0.0 highlight (notice card + section) */
+.safephone-bn{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif}
+.safephone-tag{display:inline-block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:999px;padding:5px 14px}
+.safephone-notice{margin-top:18px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:linear-gradient(120deg,#2a060d,#160409 45%,var(--surface));border:1px solid var(--red-line);border-left:5px solid var(--red);border-radius:20px;padding:26px 30px;box-shadow:var(--shadow-card)}
+.safephone-notice-icon{width:84px;height:84px;flex:none;border-radius:20px;border:1px solid var(--red-line);object-fit:cover}
+.safephone-notice-body{flex:1 1 320px;min-width:0}
+.safephone-notice-title{font-family:var(--font-display);font-size:clamp(1.35rem,3vw,1.9rem);font-weight:800;line-height:1.2;margin:10px 0 2px}
+.safephone-notice-bn{font-size:1.25rem;font-weight:700;color:var(--red-soft);line-height:1.5}
+.safephone-notice-line{color:var(--silver);margin-top:4px}
+.safephone-notice-actions{display:flex;gap:12px;flex-wrap:wrap}
+.safephone-notice-actions .btn{min-height:52px}
+.safephone-section{background:linear-gradient(180deg,#140409,var(--bg) 340px);border-top:1px solid var(--red-line);border-bottom:1px solid var(--line)}
+.safephone-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:start}
+.safephone-grid>*{min-width:0}
+.safephone-title-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.safephone-icon{width:92px;height:92px;border-radius:22px;border:1px solid var(--red-line);object-fit:cover;box-shadow:var(--shadow-card)}
+.safephone-title-row h3{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3rem);font-weight:800;line-height:1.05}
+.safephone-version{display:inline-block;vertical-align:middle;background:var(--red);color:#fff;font-family:var(--font-mono);font-size:.85rem;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:5px 14px;margin-left:6px}
+.safephone-headline{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;color:var(--red-soft);line-height:1.5}
+.safephone-desc{color:var(--silver);font-size:1.05rem;margin:22px 0 26px;max-width:62ch}
+.safephone-chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.safephone-chips li{display:inline-flex;align-items:center;gap:9px;background:var(--surface2);border:1px solid var(--line-strong);border-radius:999px;padding:10px 16px;font-weight:700;font-size:.92rem;min-height:44px}
+.safephone-chips li::before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--red-bright)}
+.safephone-chips li:nth-child(2)::before{background:#22d3ee}
+.safephone-chips li:nth-child(3)::before{background:#ffb020}
+.safephone-chips li:nth-child(4)::before{background:#34d399}
+.safephone-chips li:nth-child(5)::before{background:#a78bfa}
+.safephone-chips li:nth-child(6)::before{background:#f472b6}
+.safephone-chips li:nth-child(7)::before{background:#60a5fa}
+.safephone-chips li:nth-child(8)::before{background:#facc15}
+.safephone-specs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+.safephone-specs div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.safephone-specs dt{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red-bright);margin-bottom:5px}
+.safephone-specs dd{font-weight:700;color:#fff;overflow-wrap:anywhere}
+.safephone-steps{list-style:none;counter-reset:safephone-step;display:grid;gap:12px;margin-bottom:30px}
+.safephone-steps li{counter-increment:safephone-step;position:relative;color:var(--silver);padding:8px 0 8px 56px;min-height:40px}
+.safephone-steps li::before{content:counter(safephone-step);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.safephone-steps strong{color:#fff}
+.safephone-actions{display:flex;flex-wrap:wrap;gap:12px}
+.safephone-actions .btn{min-height:54px;flex:1 1 220px;text-align:center;white-space:normal}
+.safephone-actions .safephone-download{flex-basis:100%;font-size:1.08rem;padding:16px 28px;box-shadow:0 12px 32px rgba(200,16,46,.35)}
+.safephone-support{color:var(--muted);margin-top:18px}
+.safephone-support a{color:var(--red-bright);font-weight:700}
+.safephone-verify{margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--silver);font-size:.92rem}
+.safephone-verify strong{color:#fff}
+.safephone-verify code{display:block;font-family:var(--font-mono);font-size:.78rem;line-height:1.7;color:var(--red-soft);word-break:break-all;overflow-wrap:anywhere;margin:6px 0 12px}
+.safephone-verify code:last-child{margin-bottom:0}
+.safephone-shots{display:grid;gap:26px;justify-items:center}
+.safephone-phone{width:min(340px,100%);background:#000;border:2px solid var(--red-line);border-radius:36px;padding:10px;box-shadow:var(--shadow-pop)}
+.safephone-phone img{width:100%;border-radius:28px}
+.safephone-shot-card{width:min(420px,100%);background:#000;border:1px solid var(--line-strong);border-radius:24px;padding:10px;box-shadow:var(--shadow-card)}
+.safephone-shot-card img{width:100%;border-radius:16px}
+.safephone-shots figcaption{color:var(--muted);font-size:.88rem;text-align:center;padding:12px 8px 6px}
+@media(max-width:1280px){
+ .nav{gap:14px}
+ .nav-links a{padding:10px 8px;font-size:.88rem}
+ .brand{letter-spacing:.08em}
+}
+@media(max-width:1024px){
+ .safephone-grid{grid-template-columns:1fr;gap:44px}
+ .safephone-shots{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media(max-width:700px){
+ .safephone-shots{grid-template-columns:1fr}
+ .safephone-notice{padding:24px 22px}
+ .safephone-notice-actions{width:100%}
+ .safephone-notice-actions .btn{flex:1;padding:12px 14px}
+}
+@media(max-width:560px){
+ .safephone-specs{grid-template-columns:1fr}
+ .safephone-icon{width:76px;height:76px}
+ .safephone-notice-icon{width:68px;height:68px}
+ .safephone-actions .btn{flex-basis:100%}
+}
