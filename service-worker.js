@@ -1,30 +1,45 @@
-/* DARK IBRAHIM — service worker
-   Strategy (updates first, offline second):
-   - HTML / navigations: NETWORK-FIRST, so a newly published website
-     is always shown when online. Cached copy is only an offline fallback.
-   - Same-origin static assets (css/js/images/fonts): stale-while-revalidate.
-   - PDF guides are NEVER cached.
-   - Cross-origin requests are left completely alone.
-   Bump CACHE_VERSION whenever this file's logic changes. */
+/* DARK IBRAHIM — service worker v2 (Phase 12)
+   Strategies:
+   - Navigations/HTML: NETWORK-FIRST (updates first), cached copy or
+     offline.html only when offline.
+   - CSS/JS/manifest: stale-while-revalidate (fast, never stale forever).
+   - Images: cache-first with an entry cap.
+   - NEVER cached: admin/, data/, PDFs, cross-origin (incl. api.github.com),
+     non-GET. No private/sensitive content is stored.
+   - Install precaches the app shell; each file is added individually so one
+     missing optional asset can never break installation.
+   - Updates do NOT force-reload: the page shows an update prompt and only
+     then posts SKIP_WAITING. */
 "use strict";
 
-var CACHE_VERSION = "v1";
+var CACHE_VERSION = "v5";
 var CACHE_NAME = "dark-ibrahim-" + CACHE_VERSION;
 var OFFLINE_URL = "offline.html";
+var IMAGE_LIMIT = 60;
 var PRECACHE = [
+  "./",
+  "index.html",
   OFFLINE_URL,
+  "style.css",
+  "script.js",
+  "pwa-register.js",
   "manifest.json",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-192.png",
-  "icons/icon-maskable-512.png"
+  "icons/icon-maskable-512.png",
+  "assets/official-logo-192.jpg",
+  "assets/official-logo-480.jpg"
 ];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(PRECACHE); })
-      .then(function () { return self.skipWaiting(); })
+    caches.open(CACHE_NAME).then(function (cache) {
+      return Promise.all(PRECACHE.map(function (url) {
+        return cache.add(url).catch(function () { /* optional asset missing: skip */ });
+      }));
+    })
+    /* No skipWaiting here: updates wait for the visitor's tap. */
   );
 });
 
@@ -38,8 +53,26 @@ self.addEventListener("activate", function (event) {
   );
 });
 
-function isPdf(url) {
-  return /\.pdf($|\?)/i.test(url.pathname + url.search);
+self.addEventListener("message", function (event) {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
+function isNeverCache(url) {
+  return /(^|\/)(admin|data)(\/|$)/.test(url.pathname) ||
+         /\.pdf($|\?)/i.test(url.pathname + url.search);
+}
+
+function trimCache(cache, limit) {
+  return cache.keys().then(function (keys) {
+    var images = keys.filter(function (req) {
+      return /\.(png|jpe?g|webp|svg|gif|ico)($|\?)/i.test(req.url);
+    });
+    var excess = images.length - limit;
+    if (excess <= 0) return undefined;
+    return Promise.all(images.slice(0, excess).map(function (req) {
+      return cache.delete(req);
+    }));
+  });
 }
 
 self.addEventListener("fetch", function (event) {
@@ -47,40 +80,57 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
 
   var url = new URL(request.url);
-  if (url.origin !== self.location.origin) return; // cross-origin: untouched
-  if (isPdf(url)) return; // never cache PDF guides
+  if (url.origin !== self.location.origin) return;
+  if (isNeverCache(url)) return;
 
-  // Navigations / HTML: network-first so website updates appear immediately.
   if (request.mode === "navigate" || request.destination === "document") {
     event.respondWith(
       fetch(request).then(function (response) {
-        var copy = response.clone();
-        caches.open(CACHE_NAME).then(function (cache) {
-          cache.put(request, copy);
-        });
+        if (response && response.ok) {
+          var copy = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+        }
         return response;
       }).catch(function () {
         return caches.match(request, { ignoreSearch: true }).then(function (cached) {
-          return cached || caches.match(OFFLINE_URL);
+          return cached || caches.match("index.html", { ignoreSearch: true })
+            .then(function (home) { return home || caches.match(OFFLINE_URL); });
         });
       })
     );
     return;
   }
 
-  // Static assets: serve cache fast, refresh in the background.
+  var isImage = request.destination === "image" ||
+    /\.(png|jpe?g|webp|svg|gif|ico)($|\?)/i.test(url.pathname + url.search);
+
+  if (isImage) {
+    event.respondWith(
+      caches.match(request, { ignoreSearch: true }).then(function (cached) {
+        if (cached) return cached;
+        return fetch(request).then(function (response) {
+          if (response && response.ok) {
+            var copy = response.clone();
+            caches.open(CACHE_NAME).then(function (cache) {
+              cache.put(request, copy).then(function () { trimCache(cache, IMAGE_LIMIT); });
+            });
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(request).then(function (cached) {
-      var network = fetch(request).then(function (response) {
-        if (response && response.ok) {
-          var copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(request, copy);
-          });
-        }
-        return response;
-      }).catch(function () { return cached; });
-      return cached || network;
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.match(request, { ignoreSearch: true }).then(function (cached) {
+        var network = fetch(request).then(function (response) {
+          if (response && response.ok) cache.put(request, response.clone());
+          return response;
+        }).catch(function () { return cached; });
+        return cached || network;
+      });
     })
   );
 });
