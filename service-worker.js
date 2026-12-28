@@ -12,7 +12,7 @@
      then posts SKIP_WAITING. */
 "use strict";
 
-var CACHE_VERSION = "v5";
+var CACHE_VERSION = "v6";
 var CACHE_NAME = "dark-ibrahim-" + CACHE_VERSION;
 var OFFLINE_URL = "offline.html";
 var IMAGE_LIMIT = 60;
