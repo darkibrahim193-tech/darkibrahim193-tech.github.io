@@ -1,21 +1,21 @@
 {
-  "backed_up_at": "2026-12-21T09:46:52+06:00",
+  "backed_up_at": "2026-12-28T09:46:46+06:00",
   "source": "https://abacus.jasoncameron.dev namespace darkibrahim193-tech-github-io",
   "views": {
-    "total": 303,
-    "today_date": "2026-12-21",
+    "total": 371,
+    "today_date": "2026-12-28",
     "today": 2
   },
   "rating_global": {
     "net_by_stars": {
       "1": 7,
-      "2": 1,
+      "2": 0,
       "3": 0,
       "4": 3,
-      "5": 311
+      "5": 313
     },
-    "count": 322,
-    "average": 4.89
+    "count": 323,
+    "average": 4.9
   },
   "tools": {
     "ai-agent-honeypot": {
@@ -76,13 +76,13 @@
     "dark-cors-inspector": {
       "net_by_stars": {
         "1": 0,
-        "2": 1,
+        "2": 0,
         "3": 0,
         "4": 0,
-        "5": 4
+        "5": 5
       },
       "count": 5,
-      "average": 4.4
+      "average": 5.0
     },
     "dark-ext-auditor": {
       "net_by_stars": {
