@@ -904,3 +904,22 @@ html.reduce-motion .star-btn:hover,html.reduce-motion .star-btn:active{transform
 .pdf-row+.pdf-row{border-top:1px solid var(--line)}
 .pdf-row:hover{background:linear-gradient(90deg,rgba(208,0,0,.10),#121214)}
 @media(max-width:860px){.pdf-row{grid-template-columns:36px 1fr auto;padding:16px}.pdf-row .chip{display:none}}
+
+/* ===== PDF Guides cards + animation (2026-12-28) ===== */
+.pdf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px}
+.pdf-card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(18,18,20,.94) 46%,rgba(208,0,0,.055));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;transition-delay:var(--d,0ms)}
+.pdf-card:hover{transform:translateY(-7px);border-color:rgba(255,46,66,.6);box-shadow:0 18px 42px rgba(0,0,0,.55),0 0 24px rgba(208,0,0,.20);transition-delay:0ms}
+.pdf-card-top{display:flex;align-items:center;justify-content:space-between}
+.pdf-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;color:#FF2E42;border:1px solid rgba(255,46,66,.4);background:rgba(208,0,0,.10);transition:transform .35s ease,box-shadow .35s ease}
+.pdf-icon svg{width:24px;height:24px}
+.pdf-card:hover .pdf-icon{transform:translateY(-3px) scale(1.07);box-shadow:0 0 18px rgba(208,0,0,.45)}
+.pdf-card h3{font-size:1.05rem;line-height:1.35}
+.pdf-card h3 .ver{color:var(--red-text);font-size:.85rem}
+.pdf-card p{color:var(--silver);font-size:.94rem}
+.pdf-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.pdf-download{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;padding:12px 16px;border:1px solid rgba(255,46,66,.55);border-radius:12px;color:#fff;font-weight:800;text-decoration:none;background:rgba(208,0,0,.12);transition:background .3s ease,box-shadow .3s ease,transform .3s ease}
+.pdf-download:hover{background:var(--red);box-shadow:0 10px 26px rgba(208,0,0,.45);transform:translateY(-2px)}
+@media(max-width:560px){.pdf-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pdf-card,.pdf-icon,.pdf-download{transition:none}.pdf-card:hover{transform:none}}
+.js .pdf-card.reveal{transition:opacity .7s var(--ease),transform .45s ease,border-color .35s ease,box-shadow .35s ease;transition-delay:var(--d,0ms)}
+.js .pdf-card.reveal:hover{transition-delay:0ms}
