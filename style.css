@@ -896,3 +896,11 @@ html.reduce-motion .star-btn:hover,html.reduce-motion .star-btn:active{transform
  .promo-row input{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){.notice-card{transition:none}}
+
+/* ===== PDF Guides section (restored 2026-12-28) ===== */
+.pdf-subhead{font-size:1.25rem;font-weight:800;margin:34px 0 16px}
+.pdf-list{border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden}
+.pdf-row{display:grid;grid-template-columns:52px 1fr auto auto;gap:18px;align-items:center;padding:20px 24px;background:linear-gradient(90deg,rgba(255,255,255,.025),#111113)}
+.pdf-row+.pdf-row{border-top:1px solid var(--line)}
+.pdf-row:hover{background:linear-gradient(90deg,rgba(208,0,0,.10),#121214)}
+@media(max-width:860px){.pdf-row{grid-template-columns:36px 1fr auto;padding:16px}.pdf-row .chip{display:none}}
