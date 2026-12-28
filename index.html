@@ -158,6 +158,27 @@
  ]
 }
 </script>
+<style id="pdf-card-css">
+/* ===== PDF Guides cards + animation (2026-12-28) ===== */
+.pdf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px}
+.pdf-card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(18,18,20,.94) 46%,rgba(208,0,0,.055));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;transition-delay:var(--d,0ms)}
+.pdf-card:hover{transform:translateY(-7px);border-color:rgba(255,46,66,.6);box-shadow:0 18px 42px rgba(0,0,0,.55),0 0 24px rgba(208,0,0,.20);transition-delay:0ms}
+.pdf-card-top{display:flex;align-items:center;justify-content:space-between}
+.pdf-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;color:#FF2E42;border:1px solid rgba(255,46,66,.4);background:rgba(208,0,0,.10);transition:transform .35s ease,box-shadow .35s ease}
+.pdf-icon svg{width:24px;height:24px}
+.pdf-card:hover .pdf-icon{transform:translateY(-3px) scale(1.07);box-shadow:0 0 18px rgba(208,0,0,.45)}
+.pdf-card h3{font-size:1.05rem;line-height:1.35}
+.pdf-card h3 .ver{color:var(--red-text);font-size:.85rem}
+.pdf-card p{color:var(--silver);font-size:.94rem}
+.pdf-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.pdf-download{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;padding:12px 16px;border:1px solid rgba(255,46,66,.55);border-radius:12px;color:#fff;font-weight:800;text-decoration:none;background:rgba(208,0,0,.12);transition:background .3s ease,box-shadow .3s ease,transform .3s ease}
+.pdf-download:hover{background:var(--red);box-shadow:0 10px 26px rgba(208,0,0,.45);transform:translateY(-2px)}
+@media(max-width:560px){.pdf-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pdf-card,.pdf-icon,.pdf-download{transition:none}.pdf-card:hover{transform:none}}
+.js .pdf-card.reveal{transition:opacity .7s var(--ease),transform .45s ease,border-color .35s ease,box-shadow .35s ease;transition-delay:var(--d,0ms)}
+.js .pdf-card.reveal:hover{transition-delay:0ms}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -639,245 +660,245 @@
   <h3 class="pdf-subhead">Tool PDF Guides — Bengali + English</h3>
   <div class="pdf-grid">
     <article class="pdf-card reveal" style="--d:0ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">01</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">01</span></div>
       <h3>SSL-INSPECTOR <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/ssl-inspector.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:70ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">02</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">02</span></div>
       <h3>DARK-JWT-INSPECTOR <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/jwt-inspector.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:140ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">03</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">03</span></div>
       <h3>IBRAHIM SECURITY FRAMEWORK (ISF) <span class="ver">v8.0.0</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/isf-v8.0.0.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:210ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">04</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">04</span></div>
       <h3>PHISH-GUARD <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/phish-guard.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:280ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">05</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">05</span></div>
       <h3>DARK IBRAHIM Base64 Toolkit <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/base64-toolkit.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:350ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">06</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">06</span></div>
       <h3>DARK RECON SUITE <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/dark-recon-suite.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:0ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">07</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">07</span></div>
       <h3>DARK NETWORK SCANNER <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/dark-network-scanner.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:70ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">08</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">08</span></div>
       <h3>DARK PROMPT STUDIO <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/prompt-studio.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:140ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">09</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">09</span></div>
       <h3>Bug Bounty Toolkit <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/bug-bounty-toolkit.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:210ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">10</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">10</span></div>
       <h3>DARK IBRAHIM INSTA EYE <span class="ver">v5.1.0</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/insta-eye.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:280ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">11</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">11</span></div>
       <h3>DARK IBRAHIM RECON SUITE <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/recon-suite-installer.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:350ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">12</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">12</span></div>
       <h3>HTTP HEADERS SCANNER (Web) <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/http-headers-scanner-web.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:0ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">13</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">13</span></div>
       <h3>HTTP HEADERS SCANNER (CLI) <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/http-headers-scanner-cli.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:70ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">14</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">14</span></div>
       <h3>CORS MISCONFIGURATION CHECKER <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/cors-checker.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:140ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">15</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">15</span></div>
       <h3>DARK CORS INSPECTOR <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/dark-cors-inspector.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:210ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">16</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">16</span></div>
       <h3>Cookie Flags Analyzer <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/cookie-flags-analyzer.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:280ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">17</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">17</span></div>
       <h3>Subdomain Enumerator <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/subdomain-enumerator.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:350ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">18</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">18</span></div>
       <h3>DARK IBRAHIM SECURITY SUITE <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/security-suite.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:0ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">19</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">19</span></div>
       <h3>DARK DNS SECURITY CHECKER <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/dns-security-checker.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:70ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">20</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">20</span></div>
       <h3>PHISHING EMAIL HEADER ANALYZER <span class="ver">v2.0.2</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/phishing-email-header-analyzer.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:140ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">21</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">21</span></div>
       <h3>DARK PHOTO METADATA OSINT <span class="ver">v4.0.4</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/photo-metadata-osint.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:210ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">22</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">22</span></div>
       <h3>PhishGuard AI <span class="ver">v3.0.5</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/phishguard-ai.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:280ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">23</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">23</span></div>
       <h3>DARK SECRET SCANNER <span class="ver">v3.0.7</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/dark-secret-scanner.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:350ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">24</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">24</span></div>
       <h3>WiFi-HomeGuard <span class="ver">v3.2.0</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/wifi-homeguard.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:0ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">25</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">25</span></div>
       <h3>DARKTEX <span class="ver">v4.0.8</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/darktex.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:70ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">26</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">26</span></div>
       <h3>SBOM-TRACKER <span class="ver">v3.0.2</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/sbom-tracker.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:140ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">27</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">27</span></div>
       <h3>LLM-FIREWALL <span class="ver">v6.0.0</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/llm-firewall.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:210ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">28</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">28</span></div>
       <h3>AI AGENT HONEYPOT <span class="ver">v3.0.0</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/ai-agent-honeypot.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:280ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">29</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">29</span></div>
       <h3>DARK-EXT-AUDITOR <span class="ver">v4.0.2</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/dark-ext-auditor.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:350ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">30</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">30</span></div>
       <h3>QR CODE MALWARE SCANNER <span class="ver">v4.0.5</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/qr-code-malware-scanner.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:0ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">31</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">31</span></div>
       <h3>RUGSHIELD Pro <span class="ver">v3.0.6</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/rugshield-pro.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:70ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">32</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">32</span></div>
       <h3>IoT-CAMERA-LEAK-FINDER <span class="ver">v3.2.0</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/iot-camera-leak-finder-v3.2.0.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:140ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">33</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">33</span></div>
       <h3>DARK-WEBSCAN <span class="ver">v3.5.0</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/dark-webscan-v3.5.0.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:210ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">34</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">34</span></div>
       <h3>DARK-RECON-FRAMEWORK <span class="ver">v4.0.6</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/dark-recon-framework-v4.0.6.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:280ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">35</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">35</span></div>
       <h3>DARK-WA-SHIELD <span class="ver">v3.0.7</span></h3>
       <p>PDF Guide — Bengali + English</p>
       <div class="pdf-tags"><span class="chip">PDF Guide</span><span class="chip">Free PDF</span></div>
@@ -887,14 +908,14 @@
   <h3 class="pdf-subhead">Guides &amp; Resources — English</h3>
   <div class="pdf-grid">
     <article class="pdf-card reveal" style="--d:0ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">36</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">36</span></div>
       <h3>Linux DevOps Commands Guide</h3>
       <p>700+ Linux &amp; DevOps Commands — complete command reference (English).</p>
       <div class="pdf-tags"><span class="chip">English PDF</span><span class="chip">Free PDF</span></div>
       <a class="pdf-download" href="pdfs/linux-devops-commands.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
     </article>
     <article class="pdf-card reveal" style="--d:70ms">
-      <div class="pdf-card-top"><span class="pdf-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">37</span></div>
+      <div class="pdf-card-top"><span class="pdf-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span class="tool-no">37</span></div>
       <h3>Complete Web Hacking &amp; Bug Bounty Hunting Roadmap</h3>
       <p>Beginner to Advanced A to Z learning path — 25 sections (English).</p>
       <div class="pdf-tags"><span class="chip">English PDF</span><span class="chip">Free PDF</span></div>
