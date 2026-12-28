@@ -1,6 +1,6 @@
 /* DARK IBRAHIM Admin Panel — no-code editor for his own website.
    Login: his own GitHub fine-grained token, kept only in this
-   browser session (or this device only if he ticks "remember")
+   browser session (sessionStorage only — never localStorage)
    and sent only to api.github.com.
    Pure logic below is exported for node tests. */
 (function (global) {
@@ -1197,8 +1197,29 @@
   /* ---------- browser UI ---------- */
   var $ = function (id) { return document.getElementById(id); };
   var token = "";
-  try { token = sessionStorage.getItem(TOKEN_KEY) ||
-    localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
+  try {
+    localStorage.removeItem(TOKEN_KEY); /* clear any legacy persistent copy */
+    token = sessionStorage.getItem(TOKEN_KEY) || "";
+  } catch (e) {}
+  /* Token is session-only now: retire the old "remember on this phone"
+     checkbox (admin/index.html is outside this change) so the label
+     never promises permanent storage. */
+  (function () {
+    var box = $("rememberToken");
+    if (!box) return;
+    box.checked = false;
+    box.disabled = true;
+    box.style.display = "none";
+    var label = box.parentNode;
+    if (label) {
+      for (var i = 0; i < label.childNodes.length; i++) {
+        if (label.childNodes[i].nodeType === 3) {
+          label.childNodes[i].nodeValue =
+            " Login শুধু এই browser session-এ থাকবে — browser/tab বন্ধ করলে আবার login লাগবে।";
+        }
+      }
+    }
+  })();
   var siteData = null;
   var noticeCardImageData = null; /* {name, base64, type} */
   var editingNoticeCard = -1; /* -1 = new card, else index */
@@ -1446,9 +1467,8 @@
     busy(this, true, "যাচাই হচ্ছে…");
     verifyToken(candidate).then(function () {
       try {
-        var remember = $("rememberToken") && $("rememberToken").checked;
-        (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, candidate);
-        if (!remember) localStorage.removeItem(TOKEN_KEY);
+        sessionStorage.setItem(TOKEN_KEY, candidate);
+        localStorage.removeItem(TOKEN_KEY);
       } catch (e) {}
       $("tokenInput").value = "";
       msg("loginMsg", "");

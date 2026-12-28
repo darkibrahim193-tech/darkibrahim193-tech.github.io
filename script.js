@@ -102,8 +102,11 @@
   dialog.addEventListener('close',function(){if(lastBtn)lastBtn.focus();});
 
   var form=document.getElementById('contactForm');
-  window.__buildTelegramUrl=function(name,service,message){
-    var text='Assalamu Alaikum DARK IBRAHIM, I am '+(name||'...')+'. Service: '+service+'. '+(message||'');
+  window.__buildTelegramUrl=function(name,service,message,email,subject){
+    var text='Assalamu Alaikum DARK IBRAHIM, I am '+(name||'...')+'. Service: '+service+'.';
+    if(subject)text+=' Subject: '+subject+'.';
+    if(email)text+=' Email: '+email+'.';
+    text+=' '+(message||'');
     return 'https://t.me/Hunter_1B4H14?text='+encodeURIComponent(text);
   };
   /* Phase 9: honest frontend-only form — validates, then opens Telegram
@@ -119,6 +122,9 @@
     var fd=new FormData(form);
     var name=String(fd.get('name')||'').trim();
     var message=String(fd.get('message')||'').trim();
+    var emailEl=document.getElementById('cfEmail'),subjectEl=document.getElementById('cfSubject');
+    var email=String(fd.get('email')||(emailEl?emailEl.value:'')||'').trim();
+    var subject=String(fd.get('subject')||(subjectEl?subjectEl.value:'')||'').trim();
     var okName=fieldError(form.elements.name,'cfNameErr',!name);
     var okMsg=fieldError(form.elements.message,'cfMessageErr',!message);
     var status=document.getElementById('cfStatus');
@@ -128,7 +134,7 @@
       return;
     }
     if(status)status.textContent='Opening Telegram Personal — review your message there and press send.';
-    window.open(window.__buildTelegramUrl(name,fd.get('service'),message),'_blank','noopener');
+    window.open(window.__buildTelegramUrl(name,fd.get('service'),message,email,subject),'_blank','noopener');
   });
   ['name','message'].forEach(function(n){
     form.elements[n].addEventListener('input',function(){
@@ -411,6 +417,160 @@ const secs=[...document.querySelectorAll('section[id]')];const links=[...documen
     });
   }
   window.__phase125={tagged:all.length,reduced:reduced(),finePointer:fine,lowPower:lowPower};
+})();
+
+/* ---- Admin panel data (data/site.json): notice, notice cards, promo ----
+   Notice/cards/promo only — hero/texts/design sync is intentionally NOT
+   applied, so the current design copy is never overwritten. All values
+   are rendered with textContent/createElement only, and links are
+   accepted only when they are https:// URLs. If the fetch fails, the
+   static fallback markup stays as-is. */
+(function siteData(){
+  function el(tag,cls,text){
+    var e=document.createElement(tag);
+    if(cls)e.className=cls;
+    if(text)e.textContent=text;
+    return e;
+  }
+  function safeHttps(url){
+    if(typeof url!=='string')return '';
+    url=url.trim();
+    if(!/^https:\/\//i.test(url)||/[\s"'<>]/.test(url))return '';
+    try{return new URL(url).protocol==='https:'?url:'';}catch(e){return '';}
+  }
+  function applyNotice(notice){
+    var banner=document.getElementById('noticeBanner');
+    if(!banner||!notice||typeof notice!=='object')return;
+    if(notice.enabled===false){banner.style.display='none';return;}
+    banner.style.display='';
+    var tag=document.getElementById('noticeTag');
+    if(tag&&typeof notice.tag==='string'&&notice.tag.trim())tag.textContent=notice.tag.trim();
+    var p=document.getElementById('noticeText');
+    if(!p||typeof notice.text!=='string')return;
+    p.textContent='';
+    if(typeof notice.strong==='string'&&notice.strong.trim())
+      p.appendChild(el('strong','',notice.strong.trim()));
+    var label=typeof notice.linkLabel==='string'?notice.linkLabel:'';
+    var url=safeHttps(notice.linkUrl);
+    var at=label?notice.text.indexOf(label):-1;
+    if(at>=0&&url){
+      p.appendChild(document.createTextNode(notice.text.slice(0,at)));
+      var a=el('a','',label);
+      a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+      p.appendChild(a);
+      p.appendChild(document.createTextNode(notice.text.slice(at+label.length)));
+    }else{
+      p.appendChild(document.createTextNode(notice.text));
+    }
+  }
+  function applyNoticeCards(data){
+    var wrap=document.getElementById('noticeCards');
+    if(!wrap)return;
+    var list=(Array.isArray(data.noticeCards)&&data.noticeCards.length)
+      ?data.noticeCards:(data.noticeCard?[data.noticeCard]:[]);
+    wrap.textContent='';
+    list.forEach(function(card){
+      if(!card||typeof card!=='object')return;
+      var name=typeof card.name==='string'?card.name.trim():'';
+      if(card.enabled!==true||!name)return;
+      var art=el('article','notice-card');
+      var image=typeof card.image==='string'?card.image.trim():'';
+      var imgSrc=safeHttps(image);
+      if(!imgSrc&&/^(assets\/)?[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(image))imgSrc=image;
+      if(imgSrc){
+        var img=el('img','notice-card-image');
+        img.src=imgSrc;img.alt=name;img.loading='lazy';
+        art.appendChild(img);
+      }
+      var body=el('div','notice-card-body');
+      if(typeof card.badge==='string'&&card.badge.trim())
+        body.appendChild(el('span','notice-tag',card.badge.trim()));
+      body.appendChild(el('h3','',name));
+      if(typeof card.description==='string'&&card.description.trim())
+        body.appendChild(el('p','',card.description.trim()));
+      var username=typeof card.telegramUsername==='string'
+        ?card.telegramUsername.trim().replace(/^@/,''):'';
+      if(/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)){
+        var a=el('a','btn btn-red',
+          (typeof card.contactLabel==='string'&&card.contactLabel.trim()
+            ?card.contactLabel.trim():'Contact on Telegram')+' \u2197');
+        a.href='https://t.me/'+username+'?text='+
+          encodeURIComponent('Assalamu alaikum, I want to know about '+name+'.');
+        a.target='_blank';a.rel='noopener noreferrer';
+        body.appendChild(a);
+      }
+      art.appendChild(body);
+      wrap.appendChild(art);
+    });
+  }
+  function applyPromo(codes){
+    var section=document.getElementById('promo');
+    if(!section||!Array.isArray(codes))return;
+    var now=new Date();
+    var today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+
+      '-'+String(now.getDate()).padStart(2,'0');
+    function expiryOk(p){
+      return !p.expiry||(/^\d{4}-\d{2}-\d{2}$/.test(p.expiry)&&p.expiry>=today);
+    }
+    var usable=codes.filter(function(p){
+      return p&&p.code&&p.active!==false&&expiryOk(p);
+    });
+    if(!usable.length)return;
+    var input=document.getElementById('promoInput');
+    var result=document.getElementById('promoResult');
+    var applyBtn=document.getElementById('promoApplyBtn');
+    if(!input||!result||!applyBtn)return;
+    section.style.display='';
+    var applies={course:'Course',tool:'Tool',both:'Course & Tools'};
+    function discount(p){
+      var v=String(p.discountValue==null?'':p.discountValue);
+      return p.discountType==='percent'?v+'% off':v+' BDT off';
+    }
+    function check(){
+      var target=(input.value||'').trim().toUpperCase().replace(/\s+/g,'');
+      result.textContent='';
+      if(!target)return;
+      var promo=null;
+      codes.forEach(function(p){
+        if(!promo&&p&&String(p.code||'').trim().toUpperCase().replace(/\s+/g,'')===target)promo=p;
+      });
+      if(!promo||promo.active===false||!expiryOk(promo)){
+        result.appendChild(el('p','promo-error',
+          promo&&promo.expiry&&promo.expiry<today
+            ?'This promo code has expired.'
+            :'That code is not valid. Check it and try again.'));
+        return;
+      }
+      result.appendChild(el('p','promo-discount',
+        discount(promo)+' \u2014 '+(applies[promo.appliesTo]||'Course & Tools')));
+      if(typeof promo.description==='string'&&promo.description.trim())
+        result.appendChild(el('p','',promo.description.trim()));
+      if(promo.expiry)
+        result.appendChild(el('p','','Valid until '+promo.expiry+'.'));
+      if(typeof promo.note==='string'&&promo.note.trim())
+        result.appendChild(el('p','',promo.note.trim()));
+      var claim=el('a','btn btn-red','Claim on Telegram \u2197');
+      claim.target='_blank';claim.rel='noopener noreferrer';
+      claim.href='https://t.me/Hunter_1B4H14?text='+encodeURIComponent(
+        'Assalamu alaikum, I want to claim promo code '+promo.code+
+        ' ('+discount(promo)+' on '+(applies[promo.appliesTo]||'Course & Tools')+').');
+      result.appendChild(claim);
+    }
+    applyBtn.addEventListener('click',check);
+    input.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+  }
+  if(!window.fetch)return;
+  try{
+    fetch('data/site.json',{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(data){
+        if(!data||typeof data!=='object')return;
+        applyNotice(data.notice);
+        applyNoticeCards(data);
+        applyPromo(data.promoCodes);
+      })
+      .catch(function(){/* static fallback stays */});
+  }catch(e){/* static fallback stays */}
 })();
 
 /* ---- Anonymous views + star ratings (Abacus, no cookies) ----
