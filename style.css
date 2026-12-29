@@ -923,3 +923,8 @@ html.reduce-motion .star-btn:hover,html.reduce-motion .star-btn:active{transform
 @media(prefers-reduced-motion:reduce){.pdf-card,.pdf-icon,.pdf-download{transition:none}.pdf-card:hover{transform:none}}
 .js .pdf-card.reveal{transition:opacity .7s var(--ease),transform .45s ease,border-color .35s ease,box-shadow .35s ease;transition-delay:var(--d,0ms)}
 .js .pdf-card.reveal:hover{transition-delay:0ms}
+
+/* ===== Recommended Apps (2026-12-29) ===== */
+.apps-grid{grid-template-columns:repeat(3,1fr)}
+.apps-note{margin-top:22px;color:var(--silver);font-size:.94rem}
+@media(max-width:900px){.apps-grid{grid-template-columns:1fr}}
