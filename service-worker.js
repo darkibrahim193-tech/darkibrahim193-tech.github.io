@@ -2,17 +2,18 @@
    Strategies:
    - Navigations/HTML: NETWORK-FIRST (updates first), cached copy or
      offline.html only when offline.
-   - CSS/JS/manifest: stale-while-revalidate (fast, never stale forever).
+   - CSS/JS/manifest: NETWORK-FIRST (a versioned ?v= URL must never be
+     answered with an older cached copy), cache only as offline fallback.
    - Images: cache-first with an entry cap.
    - NEVER cached: admin/, data/, PDFs, cross-origin (incl. api.github.com),
      non-GET. No private/sensitive content is stored.
    - Install precaches the app shell; each file is added individually so one
      missing optional asset can never break installation.
-   - Updates do NOT force-reload: the page shows an update prompt and only
-     then posts SKIP_WAITING. */
+   - Updates activate immediately (skipWaiting + clients.claim) so a CSS/JS
+     fix reaches visitors on the next load instead of waiting for a tap. */
 "use strict";
 
-var CACHE_VERSION = "v6";
+var CACHE_VERSION = "v7";
 var CACHE_NAME = "dark-ibrahim-" + CACHE_VERSION;
 var OFFLINE_URL = "offline.html";
 var IMAGE_LIMIT = 60;
@@ -38,8 +39,7 @@ self.addEventListener("install", function (event) {
       return Promise.all(PRECACHE.map(function (url) {
         return cache.add(url).catch(function () { /* optional asset missing: skip */ });
       }));
-    })
-    /* No skipWaiting here: updates wait for the visitor's tap. */
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
@@ -122,14 +122,19 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
+  /* CSS/JS/manifest: network-first, exact URL (query string matters).
+     Serving a cached older stylesheet here previously hid live design
+     updates behind the ?v= cache-buster. */
   event.respondWith(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.match(request, { ignoreSearch: true }).then(function (cached) {
-        var network = fetch(request).then(function (response) {
-          if (response && response.ok) cache.put(request, response.clone());
-          return response;
-        }).catch(function () { return cached; });
-        return cached || network;
+    fetch(request).then(function (response) {
+      if (response && response.ok) {
+        var copy = response.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+      }
+      return response;
+    }).catch(function () {
+      return caches.match(request).then(function (cached) {
+        return cached || caches.match(request, { ignoreSearch: true });
       });
     })
   );
