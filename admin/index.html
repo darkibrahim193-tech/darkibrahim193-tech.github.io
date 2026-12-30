@@ -6,14 +6,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
-
 <title>DARK IBRAHIM Admin Panel</title>
-<link rel="icon" href="../logo.jpg">
-<link rel="stylesheet" href="admin.css?v=20261216-phase10">
+<link rel="icon" href="../assets/official-logo-192.jpg">
+<link rel="stylesheet" href="admin.css?v=20261230-v2">
 </head>
 <body>
+<div id="previewBanner" class="preview-banner" style="display:none">
+  PREVIEW — এটা শুধু দেখার জন্য। আসল ওয়েবসাইটে কিছু save হবে না।
+</div>
 <header class="top">
-  <img src="../logo.jpg" alt="" width="44" height="44">
+  <img src="../assets/official-logo-192.jpg" alt="" width="46" height="46">
   <div>
     <h1>DARK IBRAHIM <span>Admin Panel</span></h1>
     <p>কোড না ধরেই নিজের ওয়েবসাইট বদলাও</p>
@@ -21,437 +23,230 @@
 </header>
 
 <main>
-  <p id="globalMsg" class="msg" role="status"></p>
-
   <!-- ===== Login ===== -->
   <section id="loginBox" class="card">
     <h2>🔐 Login</h2>
     <p>এই panel শুধু তোমার জন্য। Login হয় তোমার নিজের GitHub
-    token দিয়ে। Token শুধু এই ফোনের browser-এ থাকে, GitHub ছাড়া
+    token দিয়ে। Token শুধু এই browser session-এ থাকে, GitHub ছাড়া
     আর কোথাও যায় না।</p>
-    <div class="warn">
-      ⚠️ Token কারো সাথে share করো না — আমাকেও (Muse) দিও না।
-      Token যার কাছে, ওয়েবসাইট বদলানোর ক্ষমতা তার কাছে।
-    </div>
-    <h3>প্রথমবার token বানানো (একবারই)</h3>
-    <ol class="steps">
-      <li>নিচের বাটনে চাপ দিয়ে GitHub-এ যাও, নিজের account
-        (<b>darkibrahim193-tech</b>) দিয়ে login করো।</li>
-      <li><b>Token name</b> দাও: <code>website-admin</code></li>
-      <li><b>Expiration</b> নিজের পছন্দমতো দাও (যেমন 90 days)।</li>
-      <li><b>Repository access</b> → <b>Only select repositories</b>
-        → শুধু <code>darkibrahim193-tech.github.io</code> বেছে নাও।</li>
-      <li><b>Permissions</b> → <b>Contents</b> →
-        <b>Read and write</b> দাও। আর কিছু লাগবে না।</li>
-      <li><b>Generate token</b> চেপে token-টা copy করে নিচে বসাও।</li>
-    </ol>
-    <p><a class="btn ghost" target="_blank" rel="noopener"
-      href="https://github.com/settings/personal-access-tokens/new">
-      GitHub-এ token বানাতে যাও ↗</a></p>
-    <label>Token বসাও
+    <div class="warn">⚠️ Token কারো সাথে share করো না — আমাকেও
+    (Muse) দিও না। Token যার কাছে, ওয়েবসাইট বদলানোর ক্ষমতা
+    তার কাছে।</div>
+    <details class="token-help">
+      <summary>প্রথমবার token বানানো (একবারই) — এখানে চাপ দাও</summary>
+      <ol class="steps">
+        <li>নিচের বাটনে চাপ দিয়ে GitHub-এ যাও, নিজের account
+          (<b>darkibrahim193-tech</b>) দিয়ে login করো।</li>
+        <li><b>Token name</b> দাও: <code>website-admin</code></li>
+        <li><b>Expiration</b> নিজের পছন্দমতো দাও (যেমন 1 year)।</li>
+        <li><b>Repository access</b> → <b>Only select repositories</b>
+          → শুধু <code>darkibrahim193-tech.github.io</code> বেছে নাও।</li>
+        <li><b>Permissions</b> → <b>Contents</b> →
+          <b>Read and write</b> দাও। আর কিছু লাগবে না।</li>
+        <li><b>Generate token</b> চেপে token-টা copy করে নিচে বসাও।</li>
+      </ol>
+      <p><a class="btn ghost" target="_blank" rel="noopener"
+        href="https://github.com/settings/personal-access-tokens/new">
+        GitHub-এ token বানাতে যাও ↗</a></p>
+    </details>
+    <label class="field"><span>Token বসাও</span>
       <input id="tokenInput" type="password" autocomplete="off"
         placeholder="github_pat_...">
     </label>
-    <p style="margin:10px 0">Login শুধু এই browser session-এ থাকবে — browser/tab বন্ধ করলে আবার login লাগবে।</p>
-      <button id="loginBtn" class="btn primary" type="button">Login করো</button>
+    <button id="loginBtn" class="btn primary big" type="button">
+      Login করো</button>
     <p id="loginMsg" class="msg" role="status"></p>
   </section>
 
   <!-- ===== Panel ===== -->
-  <div id="panelBox" style="display:none">
-    <section class="card">
-      <div class="row between">
-        <h2>📊 ওয়েবসাইটের অবস্থা</h2>
-        <button id="logoutBtn" class="btn danger" type="button">Logout</button>
-      </div>
+  <div id="panel" style="display:none">
+
+    <section class="view" id="view-dashboard">
       <div class="stats">
-        <div class="stat"><span id="statTools">…</span><small>মোট tool</small></div>
-        <div class="stat"><span id="statMembers">…</span><small>Member</small></div>
-        <div class="stat"><span id="statPdfs">…</span><small>PDF guide</small></div>
-        <div class="stat wide"><span id="statCommit">…</span><small>শেষ পরিবর্তন</small></div>
+        <div class="stat"><b id="statTools">–</b><span>Tool</span></div>
+        <div class="stat"><b id="statPdfs">–</b><span>PDF Guide</span></div>
+        <div class="stat"><b id="statFaqs">–</b><span>FAQ</span></div>
+        <div class="stat"><b id="statNotice">–</b><span>Notice</span></div>
       </div>
-      <p class="links">
-        <a target="_blank" rel="noopener"
-          href="https://darkibrahim193-tech.github.io/">ওয়েবসাইট দেখো ↗</a>
-        <a target="_blank" rel="noopener"
-          href="https://github.com/darkibrahim193-tech/darkibrahim193-tech.github.io">GitHub repo ↗</a>
-      </p>
+      <p class="hint">কী বদলাতে চাও? নিচের একটা card-এ চাপ দাও।</p>
+      <div class="menu">
+        <button type="button" class="menu-card" data-go="tools">
+          <span class="menu-icon">🛠️</span><strong>Tools</strong>
+          <small>যোগ / edit / delete / সাজাও</small></button>
+        <button type="button" class="menu-card" data-go="pdfs">
+          <span class="menu-icon">📄</span><strong>PDF Guides</strong>
+          <small>যোগ / edit / delete / upload</small></button>
+        <button type="button" class="menu-card" data-go="notice">
+          <span class="menu-icon">📢</span><strong>Notice + Card</strong>
+          <small><span id="statCards">0</span>টা card আছে</small></button>
+        <button type="button" class="menu-card" data-go="promo">
+          <span class="menu-icon">🎟️</span><strong>Promo Code</strong>
+          <small><span id="statPromo">0</span>টা code আছে</small></button>
+        <button type="button" class="menu-card" data-go="faq">
+          <span class="menu-icon">❓</span><strong>FAQ</strong>
+          <small>প্রশ্ন-উত্তর যোগ / edit / delete</small></button>
+        <button type="button" class="menu-card" data-go="texts">
+          <span class="menu-icon">✏️</span><strong>লেখা + Logo</strong>
+          <small>Hero, About, Telegram, Logo</small></button>
+      </div>
+      <div class="card">
+        <h2>🕘 History / Backup</h2>
+        <p>প্রতিটা পরিবর্তন GitHub-এ save থাকে। ভুল হলে আগের
+        অবস্থায় ফেরা যায়।</p>
+        <p class="btn-row">
+          <a class="btn ghost" target="_blank" rel="noopener"
+            href="https://darkibrahim193-tech.github.io/">ওয়েবসাইট দেখো ↗</a>
+          <a class="btn ghost" target="_blank" rel="noopener"
+            href="https://github.com/darkibrahim193-tech/darkibrahim193-tech.github.io/commits/main">History দেখো ↗</a>
+        </p>
+        <button id="logoutBtn" class="btn danger-ghost" type="button">
+          Logout করো</button>
+      </div>
     </section>
 
-    <nav class="tabs" id="tabs" aria-label="Admin sections">
-      <button type="button" data-tab="tools" class="tab is-active">🛠️ Tools</button>
-      <button type="button" data-tab="members" class="tab">👥 Members</button>
-      <button type="button" data-tab="texts" class="tab">✏️ লেখা</button>
-      <button type="button" data-tab="links" class="tab">🔗 Links</button>
-      <button type="button" data-tab="images" class="tab">🖼️ ছবি</button>
-      <button type="button" data-tab="pdfs" class="tab">📄 PDF</button>
-      <button type="button" data-tab="promo" class="tab">🎟️ Promo Code</button>
-      <button type="button" data-tab="design" class="tab">🎨 Design</button>
-      <button type="button" data-tab="history" class="tab">🕘 History</button>
-    </nav>
-
-    <section class="card" data-panel="texts">
-      <h2>📢 Notice banner</h2>
-      <p class="hint">ওয়েবসাইটের উপরের ঘোষণা। বন্ধ করলে আর দেখাবে না।</p>
-      <label class="check">
-        <input id="noticeEnabled" type="checkbox"> Notice চালু রাখো
-      </label>
-      <label>Tag (ছোট লেবেল)
-        <input id="noticeTag" type="text" placeholder="Account Update">
-      </label>
-      <label>মোটা লেখা (শুরুর অংশ)
-        <input id="noticeStrong" type="text">
-      </label>
-      <label>বাকি লেখা
-        <textarea id="noticeText" rows="4"></textarea>
-      </label>
-      <label>Link-এর লেখা (লেখার ভেতরে থাকতে হবে)
-        <input id="noticeLinkLabel" type="text" placeholder="darkibrahim193-tech">
-      </label>
-      <label>Link (https://…)
-        <input id="noticeLinkUrl" type="url" placeholder="https://github.com/darkibrahim193-tech">
-      </label>
-      <button id="noticeSaveBtn" class="btn primary" type="button">Notice সেভ করো</button>
+    <section class="view" id="view-tools" style="display:none">
+      <button type="button" class="back" data-go="dashboard">← ফিরে যাও</button>
+      <h2 class="view-title">🛠️ Tools</h2>
+      <input id="toolSearch" class="search" type="search"
+        placeholder="🔎 Tool খুঁজো…">
+      <button id="addToolBtn" class="btn primary big" type="button">
+        ➕ নতুন tool যোগ করো</button>
+      <div id="toolList" class="list"></div>
     </section>
 
-    <section class="card" data-panel="texts">
-      <h2>🃏 Notice-এর নিচের Card — Tool-এর ছবি + Contact</h2>
-      <p class="hint">ISF paid version-এর মতো tool-এর ছবি,
-      নাম আর Telegram contact button notice-এর ঠিক নিচে দেখাবে।
-      <b>একটার বেশি card-ও যোগ করা যাবে</b> — প্রতিটা tool-এর
-      জন্য আলাদা card। বন্ধ রাখলে ওয়েবসাইটে দেখাবে না।</p>
-      <div id="noticeCardList"></div>
-      <button id="noticeCardNewBtn" class="btn ghost" type="button">
+    <section class="view" id="view-pdfs" style="display:none">
+      <button type="button" class="back" data-go="dashboard">← ফিরে যাও</button>
+      <h2 class="view-title">📄 PDF Guides</h2>
+      <input id="pdfSearch" class="search" type="search"
+        placeholder="🔎 PDF খুঁজো…">
+      <button id="addPdfBtn" class="btn primary big" type="button">
+        ➕ নতুন PDF যোগ করো</button>
+      <div id="pdfList" class="list"></div>
+    </section>
+
+    <section class="view" id="view-notice" style="display:none">
+      <button type="button" class="back" data-go="dashboard">← ফিরে যাও</button>
+      <h2 class="view-title">📢 Notice</h2>
+      <div class="card">
+        <label class="field check-field">
+          <input id="noticeEnabled" type="checkbox" class="check">
+          <span>Notice ওয়েবসাইটে দেখাবে</span></label>
+        <label class="field"><span>ছোট tag</span>
+          <input id="noticeTag" type="text" placeholder="Account Update"></label>
+        <label class="field"><span>মোটা লেখা (শুরুতে)</span>
+          <input id="noticeStrong" type="text"></label>
+        <label class="field"><span>মূল লেখা</span>
+          <textarea id="noticeText" rows="4"></textarea></label>
+        <label class="field"><span>Link-এর লেখা</span>
+          <input id="noticeLinkLabel" type="text"></label>
+        <label class="field"><span>Link</span>
+          <input id="noticeLinkUrl" type="url" placeholder="https://..."></label>
+        <button id="saveNoticeBtn" class="btn primary big" type="button">
+          Notice save করো</button>
+      </div>
+      <h2 class="view-title">🃏 Notice-এর নিচের Card</h2>
+      <p class="hint">Paid tool-এর ছবি + Telegram contact দেখানোর জন্য।</p>
+      <button id="addCardBtn" class="btn primary big" type="button">
         ➕ নতুন card যোগ করো</button>
-      <p class="hint" id="noticeCardFormHint"></p>
-      <label class="check">
-        <input id="noticeCardEnabled" type="checkbox">
-        Card চালু রাখো (ওয়েবসাইটে দেখাবে)
-      </label>
-      <label>Tool বেছে নাও
-        <select id="noticeCardTool">
-          <option value="ISF — Paid Version">ISF — Paid Version</option>
-          <option value="Other Tools">Other Tools</option>
-        </select>
-      </label>
-      <label>নিজের tool-এর নাম (Other Tools হলে লিখতেই হবে;
-        লিখলে এই নামটাই card-এ দেখাবে)
-        <input id="noticeCardCustomName" type="text"
-          placeholder="যেমন: ISF Premium">
-      </label>
-      <label>Badge (ছোট লেবেল)
-        <input id="noticeCardBadge" type="text"
-          placeholder="Paid Version / Coming Soon">
-      </label>
-      <label>বর্ণনা (ওয়েবসাইটে English-এ দেখাবে)
-        <textarea id="noticeCardDesc" rows="3"
-          placeholder="What this tool offers, in simple English."></textarea>
-      </label>
-      <label>Tool-এর ছবি upload (JPG/PNG/WebP — বড় ছবিও চলবে,
-        panel নিজে ছোট করে নেবে)
-        <input id="noticeCardImageFile" type="file"
-          accept="image/jpeg,image/png,image/webp">
-      </label>
-      <div id="noticeCardImagePreview"></div>
-      <label>Telegram username — contact button-এর জন্য
-        (শুধু username দিলেই হবে)
-        <input id="noticeCardTelegram" type="text"
-          placeholder="@Hunter_1B4H14">
-      </label>
-      <label>Contact button-এর লেখা
-        <input id="noticeCardContactLabel" type="text"
-          placeholder="Contact on Telegram">
-      </label>
-      <button id="noticeCardSaveBtn" class="btn primary" type="button">Card সেভ করো</button>
+      <div id="cardList" class="list"></div>
     </section>
 
-    <section class="card" data-panel="texts">
-      <h2>✏️ Hero লেখা (নামের নিচের পরিচিতি)</h2>
-      <label>Availability লেখা
-        <input id="heroAvailability" type="text">
-      </label>
-      <label>Role (নাম — পদবি)
-        <input id="heroRole" type="text">
-      </label>
-      <label>Motto
-        <input id="heroMotto" type="text">
-      </label>
-      <label>Motto-র নিচের ছোট লেখা
-        <input id="heroMottoSmall" type="text">
-      </label>
-      <label>পরিচিতি (বড় লেখা)
-        <textarea id="heroLead" rows="4"></textarea>
-      </label>
-      <button id="heroSaveBtn" class="btn primary" type="button">Hero লেখা সেভ করো</button>
-    </section>
-
-    <section class="card" data-panel="tools">
-      <h2>🛠️ নতুন tool যোগ করো</h2>
-      <p class="hint">সেভ করলে card যোগ হবে আর tool count নিজে নিজে
-      বেড়ে যাবে। Paid tool হলে GitHub link খালি রাখো — ছবি,
-      বিস্তারিত আর Telegram contact দিলেই হবে।</p>
-      <label>Tool-এর নাম *
-        <input id="toolName" type="text" placeholder="MY-NEW-TOOL">
-      </label>
-      <label>Version *
-        <input id="toolVersion" type="text" placeholder="v1.0.0">
-      </label>
-      <label>Category *
-        <select id="toolCategory">
-          <option value="web">Web and API</option>
-          <option value="recon">Recon and OSINT</option>
-          <option value="network">Network</option>
-          <option value="utilities">Utilities</option>
-          <option value="other">Other Tools</option>
-        </select>
-      </label>
-      <label>নিজের category নাম (লিখলে এই নামেই category হবে,
-        খালি রাখলে উপরের Category)
-        <input id="toolCustomCategory" type="text"
-          placeholder="যেমন: Paid Tools">
-      </label>
-      <label>Developer / Author credit (অন্যের tool হলে)
-        <input id="toolDeveloper" type="text" placeholder="BLACK ZER0">
-      </label>
-      <label>বর্ণনা (English) *
-        <textarea id="toolDesc" rows="4"
-          placeholder="What this tool does, in simple English."></textarea>
-      </label>
-      <label>বিস্তারিত / Details (প্রতি লাইনে একটা point —
-        ওয়েবসাইটে Details button-এ tap করলে দেখাবে)
-        <textarea id="toolDetails" rows="5"
-          placeholder="Feature one&#10;Feature two&#10;Feature three"></textarea>
-      </label>
-      <label>Tool-এর ছবি / pic (paid tool-এর জন্য — বড় ছবিও
-        চলবে, panel নিজে ছোট করে নেবে)
-        <input id="toolImageFile" type="file"
-          accept="image/jpeg,image/png,image/webp">
-      </label>
-      <div id="toolImagePreview"></div>
-      <label>GitHub repo link (paid tool হলে খালি রাখো)
-        <input id="toolRepo" type="url"
-          placeholder="https://github.com/OWNER/my-new-tool (যেকোনো owner)">
-      </label>
-      <label>YouTube video link (থাকলে)
-        <input id="toolYoutube" type="url"
-          placeholder="https://www.youtube.com/watch?v=... বা https://youtu.be/...">
-      </label>
-      <label>Developer-এর Telegram link — contact (অন্যের tool হলে ওনারটা)
-        <input id="toolTelegram" type="url"
-          placeholder="https://t.me/username">
-      </label>
-      <label>Developer-এর Facebook link — contact (অন্যের tool হলে ওনারটা)
-        <input id="toolFacebook" type="url"
-          placeholder="https://www.facebook.com/...">
-      </label>
-      <label>PDF guide link (থাকলে)
-        <input id="toolPdf" type="text" placeholder="pdfs/my-new-tool.pdf">
-      </label>
-      <label>PDF card-এর বর্ণনা (PDF থাকলে)
-        <textarea id="toolPdfDesc" rows="3"></textarea>
-      </label>
-      <label>Tags (কমা দিয়ে আলাদা করো)
-        <input id="toolTags" type="text" placeholder="Network, CLI, Python">
-      </label>
-      <label>Language (optional — খালি রাখলেও চলবে)
-        <input id="toolLang" type="text" placeholder="Python">
-      </label>
-      <label class="check">
-        <input id="toolNew" type="checkbox" checked>
-        New badge দাও (আগের tool-এর New badge সরে যাবে)
-      </label>
-      <button id="toolPreviewBtn" class="btn primary" type="button">Preview দেখো</button>
-    </section>
-
-
-    <section class="card" data-panel="tools">
-      <h2>🧰 সব tool (edit / delete / সাজাও)</h2>
-      <p class="hint">নিজের বা অন্যের — সব tool এখান থেকে বদলাতে, মুছতে, উপরে-নিচে সাজাতে পারবে।</p>
-      <label>খুঁজো<input id="toolSearch" type="text" placeholder="Tool-এর নাম লেখো"></label>
-      <div id="toolList"></div>
-      <div id="toolEditBox"></div>
-    </section>
-
-    <section class="card" data-panel="members" style="display:none">
-      <h2>👥 Members — যোগ / edit / delete</h2>
-      <p class="hint">ইচ্ছে করলে member যোগ করো, ইচ্ছে করলে delete করো — ছবি, skill, link সবসহ।</p>
-      <div id="memberList"></div>
-      <h3 id="memberFormTitle">➕ নতুন member যোগ করো</h3>
-      <label>নাম *<input id="memberName" type="text" placeholder="NEW MEMBER"></label>
-      <label>Role / পদবি<input id="memberRole" type="text" placeholder="Cyber Security Expert"></label>
-      <label>ছবি upload (JPG/PNG/WebP, সর্বোচ্চ 2MB)
-        <input id="memberPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <div id="memberPhotoPreview"></div>
-      <label>Skills (প্রতি লাইনে একটা)
-        <textarea id="memberSkills" rows="6" placeholder="Python&#10;OSINT&#10;Web Security"></textarea></label>
-      <label>Telegram link<input id="memberTelegram" type="url" placeholder="https://t.me/username"></label>
-      <label>GitHub link<input id="memberGithub" type="url" placeholder="https://github.com/username"></label>
-      <label>Facebook link<input id="memberFacebook" type="url" placeholder="https://www.facebook.com/..."></label>
-      <label>YouTube channel/video link<input id="memberYoutube" type="url" placeholder="https://www.youtube.com/@channel"></label>
-      <label>অন্য link (নাম | https://…)
-        <input id="memberOtherLink" type="text" placeholder="Website | https://example.com"></label>
-      <div class="row">
-        <button id="memberSaveBtn" class="btn primary" type="button">Member সেভ করো</button>
-        <button id="memberCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
-      </div>
-    </section>
-
-    <section class="card" data-panel="texts" style="display:none">
-      <h2>📝 Section heading ও footer লেখা</h2>
-      <div id="textsForm"></div>
-      <button id="textsSaveBtn" class="btn primary" type="button">লেখা সেভ করো</button>
-    </section>
-
-    <section class="card" data-panel="texts" style="display:none">
-      <h2>ℹ️ About লেখা</h2>
-      <p class="hint">প্রতি paragraph আলাদা বাক্সে। নতুন paragraph যোগ করতে নিচের বাক্সে লেখো।</p>
-      <div id="aboutForm"></div>
-      <button id="aboutSaveBtn" class="btn primary" type="button">About সেভ করো</button>
-    </section>
-
-    <section class="card" data-panel="texts" style="display:none">
-      <h2>❓ FAQ — যোগ / edit / delete</h2>
-      <div id="faqList"></div>
-      <h3 id="faqFormTitle">➕ নতুন FAQ</h3>
-      <label>প্রশ্ন *<input id="faqQuestion" type="text"></label>
-      <label>উত্তর *<textarea id="faqAnswer" rows="4"></textarea></label>
-      <div class="row">
-        <button id="faqSaveBtn" class="btn primary" type="button">FAQ সেভ করো</button>
-        <button id="faqCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
-      </div>
-    </section>
-
-    <section class="card" data-panel="links" style="display:none">
-      <h2>🔗 Links</h2>
-      <label>আমার Telegram link (সব জায়গায় বদলাবে)
-        <input id="mainTelegram" type="url" placeholder="https://t.me/Hunter_1B4H14"></label>
-      <button id="telegramSaveBtn" class="btn primary" type="button">Telegram link সেভ করো</button>
-      <h3>Connect card গুলো</h3>
-      <div id="connectList"></div>
-      <h3 id="connectFormTitle">➕ নতুন link card (YouTube, LinkedIn, Email ইত্যাদি)</h3>
-      <label>নাম *<input id="connectLabel" type="text" placeholder="YouTube"></label>
-      <label>নিচের ছোট লেখা<input id="connectSub" type="text" placeholder="@channel-name"></label>
-      <label>Link * (https://… বা mailto:…)
-        <input id="connectUrl" type="text" placeholder="https://www.youtube.com/@channel"></label>
-      <div class="row">
-        <button id="connectSaveBtn" class="btn primary" type="button">Link card সেভ করো</button>
-        <button id="connectCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
-      </div>
-    </section>
-
-    <section class="card" data-panel="images" style="display:none">
-      <h2>🖼️ Logo ছবি বদলাও</h2>
-      <p class="hint">নতুন logo upload করলে ওয়েবসাইটের সব জায়গায় বদলে যাবে। JPG/PNG/WebP, সর্বোচ্চ 2MB।</p>
-      <div id="logoPreview"></div>
-      <label>নতুন logo বেছে নাও
-        <input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <button id="logoSaveBtn" class="btn primary" type="button">Logo সেভ করো</button>
-      <p class="hint">Member-এর ছবি বদলাতে Members tab-এ গিয়ে member edit করো।</p>
-    </section>
-
-    <section class="card" data-panel="pdfs" style="display:none">
-      <h2>📄 PDF guide গুলো</h2>
-      <div id="pdfList"></div>
-      <h3>➕ নতুন PDF upload / replace</h3>
-      <label>PDF ফাইল বেছে নাও (সর্বোচ্চ 20MB)
-        <input id="pdfFile" type="file" accept="application/pdf,.pdf"></label>
-      <label>ফাইলের নাম (pdfs/ এর ভেতরে)
-        <input id="pdfName" type="text" placeholder="my-tool-guide.pdf"></label>
-      <button id="pdfUploadBtn" class="btn primary" type="button">PDF upload করো</button>
-    </section>
-
-    <section class="card" data-panel="promo" style="display:none">
-      <h2>🎟️ Promo Code — Course ও Tool-এর জন্য</h2>
+    <section class="view" id="view-promo" style="display:none">
+      <button type="button" class="back" data-go="dashboard">← ফিরে যাও</button>
+      <h2 class="view-title">🎟️ Promo Code</h2>
       <p class="hint">Code চালু থাকলে ওয়েবসাইটে promo box দেখাবে।
-      Visitor code বসালে discount দেখবে আর Telegram-এ তোমাকে
-      message করে claim করতে পারবে। কোনো code চালু না থাকলে
-      ওয়েবসাইটে কিছুই দেখাবে না।</p>
-      <div class="warn">⚠️ জেনে রাখো: code গুলো ওয়েবসাইটের public
-      data file-এ থাকে, technical কেউ চাইলে দেখতে পারে। তাই এটা
-      public offer-এর জন্য ব্যবহার করো, গোপন discount-এর জন্য না।</div>
-      <div id="promoList"></div>
-      <h3 id="promoFormTitle">➕ নতুন promo code</h3>
-      <label>Code * (যেমন DARK20)
-        <input id="promoCode" type="text" placeholder="DARK20"
-          autocomplete="off" style="text-transform:uppercase"></label>
-      <label>কোনটার জন্য *
-        <select id="promoApplies">
-          <option value="both">দুটোর জন্যই (Course + Tool)</option>
-          <option value="course">শুধু Course</option>
-          <option value="tool">শুধু Tool</option>
-        </select></label>
-      <label>Discount-এর ধরন *
-        <select id="promoDiscountType">
-          <option value="percent">Percent (%)</option>
-          <option value="bdt">টাকা (BDT)</option>
-        </select></label>
-      <label>Discount-এর পরিমাণ *
-        <input id="promoDiscountValue" type="number" min="1"
-          placeholder="20"></label>
-      <label>Offer-এর বর্ণনা (ওয়েবসাইটে English-এ দেখাবে)
-        <textarea id="promoDesc" rows="3"
-          placeholder="Special offer for our community members."></textarea></label>
-      <label>Expiry date (না দিলে মেয়াদ শেষ হবে না)
-        <input id="promoExpiry" type="date"></label>
-      <label>Note (থাকলে, ওয়েবসাইটে দেখাবে)
-        <input id="promoNote" type="text"
-          placeholder="One code per person."></label>
-      <label class="check">
-        <input id="promoActive" type="checkbox" checked>
-        Code চালু রাখো
-      </label>
-      <div class="row">
-        <button id="promoSaveBtn" class="btn primary" type="button">Promo code সেভ করো</button>
-        <button id="promoCancelBtn" class="btn ghost" type="button" style="display:none">Edit বাতিল</button>
+      এটা public offer-এর জন্য — গোপন discount-এর জন্য না।</p>
+      <button id="addPromoBtn" class="btn primary big" type="button">
+        ➕ নতুন promo code</button>
+      <div id="promoList" class="list"></div>
+    </section>
+
+    <section class="view" id="view-faq" style="display:none">
+      <button type="button" class="back" data-go="dashboard">← ফিরে যাও</button>
+      <h2 class="view-title">❓ FAQ</h2>
+      <button id="addFaqBtn" class="btn primary big" type="button">
+        ➕ নতুন FAQ যোগ করো</button>
+      <div id="faqList" class="list"></div>
+    </section>
+
+    <section class="view" id="view-texts" style="display:none">
+      <button type="button" class="back" data-go="dashboard">← ফিরে যাও</button>
+      <h2 class="view-title">✏️ Hero লেখা</h2>
+      <div class="card">
+        <label class="field"><span>উপরের ছোট লেখা (availability)</span>
+          <input id="heroAvailability" type="text"></label>
+        <label class="field"><span>Title</span>
+          <input id="heroTitle" type="text"></label>
+        <label class="field"><span>মূল পরিচিতি</span>
+          <textarea id="heroLead" rows="4"></textarea></label>
+        <button id="saveHeroBtn" class="btn primary big" type="button">
+          Hero save করো</button>
       </div>
-    </section>
-
-    <section class="card" data-panel="design" style="display:none">
-      <h2>🎨 Design রঙ</h2>
-      <p class="hint">ওয়েবসাইটের মূল accent রঙ বদলাও। Default amber।</p>
-      <div class="row" id="colorPresets"></div>
-      <label>নিজের রঙ বেছে নাও
-        <input id="accentColor" type="color" value="#e8a33d"></label>
-      <button id="designSaveBtn" class="btn primary" type="button">রঙ সেভ করো</button>
-    </section>
-
-    <section class="card" data-panel="history" style="display:none">
-      <h2>🕘 History / Backup</h2>
-      <p class="hint">প্রতিটা পরিবর্তন GitHub-এ save থাকে। ভুল হলে GitHub history থেকে আগের অবস্থায় ফেরা যায়।</p>
-      <div id="historyList"></div>
-      <p class="links"><a target="_blank" rel="noopener"
-        href="https://github.com/darkibrahim193-tech/darkibrahim193-tech.github.io/commits/main">GitHub-এ পুরো history দেখো ↗</a></p>
-    </section>
-
-    <section id="confirmBox" class="card confirm" style="display:none">
-      <h2 id="confirmTitle">নিশ্চিত করো</h2>
-      <ul id="confirmSummary"></ul>
-      <div id="confirmPreview"></div>
-      <div class="row">
-        <button id="confirmYesBtn" class="btn primary" type="button">হ্যাঁ, সেভ করো</button>
-        <button id="confirmNoBtn" class="btn ghost" type="button">না, বাতিল</button>
+      <h2 class="view-title">ℹ️ About লেখা</h2>
+      <div class="card">
+        <label class="field"><span>প্রতি paragraph-এর মাঝে একটা
+          খালি লাইন দাও</span>
+          <textarea id="aboutText" rows="10"></textarea></label>
+        <button id="saveAboutBtn" class="btn primary big" type="button">
+          About save করো</button>
+      </div>
+      <h2 class="view-title">✈️ Personal Telegram</h2>
+      <div class="card">
+        <label class="field"><span>নতুন username</span>
+          <input id="telegramUser" type="text"
+            placeholder="Hunter_1B4H14"></label>
+        <button id="saveTelegramBtn" class="btn primary big"
+          type="button">Telegram বদলাও</button>
+      </div>
+      <h2 class="view-title">🖼️ Logo ছবি</h2>
+      <div class="card">
+        <p>নতুন ছবি বেছে নিলেই ওয়েবসাইটের সব logo বদলে যাবে।
+        চারকোনা (square) ছবি সবচেয়ে ভালো হবে।</p>
+        <label class="field"><span>ছবি বেছে নাও</span>
+          <input id="logoFile" type="file" accept="image/*"></label>
       </div>
     </section>
   </div>
 </main>
 
-<div id="popupOverlay" class="popup-overlay" style="display:none"
-  role="dialog" aria-modal="true" aria-labelledby="popupTitle">
-  <div class="popup-card">
-    <div id="popupIcon" class="popup-icon">✅</div>
-    <h2 id="popupTitle">সেভ হয়েছে</h2>
-    <p id="popupText"></p>
-    <div class="row popup-actions">
-      <a id="popupSiteBtn" class="btn primary" target="_blank"
-        rel="noopener" href="https://darkibrahim193-tech.github.io/">
-        ওয়েবসাইট দেখো ↗</a>
-      <button id="popupCloseBtn" class="btn ghost" type="button">
-        ঠিক আছে</button>
-    </div>
+<!-- form sheet -->
+<div id="formSheet" class="sheet" style="display:none">
+  <div class="sheet-box">
+    <h2 id="formTitle"></h2>
+    <div id="formFields"></div>
+    <button id="formSubmit" class="btn primary big" type="button"></button>
+    <button id="formCancel" class="btn ghost big" type="button">
+      বাতিল</button>
   </div>
 </div>
 
-<footer>DARK IBRAHIM · শুধু নিজের জন্য · Token এই browser-এর বাইরে যায় না</footer>
-<script src="admin.js?v=20261216-phase10"></script>
+<!-- confirm sheet -->
+<div id="confirmSheet" class="sheet" style="display:none">
+  <div class="sheet-box">
+    <h2 id="confirmTitle"></h2>
+    <ul id="confirmLines"></ul>
+    <button id="confirmYes" class="btn danger big" type="button"></button>
+    <button id="confirmNo" class="btn ghost big" type="button">
+      না, থাক</button>
+  </div>
+</div>
+
+<!-- result popup -->
+<div id="popup" class="sheet" style="display:none">
+  <div class="sheet-box center">
+    <div id="popupIcon" class="popup-icon"></div>
+    <h2 id="popupTitle"></h2>
+    <p id="popupText" class="popup-text"></p>
+    <button id="popupClose" class="btn primary big" type="button">
+      ঠিক আছে</button>
+  </div>
+</div>
+
+<div id="loading" class="loading" style="display:none">
+  <div class="spinner"></div>
+  <p id="loadingText">একটু অপেক্ষা করো…</p>
+</div>
+
+<script src="admin.js?v=20261230-v2"></script>
 </body>
 </html>
