@@ -13,7 +13,7 @@
      fix reaches visitors on the next load instead of waiting for a tap. */
 "use strict";
 
-var CACHE_VERSION = "v7";
+var CACHE_VERSION = "v8";
 var CACHE_NAME = "dark-ibrahim-" + CACHE_VERSION;
 var OFFLINE_URL = "offline.html";
 var IMAGE_LIMIT = 60;
